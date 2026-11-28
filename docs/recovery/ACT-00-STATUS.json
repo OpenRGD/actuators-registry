@@ -1,0 +1,72 @@
+{
+  "milestone": "ACT-00",
+  "as_of": "2026-11-28",
+  "maturity": "candidate",
+  "normative": false,
+  "scope": "historical recovery and proposed architectural boundaries",
+  "historical_baseline": {
+    "repository": "OpenRGD/actuators-registry",
+    "ref": "master",
+    "commit": "e1bce20b3092c2e7225a849ea07d33c565af2b15",
+    "commit_date": "2025-11-27T09:20:13Z",
+    "files": [
+      "README.md",
+      "schemas/actuator_model_schema.jsonc"
+    ],
+    "schema_blob": "cecd9d99155ee086dd51d2700e4d7560088ff847",
+    "maturity": "historical"
+  },
+  "reviewed_sources": [
+    {
+      "repository": "OpenRGD/openrgd",
+      "commit": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+      "ref_at_review": "main",
+      "maturity": "mixed; source status per Core governance"
+    },
+    {
+      "repository": "OpenRGD/rgd-calibration",
+      "commit": "f912a961f55bb051022eadc25e1ebd8b95e8f4ef",
+      "ref_at_review": "main",
+      "maturity": "profile candidate"
+    },
+    {
+      "repository": "OpenRGD/openrgd",
+      "commit": "d37f5f4eb3073d14a1253886f2180fe19b45d0fb",
+      "pull_request": 16,
+      "maturity": "candidate; unmerged at review"
+    }
+  ],
+  "proposed_decisions": [
+    "ACT-D00-01",
+    "ACT-D00-02",
+    "ACT-D00-03",
+    "ACT-D00-04",
+    "ACT-D00-05",
+    "ACT-D00-06",
+    "ACT-D00-07",
+    "ACT-D00-08"
+  ],
+  "gates": {
+    "historical_inventory": "pass",
+    "source_comparison": "pass_scoped",
+    "candidate_boundary": "documented_pending_review",
+    "schema_conformance": "not_implemented",
+    "data_publication": "hold",
+    "cross_component_contract_acceptance": "hold",
+    "physical_execution": "prohibited",
+    "deployment": "out_of_scope"
+  },
+  "grants_authority": false,
+  "physical_execution_authorized": false,
+  "calibration_verified": false,
+  "release_authorized": false,
+  "next": "ACT-01",
+  "open_questions": [
+    "identity namespace and revision digest profile",
+    "quantity and condition ontology",
+    "evidence rights and dataset licensing",
+    "review and promotion governance",
+    "offline resolution and migration adapters",
+    "multi-axis and non-electric representation"
+  ]
+}
