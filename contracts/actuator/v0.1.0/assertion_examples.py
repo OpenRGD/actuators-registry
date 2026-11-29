@@ -43,11 +43,11 @@ def fixture(name):
               "physical_execution_authorized":False,"sources":sources,"assertions":[],"disputes":[]}
     if name == "rotary":
         ctx={"reference_plane":known("ref",ref="shaft"),"supply":known("supply",port_ref="bus",
-                 quantity="rgd:voltage",measurement=measurement(24,"V")),
+                 quantity="rgd:voltage",basis="dc",measurement=measurement(24,"V")),
              "duration_or_thermal_equilibrium":known("equilibrium",criterion="synthetic steady-state claim"),
              "cooling":known("enum",value="passive"),
              "speed":known("quantity",quantity="rgd:angular_speed",measurement=measurement(10,"rad/s")),
-             "temperature":known("quantity",quantity="rgd:temperature",measurement=measurement(25,"degC"))}
+             "temperature":known("quantity",quantity="rgd:temperature",basis="ambient",measurement=measurement(25,"degC"))}
         bundle["assertions"] = [
             claim("torque_a","torque","mechanical_axis","shaft","continuous",scalar("20","N.m"),conditions=ctx),
             claim("torque_b","torque","mechanical_axis","shaft","continuous",scalar("18.4","N.m",

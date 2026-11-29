@@ -282,6 +282,22 @@
             },
             "measurement": {
               "$ref": "#/$defs/Measurement"
+            },
+            "basis": {
+              "enum": [
+                "ambient",
+                "winding",
+                "housing",
+                "fluid",
+                "active_material",
+                "absolute",
+                "gauge",
+                "differential",
+                "dc",
+                "ac_rms",
+                "ac_peak",
+                "ac_peak_to_peak"
+              ]
             }
           },
           "required": [
@@ -357,6 +373,22 @@
             },
             "measurement": {
               "$ref": "#/$defs/Measurement"
+            },
+            "basis": {
+              "enum": [
+                "ambient",
+                "winding",
+                "housing",
+                "fluid",
+                "active_material",
+                "absolute",
+                "gauge",
+                "differential",
+                "dc",
+                "ac_rms",
+                "ac_peak",
+                "ac_peak_to_peak"
+              ]
             }
           },
           "required": [

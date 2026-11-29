@@ -222,6 +222,22 @@ class AssertionsTests(unittest.TestCase):
         self.a()["method"]="claimed test"
         self.bad()
 
+    def test_curve_on_unsupported_quantity_fails_closed(self):
+        self.a(3)["value"]=copy.deepcopy(self.a(2)["value"])
+        self.a(3)["rating"]="parameter"
+        self.bad()
+
+    def test_condition_basis_required(self):
+        del self.a()["conditions"]["temperature"]["value"]["basis"]
+        self.bad()
+
+    def test_absolute_negative_pressure_condition(self):
+        m,b,s=fixture("fluidic")
+        b["assertions"][2]["conditions"]["supply"]=known("supply",port_ref="fluid",
+             quantity="rgd:pressure",basis="absolute",measurement=measurement("-1","bar"))
+        with self.assertRaises(Invalid):
+            inspect_bundle(m,raw(b),s)
+
     def test_duplicate_key_rejected(self):
         with self.assertRaises(Invalid):
             inspect_bundle(self.model,b'{"a":1,"a":2}',self.sources)

@@ -107,6 +107,20 @@ def check_target(q, target, tables, known):
             require(a == "rgd:rotary" and b == "rgd:linear", "lead m/rad requires rotary input, linear output")
     return row
 
+def condition_measurement(v):
+    q = v["quantity"]
+    basis = v.get("basis")
+    allowed = {
+        "rgd:temperature": ("ambient","winding","housing","fluid","active_material"),
+        "rgd:pressure": ("absolute","gauge","differential"),
+        "rgd:voltage": ("dc","ac_rms","ac_peak","ac_peak_to_peak")
+    }.get(q)
+    require((basis in allowed) if allowed else basis is None, "missing or incompatible condition measurement basis")
+    condition_context = {}
+    if q == "rgd:pressure":
+        condition_context["absolute_gauge_differential"] = {"state":"known","value":{"value":basis}}
+    return normalized(v["measurement"],q,condition_context)
+
 def check_conditions(q, target, conditions, tables, rating, data_kind):
     expected = set(VOCAB["quantities"][q]["conditions"])
     require(set(conditions) == expected, "conditions must explicitly cover the quantity vocabulary")
@@ -138,13 +152,13 @@ def check_conditions(q, target, conditions, tables, rating, data_kind):
             require(port is not None and port["direction"] in ("input","bidirectional"), "supply port is not declared input")
             require(v["quantity"] in ("rgd:voltage","rgd:pressure","rgd:input_power"), "unsupported supply quantity")
             require(port["domain"] in POLICY["port_domains"][v["quantity"]], "supply domain mismatch")
-            out["measurement"] = normalized(v["measurement"],v["quantity"],{})
+            out["measurement"] = condition_measurement(v)
         elif kind == "quantity":
             require(v["quantity"] in spec["quantities"], "condition quantity mismatch: " + key)
             if key in ("speed","load","test_load") and target["kind"] == "mechanical_axis":
                 axis = tables["outputs"][target["ref"]]["kind"]
                 require(axis in POLICY["axis_kinds"].get(v["quantity"],[]), "condition coordinate mismatch: " + key)
-            out["measurement"] = normalized(v["measurement"],v["quantity"],{})
+            out["measurement"] = condition_measurement(v)
         elif kind == "quantity_special":
             number, method = convert(v["measurement"],spec["unit"])
             if key == "frequency":
@@ -189,6 +203,8 @@ def check_value(a,tables):
     kind = data["kind"]
     require(rating != "range" or kind == "range", "range rating requires interval")
     require(kind != "curve" or rating == "point", "curves use point rating, not unconditional peak/continuous limit")
+    if kind == "curve":
+        require(POLICY["curve_pairs"].get(q) == data["x_quantity"],"unsupported curve pair")
     cond = check_conditions(q,a["target"],a["conditions"],tables,rating,kind)
     if kind == "scalar":
         value = {"kind":kind,"measurement":normalized(data["measurement"],q,a["conditions"])}
@@ -196,6 +212,8 @@ def check_value(a,tables):
         low = normalized(data["lower"],q,a["conditions"])
         high = normalized(data["upper"],q,a["conditions"])
         require(d(low["value"]) <= d(high["value"]), "inverted range")
+        if q in ("rgd:transmission_ratio","rgd:transmission_lead"):
+            require(not (d(low["value"]) <= 0 <= d(high["value"])), "transmission interval crosses zero")
         value = {"kind":kind,"lower":low,"upper":high}
     else:
         xq = data["x_quantity"]
