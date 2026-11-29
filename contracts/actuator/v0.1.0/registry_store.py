@@ -15,6 +15,7 @@ SCHEMA = _schema("private-snapshot.schema.json")
 DB_SCHEMA = ROOT / "registry" / "private_store.sql"
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 MAX_PAGE = 50
+MAX_SNAPSHOT_ARTIFACT_BYTES = 16 * 1024 * 1024
 
 def encoded(value):
     return (json.dumps(value, ensure_ascii=True, sort_keys=True, allow_nan=False,
@@ -102,7 +103,7 @@ class PrivateStore:
                     require(prev==(prior["digest"],model["data_class"]),"PREDECESSOR_NOT_ADMITTED")
                     verify_successor(self._get(prior["digest"]),model_raw)
                 self._put(model_raw)
-                self.db.execute("INSERT INTO model_revision VALUES(?,?,?,?,?)",
+                self.db.execute("INSERT INTO model_revision(model_id,revision,digest,data_class,predecessor_digest) VALUES(?,?,?,?,?)",
                                 (pin["model_id"],pin["revision"],*wanted))
             bundle_digest=self._put(bundle_raw)
             require(bundle_digest==inspected["bundle_digest"],"BUNDLE_DIGEST_MISMATCH")
@@ -114,6 +115,16 @@ class PrivateStore:
         # Raw source documents are deliberately not persisted, nor is byte match treated as rights proof.
         return {"model_pin":pin,"bundle_digest":bundle_digest,"state":"PRIVATE_CANDIDATE",
                 "publication_authorized":False,"physical_execution_authorized":False}
+
+    def _check_snapshot_budget(self, selections):
+        keys={s["model_pin"]["digest"] for s in selections}
+        keys.update(d for s in selections for d in s["bundle_digests"])
+        total=0
+        for key in keys:
+            row=self.db.execute("SELECT length(payload) FROM artifact WHERE digest=?",(key,)).fetchone()
+            require(row is not None,"ARTIFACT_NOT_FOUND")
+            total+=row[0]
+            require(total<=MAX_SNAPSHOT_ARTIFACT_BYTES,"SNAPSHOT_ARTIFACT_BUDGET")
 
     def _resolve(self,selection, data_class):
         pin=read_pin(encoded(selection["model_pin"]))
@@ -152,6 +163,7 @@ class PrivateStore:
         parse(raw)
         with self.transaction():
             self._definitions()
+            self._check_snapshot_budget(candidate["models"])
             for selection in candidate["models"]:
                 self._resolve(selection,data_class)
             key=self._put(raw)
@@ -168,6 +180,7 @@ class PrivateStore:
         for d in m["definition_pins"].values():self._get(d)
         ids=[s["model_pin"]["model_id"] for s in m["models"]]
         require(ids==sorted(set(ids)),"SNAPSHOT_ORDER_OR_DUPLICATE")
+        self._check_snapshot_budget(m["models"])
         for s in m["models"]:
             require(s["bundle_digests"]==sorted(set(s["bundle_digests"])),"BUNDLE_ORDER_OR_DUPLICATE")
             self._resolve(s,m["data_class"])

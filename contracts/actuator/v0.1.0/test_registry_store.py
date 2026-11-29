@@ -72,6 +72,7 @@ class PersistenceTests(unittest.TestCase):
         m2,b2=self.successor(m,b)
         with self.assertRaises(Invalid):
             self.store.stage(m2,raw(b2),s)
+        self.assertEqual(self.store.db.execute("SELECT count(*) FROM artifact").fetchone()[0],0)
         self.store.stage(m,raw(b),s)
         r=self.store.stage(m2,raw(b2),s)
         self.assertEqual(r["model_pin"]["revision"],2)
@@ -195,6 +196,14 @@ class PersistenceTests(unittest.TestCase):
         self.store.db.execute("UPDATE artifact SET payload=? WHERE digest=?",(b"corrupt",r["bundle_digest"]))
         with self.assertRaises(Invalid):
             self.store.read_snapshot(snap)
+
+    def test_snapshot_aggregate_budget(self):
+        from unittest.mock import patch
+        _,_,_,r=stage_fixture(self.store)
+        with patch("registry_store.MAX_SNAPSHOT_ARTIFACT_BYTES",1):
+            with self.assertRaises(Invalid):
+                self.store.seal_preview("synthetic_fixture",[selection(r)])
+        self.assertEqual(self.store.db.execute("SELECT count(*) FROM private_snapshot").fetchone()[0],0)
 
     def test_two_connections_idempotent(self):
         m,b,s,r=stage_fixture(self.store)
