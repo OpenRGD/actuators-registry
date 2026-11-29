@@ -9,7 +9,7 @@ WITH principals AS (
   AND (has_table_privilege(p.oid,c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
        OR has_any_column_privilege(p.oid,c.oid,'SELECT,INSERT,UPDATE,REFERENCES'))) AS table_acl,
  (SELECT count(*) FROM pg_class c WHERE c.relnamespace=n.oid AND c.relkind='S'
-  AND has_sequence_privilege(p.oid,c.oid,'USAGE,SELECT,UPDATE')) AS sequence_acl,
+  AND CASE WHEN c.relkind='S' THEN has_sequence_privilege(p.oid,c.oid,'USAGE,SELECT,UPDATE') ELSE false END) AS sequence_acl,
  (SELECT count(*) FROM pg_proc f WHERE f.pronamespace=n.oid AND has_function_privilege(p.oid,f.oid,'EXECUTE')) AS routines,
  (SELECT count(*) FROM pg_proc f WHERE f.pronamespace=n.oid AND f.prosecdef AND has_function_privilege(p.oid,f.oid,'EXECUTE')) AS definers
  FROM principals p CROSS JOIN pg_namespace n
