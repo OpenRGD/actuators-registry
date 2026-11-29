@@ -128,6 +128,16 @@ class AdmissionTests(unittest.TestCase):
             with self.subTest(role=role):
                 with self.assertRaises(psycopg.errors.InsufficientPrivilege):self.sql(params,role)
 
+    def test_explicit_function_acl(self):
+        fn="actuator_registry.admit_candidate(bytea,bytea,bytea,bytea)"
+        for role,allowed in (("rgd_actuator_writer",True),("anon",False),("authenticated",False),
+                             ("service_role",False),("authenticator",False)):
+            with self.subTest(role=role):
+                row=self.admin.execute("SELECT has_function_privilege(%s,%s,'EXECUTE')",(role,fn)).fetchone()
+                self.assertEqual(row[0],allowed)
+        row=self.admin.execute("SELECT count(*) FROM pg_proc p CROSS JOIN LATERAL aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a WHERE p.oid=%s::regprocedure AND a.grantee=0 AND a.privilege_type='EXECUTE'",(fn,)).fetchone()
+        self.assertEqual(row[0],0)
+
     def test_jwt_context_denied(self):
         params,_=prepare(*candidate(19))
         with self.assertRaises(psycopg.errors.InsufficientPrivilege):

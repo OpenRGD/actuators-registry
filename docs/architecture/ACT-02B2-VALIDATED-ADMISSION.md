@@ -16,3 +16,9 @@ Python `prepare` runs actual A/B validators before database access; `admit` chec
 ## Historical reconciliation (next ACT-02B.3)
 
 Read-only inventory: 25 catalog organizations, 10 component products, 10 source links, 5,601 rows in 25 research datasets. High relevance: 378 sources, 127 organizations, 99 evidence_assertions, 112 technologies, 66 Italian organization candidates, 117 robots (context only); others include SEO, search results and editorial research. Recover full source lineage and classify in place; source records are not automatically actuator assertions. Preserve existing catalog IDs; propose explicit catalog link candidates, distinguish family/variant/assembly, validate per-property locators/conditions/rights, maintain original payload/row hash in source system. No bulk copy, no mutation of historic catalog, no new registry IDs before reconciled scope. All data remain private and unreviewed. No actual import in this increment.
+
+## Managed PostgreSQL owner-context reconciliation
+
+A non-superuser database administrator with SET membership does not necessarily inherit the new function owner's privileges after ALTER OWNER. Keep the original live migration and apply `act_02b2_owner_acl.sql` as a separate migration; switch explicitly to the engine owner to revoke PUBLIC EXECUTE and grant only the dedicated writer, reset role, and verify effective ACLs. Schema USAGE was already denied to the API roles and the function independently rejects non-writer sessions. Isolated superuser CI alone does not establish this managed-service ACL behavior.
+
+Preflight for a future production login includes PUBLIC-derived rights outside the dedicated schema. Never change grants in shared legacy schemas as an unreviewed side effect of this milestone. A NOLOGIN role does not itself establish cross-schema isolation; keep login creation on HOLD until those rights are resolved and re-tested.
