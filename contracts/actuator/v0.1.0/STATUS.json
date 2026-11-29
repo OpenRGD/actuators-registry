@@ -1,0 +1,23 @@
+{
+  "milestone": "ACT-01A",
+  "maturity": "candidate",
+  "normative": false,
+  "publication_authorized": false,
+  "physical_execution_authorized": false,
+  "identity_verified": false,
+  "predecessor": "ACT-00 PR #1",
+  "scope": "ontology and detached model identity; no assertion values",
+  "source_pins": {
+    "core": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+    "cal": "4d53599776e2377f29776c9b84d94b2dcac7459d",
+    "evol": "45890504562f27e8f37b7df59ea1cdda552123cb"
+  },
+  "gates": {
+    "schema": "candidate",
+    "ci": "verify_exact_head",
+    "core_owner_acceptance": "hold",
+    "assertion_contract": "not_implemented",
+    "publication": "hold"
+  },
+  "next": "ACT-01B"
+}

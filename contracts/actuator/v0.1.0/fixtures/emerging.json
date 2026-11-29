@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0-candidate",
+  "record_kind": "actuator_model",
+  "maturity": "candidate",
+  "data_class": "synthetic_fixture",
+  "publication_authorized": false,
+  "physical_execution_authorized": false,
+  "model_id": "urn:openrgd:actuator:model:00000000-0000-4000-8000-000000000005",
+  "revision": 1,
+  "predecessor": null,
+  "identity": {
+    "manufacturer_id": null,
+    "manufacturer_name": null,
+    "model_name": "Synthetic future active material",
+    "manufacturer_part_number": null,
+    "hardware_variant": null,
+    "manufacturer_revision": null
+  },
+  "classification": {
+    "assembly_kind": "rgd:transducer",
+    "principles": [
+      "futurelab:unclassified_transduction"
+    ],
+    "mechanisms": []
+  },
+  "outputs": [
+    {
+      "id": "shape",
+      "kind": "rgd:generalized",
+      "reference_plane": "rgd:transducer_output"
+    }
+  ],
+  "energy_ports": [
+    {
+      "id": "field",
+      "domain": "rgd:electric",
+      "direction": "input"
+    }
+  ],
+  "thermal_locations": [
+    {
+      "id": "material",
+      "kind": "rgd:active_material"
+    }
+  ],
+  "interfaces": [],
+  "transmissions": [],
+  "alias_claims": []
+}

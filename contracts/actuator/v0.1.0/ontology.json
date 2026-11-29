@@ -1,0 +1,655 @@
+{
+  "schema_version": "0.1.0-candidate",
+  "maturity": "candidate",
+  "term_namespace": "rgd",
+  "terms": {
+    "assembly_kind": [
+      "rgd:transducer",
+      "rgd:integrated_actuator",
+      "rgd:composite_module",
+      "rgd:unknown"
+    ],
+    "principle": [
+      "rgd:electromagnetic",
+      "rgd:piezoelectric",
+      "rgd:electrostatic",
+      "rgd:fluidic",
+      "rgd:shape_memory",
+      "rgd:electroactive_polymer",
+      "rgd:thermal",
+      "rgd:chemical",
+      "rgd:mechanical_storage",
+      "rgd:unknown"
+    ],
+    "mechanism": [
+      "rgd:direct_drive",
+      "rgd:planetary",
+      "rgd:strain_wave",
+      "rgd:cycloidal",
+      "rgd:belt",
+      "rgd:screw",
+      "rgd:tendon",
+      "rgd:series_elastic",
+      "rgd:fluidic_contraction",
+      "rgd:compliant",
+      "rgd:unknown"
+    ],
+    "output_kind": [
+      "rgd:rotary",
+      "rgd:linear",
+      "rgd:deformation",
+      "rgd:stiffness",
+      "rgd:generalized",
+      "rgd:unknown"
+    ],
+    "reference_plane": [
+      "rgd:rotor",
+      "rgd:transducer_output",
+      "rgd:integrated_output",
+      "rgd:internal_axis",
+      "rgd:unknown"
+    ],
+    "energy_domain": [
+      "rgd:electric",
+      "rgd:hydraulic",
+      "rgd:pneumatic",
+      "rgd:thermal",
+      "rgd:chemical",
+      "rgd:mechanical",
+      "rgd:optical",
+      "rgd:unknown"
+    ],
+    "thermal_kind": [
+      "rgd:winding",
+      "rgd:housing",
+      "rgd:ambient",
+      "rgd:fluid",
+      "rgd:active_material",
+      "rgd:unknown"
+    ],
+    "interface_kind": [
+      "rgd:control",
+      "rgd:feedback",
+      "rgd:mount",
+      "rgd:fluid_connector",
+      "rgd:power_connector",
+      "rgd:unknown"
+    ],
+    "technology": [
+      "rgd:can",
+      "rgd:can_fd",
+      "rgd:rs485",
+      "rgd:uart",
+      "rgd:ethercat",
+      "rgd:pwm",
+      "rgd:analog",
+      "rgd:ethernet",
+      "rgd:spi",
+      "rgd:i2c",
+      "rgd:none",
+      "rgd:unknown"
+    ]
+  },
+  "quantity_namespace": "rgd",
+  "quantities": {
+    "rgd:voltage": {
+      "unit": "V",
+      "target": "energy_port",
+      "rating": "nominal_or_max",
+      "conditions": [
+        "supply_or_winding",
+        "ac_dc_convention"
+      ],
+      "note": ""
+    },
+    "rgd:current": {
+      "unit": "A",
+      "target": "energy_port",
+      "rating": "peak_or_continuous",
+      "conditions": [
+        "duration_or_thermal_equilibrium",
+        "peak_rms_dc",
+        "temperature"
+      ],
+      "note": ""
+    },
+    "rgd:motor_speed_constant": {
+      "unit": "rad/s/V",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "electrical_convention",
+        "reference_plane"
+      ],
+      "note": "Legacy rpm/V requires explicit conversion and winding convention."
+    },
+    "rgd:resistance": {
+      "unit": "ohm",
+      "target": "energy_port",
+      "rating": "parameter",
+      "conditions": [
+        "phase_line_convention",
+        "temperature"
+      ],
+      "note": ""
+    },
+    "rgd:inductance": {
+      "unit": "H",
+      "target": "energy_port",
+      "rating": "parameter",
+      "conditions": [
+        "phase_line_convention",
+        "frequency",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:back_emf_constant": {
+      "unit": "V/(rad/s)",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "electrical_convention",
+        "reference_plane"
+      ],
+      "note": ""
+    },
+    "rgd:torque_constant": {
+      "unit": "N.m/A",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "current_convention",
+        "reference_plane"
+      ],
+      "note": ""
+    },
+    "rgd:torque": {
+      "unit": "N.m",
+      "target": "mechanical_axis",
+      "rating": "peak_continuous_stall_or_point",
+      "conditions": [
+        "reference_plane",
+        "supply",
+        "temperature",
+        "duration_or_thermal_equilibrium",
+        "speed",
+        "cooling"
+      ],
+      "note": ""
+    },
+    "rgd:angular_speed": {
+      "unit": "rad/s",
+      "target": "mechanical_axis",
+      "rating": "max_no_load_or_point",
+      "conditions": [
+        "reference_plane",
+        "supply",
+        "load",
+        "temperature"
+      ],
+      "note": ""
+    },
+    "rgd:force": {
+      "unit": "N",
+      "target": "mechanical_axis",
+      "rating": "peak_continuous_stall_or_point",
+      "conditions": [
+        "reference_plane",
+        "supply",
+        "temperature",
+        "duration_or_thermal_equilibrium",
+        "speed",
+        "cooling"
+      ],
+      "note": ""
+    },
+    "rgd:linear_speed": {
+      "unit": "m/s",
+      "target": "mechanical_axis",
+      "rating": "max_no_load_or_point",
+      "conditions": [
+        "reference_plane",
+        "supply",
+        "load",
+        "temperature"
+      ],
+      "note": ""
+    },
+    "rgd:stroke": {
+      "unit": "m",
+      "target": "mechanical_axis",
+      "rating": "range",
+      "conditions": [
+        "load",
+        "reference_plane"
+      ],
+      "note": ""
+    },
+    "rgd:angular_travel": {
+      "unit": "rad",
+      "target": "mechanical_axis",
+      "rating": "range",
+      "conditions": [
+        "reference_plane",
+        "load"
+      ],
+      "note": ""
+    },
+    "rgd:rotary_backlash": {
+      "unit": "rad",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "test_load",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:linear_backlash": {
+      "unit": "m",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "test_load",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:thermal_capacitance": {
+      "unit": "J/K",
+      "target": "thermal_location",
+      "rating": "parameter",
+      "conditions": [
+        "thermal_boundary",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:thermal_resistance": {
+      "unit": "K/W",
+      "target": "thermal_location",
+      "rating": "parameter",
+      "conditions": [
+        "thermal_boundary",
+        "cooling",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:temperature": {
+      "unit": "degC",
+      "target": "thermal_location",
+      "rating": "limit_warning_or_operating",
+      "conditions": [
+        "temperature_location",
+        "duration",
+        "cooling"
+      ],
+      "note": ""
+    },
+    "rgd:mass": {
+      "unit": "kg",
+      "target": "model",
+      "rating": "parameter",
+      "conditions": [
+        "assembly_boundary"
+      ],
+      "note": ""
+    },
+    "rgd:rotary_inertia": {
+      "unit": "kg.m2",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "axis",
+        "assembly_boundary"
+      ],
+      "note": ""
+    },
+    "rgd:transmission_ratio": {
+      "unit": "1",
+      "target": "transmission",
+      "rating": "parameter",
+      "conditions": [
+        "input_output_definition",
+        "sign_convention"
+      ],
+      "note": "Dimensionless only for like coordinate types; cross-type lead uses separate quantity."
+    },
+    "rgd:transmission_lead": {
+      "unit": "m/rad",
+      "target": "transmission",
+      "rating": "parameter",
+      "conditions": [
+        "input_output_definition",
+        "sign_convention"
+      ],
+      "note": ""
+    },
+    "rgd:efficiency": {
+      "unit": "1",
+      "target": "transmission_or_model",
+      "rating": "peak_nominal_or_point",
+      "conditions": [
+        "energy_boundary",
+        "load",
+        "speed",
+        "supply",
+        "temperature"
+      ],
+      "note": "Fraction 0..1; transmission and system are distinct targets."
+    },
+    "rgd:rotary_viscous_friction": {
+      "unit": "N.m.s/rad",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "temperature",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:rotary_coulomb_friction": {
+      "unit": "N.m",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "temperature",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:moving_mass": {
+      "unit": "kg",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "assembly_boundary"
+      ],
+      "note": ""
+    },
+    "rgd:linear_viscous_friction": {
+      "unit": "N.s/m",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "temperature",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:linear_coulomb_friction": {
+      "unit": "N",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "temperature",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:pressure": {
+      "unit": "Pa",
+      "target": "energy_port",
+      "rating": "operating_or_limit",
+      "conditions": [
+        "absolute_gauge_differential",
+        "fluid",
+        "temperature"
+      ],
+      "note": ""
+    },
+    "rgd:volumetric_flow": {
+      "unit": "m3/s",
+      "target": "energy_port",
+      "rating": "point_or_max",
+      "conditions": [
+        "pressure",
+        "fluid",
+        "temperature",
+        "reference_conditions"
+      ],
+      "note": ""
+    },
+    "rgd:fluid_volume": {
+      "unit": "m3",
+      "target": "model",
+      "rating": "parameter",
+      "conditions": [
+        "pressure",
+        "temperature",
+        "deformation"
+      ],
+      "note": ""
+    },
+    "rgd:volume_change_fraction": {
+      "unit": "1",
+      "target": "model",
+      "rating": "range",
+      "conditions": [
+        "pressure",
+        "temperature",
+        "load"
+      ],
+      "note": ""
+    },
+    "rgd:strain": {
+      "unit": "1",
+      "target": "mechanical_axis",
+      "rating": "range",
+      "conditions": [
+        "reference_length",
+        "load",
+        "temperature"
+      ],
+      "note": ""
+    },
+    "rgd:young_modulus": {
+      "unit": "Pa",
+      "target": "model",
+      "rating": "parameter",
+      "conditions": [
+        "material_state",
+        "temperature",
+        "strain_rate",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:rotary_stiffness": {
+      "unit": "N.m/rad",
+      "target": "mechanical_axis",
+      "rating": "range_or_point",
+      "conditions": [
+        "reference_plane",
+        "load",
+        "temperature",
+        "state"
+      ],
+      "note": ""
+    },
+    "rgd:linear_stiffness": {
+      "unit": "N/m",
+      "target": "mechanical_axis",
+      "rating": "range_or_point",
+      "conditions": [
+        "reference_plane",
+        "load",
+        "temperature",
+        "state"
+      ],
+      "note": ""
+    },
+    "rgd:response_time": {
+      "unit": "s",
+      "target": "mechanical_axis",
+      "rating": "point",
+      "conditions": [
+        "response_definition",
+        "load",
+        "supply",
+        "temperature"
+      ],
+      "note": ""
+    },
+    "rgd:duty_cycle": {
+      "unit": "1",
+      "target": "model",
+      "rating": "limit_or_point",
+      "conditions": [
+        "cycle_definition",
+        "duration",
+        "load",
+        "cooling"
+      ],
+      "note": ""
+    },
+    "rgd:mechanical_power": {
+      "unit": "W",
+      "target": "mechanical_axis",
+      "rating": "peak_continuous_or_point",
+      "conditions": [
+        "reference_plane",
+        "load",
+        "speed",
+        "duration_or_thermal_equilibrium"
+      ],
+      "note": ""
+    },
+    "rgd:input_power": {
+      "unit": "W",
+      "target": "energy_port",
+      "rating": "peak_continuous_or_point",
+      "conditions": [
+        "supply",
+        "load",
+        "duration_or_thermal_equilibrium"
+      ],
+      "note": ""
+    },
+    "rgd:energy_per_cycle": {
+      "unit": "J",
+      "target": "model",
+      "rating": "point",
+      "conditions": [
+        "cycle_definition",
+        "load",
+        "supply"
+      ],
+      "note": ""
+    },
+    "rgd:envelope_dimension": {
+      "unit": "m",
+      "target": "model",
+      "rating": "parameter",
+      "conditions": [
+        "dimension_axis",
+        "assembly_boundary"
+      ],
+      "note": ""
+    },
+    "rgd:output_resolution": {
+      "unit": "rad",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "measurement_method"
+      ],
+      "note": ""
+    },
+    "rgd:linear_resolution": {
+      "unit": "m",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "measurement_method"
+      ],
+      "note": ""
+    },
+    "rgd:repeatability_angle": {
+      "unit": "rad",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "load",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:repeatability_length": {
+      "unit": "m",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "load",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:service_life_cycles": {
+      "unit": "1",
+      "target": "model",
+      "rating": "rating",
+      "conditions": [
+        "cycle_definition",
+        "load",
+        "temperature",
+        "failure_criterion"
+      ],
+      "note": ""
+    },
+    "rgd:rest_length": {
+      "unit": "m",
+      "target": "mechanical_axis",
+      "rating": "parameter",
+      "conditions": [
+        "reference_plane",
+        "load",
+        "temperature"
+      ],
+      "note": ""
+    },
+    "rgd:burst_pressure": {
+      "unit": "Pa",
+      "target": "energy_port",
+      "rating": "failure_rating",
+      "conditions": [
+        "absolute_gauge_differential",
+        "fluid",
+        "temperature",
+        "test_method"
+      ],
+      "note": ""
+    },
+    "rgd:latency": {
+      "unit": "s",
+      "target": "interface",
+      "rating": "parameter",
+      "conditions": [
+        "measurement_method",
+        "transport",
+        "load"
+      ],
+      "note": ""
+    }
+  },
+  "notes": [
+    "Definitions only. No product values or assertion admission in ACT-01A.",
+    "Units are explicit symbols for this candidate, not a claim of UCUM conformance. Fraction semantics explicit; Celsius is an affine temperature unit.",
+    "Conditions name context required for later comparability review; ACT-01B will formalize values, uncertainty, missing and inapplicable conditions.",
+    "External namespaced structural terms are opaque, not automatically equivalent to registered terms."
+  ]
+}
