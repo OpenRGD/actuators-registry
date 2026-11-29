@@ -126,6 +126,10 @@ def select_value(rule, a, inspected, model):
     elif extra=="positive_rating":
         require(Decimal(n["value"])>=0,"NEGATIVE_LEGACY_RATING")
     elif extra=="ratio":
+        transmission=next(row for row in model["transmissions"] if row["id"]==a["target"]["ref"])
+        axes={row["id"]:row for row in model["outputs"]}
+        require(all(axes[transmission[k]]["kind"]=="rgd:rotary" for k in ("input_ref","output_ref")),
+                "LEGACY_ROTARY_GEAR_RATIO_REQUIRED")
         require(condition("sign_convention")["value"]=="unsigned_magnitude" and
                 condition("input_output_definition")["text"]=="input_speed_over_output_speed" and
                 Decimal(n["value"])>0,"LEGACY_RATIO_CONVENTION_REQUIRED")

@@ -66,7 +66,8 @@
       "rating": "parameter",
       "target": "transmission",
       "unit": "1",
-      "extra": "ratio"
+      "extra": "ratio",
+      "note": "Rotary-to-rotary only; explicit unsigned input-speed/output-speed convention."
     },
     "electrical_specs.phase_resistance_ohm_float": {
       "quantity": "rgd:resistance",
