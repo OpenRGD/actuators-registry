@@ -1,0 +1,18 @@
+{
+  "milestone": "ACT-01C",
+  "maturity": "candidate",
+  "normative": false,
+  "base": "3c6c605adb823c255281efbc437e9d5e0dddf6ef",
+  "core_review_commit": "06fd57f37b7dd810734873608e694e105258e0e0",
+  "scope": "detached projection preview with actual Core review",
+  "gates": {
+    "ci": "verify_exact_head",
+    "core_owner_acceptance": "hold",
+    "publication": "hold",
+    "runtime": "out_of_scope"
+  },
+  "source_mutated": false,
+  "publication_authorized": false,
+  "physical_execution_authorized": false,
+  "next": "ACT-01C.2 owner reconciliation / ACT-02 preparation"
+}
