@@ -1,0 +1,68 @@
+{
+  "maturity": "candidate_review",
+  "normative": false,
+  "items": [
+    {
+      "id": "ACT-GAP-01",
+      "area": "rating",
+      "question": "Nominal/rated torque and speed, max force without peak/stall semantics; explicit one-sided bounds separate from intervals.",
+      "existing": [
+        "rgd:torque",
+        "rgd:angular_speed",
+        "rgd:force",
+        "rgd:stroke"
+      ],
+      "proposal": "Extend rating and value-shape vocabulary, with explicit family/variant scope."
+    },
+    {
+      "id": "ACT-GAP-02",
+      "area": "mechanical",
+      "question": "Screw pitch vs lead per revolution and starts; do not infer lead.",
+      "existing": [
+        "rgd:transmission_lead"
+      ],
+      "proposal": "Add pitch/starts or explicit screw geometry contract."
+    },
+    {
+      "id": "ACT-GAP-03",
+      "area": "end_effector",
+      "question": "Payload by grasp mode, gripping force total/per jaw, opening width vs jaw stroke, workpiece geometry.",
+      "existing": [
+        "rgd:mass",
+        "rgd:force",
+        "rgd:stroke"
+      ],
+      "proposal": "End-effector assembly profile with grasp-specific references, distinct payload mass."
+    },
+    {
+      "id": "ACT-GAP-04",
+      "area": "dynamic_and_lifetime",
+      "question": "Closing/opening time by travel/load and maintenance-free cycles vs lifetime to failure.",
+      "existing": [
+        "rgd:response_time",
+        "rgd:service_life_cycles"
+      ],
+      "proposal": "Cycle phase duration and maintenance interval semantics."
+    },
+    {
+      "id": "ACT-GAP-05",
+      "area": "structure_and_interfaces",
+      "question": "Morphological DOF, driven DOF, fingers, synergies; Ethernet/IP, UDP and USB descriptors; IP rating and certificates.",
+      "existing": [],
+      "proposal": "Separate assembly/geometry/interface and documentary vocabulary, not fabricated scalar quantities."
+    },
+    {
+      "id": "ACT-GAP-06",
+      "area": "unit_and_shape",
+      "question": "kN->N exact decimal factor; mixed-unit family ranges; unlabelled extent vectors and size options.",
+      "existing": [
+        "rgd:force",
+        "rgd:envelope_dimension",
+        "rgd:mechanical_power",
+        "rgd:input_power"
+      ],
+      "proposal": "Versioned conversion and shape extensions; distinguish units from rating and scope."
+    }
+  ],
+  "publication_authorized": false
+}
