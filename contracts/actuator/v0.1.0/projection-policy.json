@@ -1,0 +1,142 @@
+{
+  "version": "ACT-01C-v0.1-candidate",
+  "destination": "01_foundation/actuation_library.jsonc",
+  "scope": "new local unused key, detached preview only",
+  "rules": {
+    "mechanical_properties.weight_kg_float": {
+      "quantity": "rgd:mass",
+      "rating": "parameter",
+      "target": "model",
+      "unit": "kg"
+    },
+    "electrical_specs.input_voltage_nominal_v_float": {
+      "quantity": "rgd:voltage",
+      "rating": "nominal",
+      "target": "energy_port",
+      "unit": "V",
+      "extra": "dc_supply"
+    },
+    "electrical_specs.input_voltage_max_v_float": {
+      "quantity": "rgd:voltage",
+      "rating": "max",
+      "target": "energy_port",
+      "unit": "V",
+      "extra": "dc_supply"
+    },
+    "electrical_specs.peak_current_a_float": {
+      "quantity": "rgd:current",
+      "rating": "peak",
+      "target": "energy_port",
+      "unit": "A",
+      "extra": "dc_current"
+    },
+    "performance_limits.peak_torque_nm_float": {
+      "quantity": "rgd:torque",
+      "rating": "peak",
+      "target": "mechanical_axis",
+      "unit": "N.m",
+      "plane": "rgd:integrated_output",
+      "extra": "positive_rating"
+    },
+    "performance_limits.continuous_torque_nm_float": {
+      "quantity": "rgd:torque",
+      "rating": "continuous",
+      "target": "mechanical_axis",
+      "unit": "N.m",
+      "plane": "rgd:integrated_output",
+      "extra": "positive_rating"
+    },
+    "performance_limits.max_speed_rad_s_float": {
+      "quantity": "rgd:angular_speed",
+      "rating": "max",
+      "target": "mechanical_axis",
+      "unit": "rad/s",
+      "plane": "rgd:integrated_output",
+      "extra": "positive_rating"
+    },
+    "mechanical_properties.rotor_inertia_kgm2_float": {
+      "quantity": "rgd:rotary_inertia",
+      "rating": "parameter",
+      "target": "mechanical_axis",
+      "unit": "kg.m2",
+      "plane": "rgd:rotor"
+    },
+    "mechanical_properties.gear_ratio_internal_float": {
+      "quantity": "rgd:transmission_ratio",
+      "rating": "parameter",
+      "target": "transmission",
+      "unit": "1",
+      "extra": "ratio"
+    },
+    "electrical_specs.phase_resistance_ohm_float": {
+      "quantity": "rgd:resistance",
+      "rating": "parameter",
+      "target": "energy_port",
+      "unit": "ohm",
+      "extra": "phase_winding"
+    },
+    "electrical_specs.phase_inductance_h_float": {
+      "quantity": "rgd:inductance",
+      "rating": "parameter",
+      "target": "energy_port",
+      "unit": "H",
+      "extra": "phase_winding"
+    }
+  },
+  "quantities": {
+    "rgd:voltage": "explicit_scalar_rules",
+    "rgd:current": "explicit_scalar_rules",
+    "rgd:motor_speed_constant": "sidecar_only",
+    "rgd:resistance": "explicit_scalar_rules",
+    "rgd:inductance": "explicit_scalar_rules",
+    "rgd:back_emf_constant": "sidecar_only",
+    "rgd:torque_constant": "sidecar_only",
+    "rgd:torque": "explicit_scalar_rules",
+    "rgd:angular_speed": "explicit_scalar_rules",
+    "rgd:force": "sidecar_only",
+    "rgd:linear_speed": "sidecar_only",
+    "rgd:stroke": "sidecar_only",
+    "rgd:angular_travel": "sidecar_only",
+    "rgd:rotary_backlash": "sidecar_only",
+    "rgd:linear_backlash": "sidecar_only",
+    "rgd:thermal_capacitance": "sidecar_only",
+    "rgd:thermal_resistance": "sidecar_only",
+    "rgd:temperature": "sidecar_only",
+    "rgd:mass": "explicit_scalar_rules",
+    "rgd:rotary_inertia": "explicit_scalar_rules",
+    "rgd:transmission_ratio": "explicit_scalar_rules",
+    "rgd:transmission_lead": "sidecar_only",
+    "rgd:efficiency": "sidecar_only",
+    "rgd:rotary_viscous_friction": "sidecar_only",
+    "rgd:rotary_coulomb_friction": "sidecar_only",
+    "rgd:moving_mass": "sidecar_only",
+    "rgd:linear_viscous_friction": "sidecar_only",
+    "rgd:linear_coulomb_friction": "sidecar_only",
+    "rgd:pressure": "sidecar_only",
+    "rgd:volumetric_flow": "sidecar_only",
+    "rgd:fluid_volume": "sidecar_only",
+    "rgd:volume_change_fraction": "sidecar_only",
+    "rgd:strain": "sidecar_only",
+    "rgd:young_modulus": "sidecar_only",
+    "rgd:rotary_stiffness": "sidecar_only",
+    "rgd:linear_stiffness": "sidecar_only",
+    "rgd:response_time": "sidecar_only",
+    "rgd:duty_cycle": "sidecar_only",
+    "rgd:mechanical_power": "sidecar_only",
+    "rgd:input_power": "sidecar_only",
+    "rgd:energy_per_cycle": "sidecar_only",
+    "rgd:envelope_dimension": "sidecar_only",
+    "rgd:output_resolution": "sidecar_only",
+    "rgd:linear_resolution": "sidecar_only",
+    "rgd:repeatability_angle": "sidecar_only",
+    "rgd:repeatability_length": "sidecar_only",
+    "rgd:service_life_cycles": "sidecar_only",
+    "rgd:rest_length": "sidecar_only",
+    "rgd:burst_pressure": "sidecar_only",
+    "rgd:latency": "sidecar_only"
+  },
+  "notes": [
+    "No curves, ranges, command limits, controller gains, calibration, automatic alias matching or existing-key replacement. Pending claims are preview-only. All source conditions and assertions remain in report.",
+    "Projection requires known contexts, exact normalized scalar decimal roundtrip to JSON number, no unresolved dispute/multiple subject claims. The Core fragment is open and not a full physical schema."
+  ]
+}

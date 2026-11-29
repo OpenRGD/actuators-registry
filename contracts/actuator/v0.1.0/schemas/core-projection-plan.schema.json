@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openrgd:actuator:core-projection-plan:v0.1-candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0-candidate"
+    },
+    "record_kind": {
+      "const": "actuator_core_projection_plan"
+    },
+    "maturity": {
+      "const": "candidate"
+    },
+    "model_pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "pattern": "^urn:openrgd:actuator:model:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "digest_profile": {
+          "const": "OPENRGD_ACTUATOR_MODEL_JSON_BYTES_SHA256_V0_1"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "model_id",
+        "revision",
+        "digest_profile",
+        "digest"
+      ]
+    },
+    "assertion_bundle_digest_profile": {
+      "const": "OPENRGD_ACTUATOR_ASSERTION_JSON_BYTES_SHA256_V0_1"
+    },
+    "assertion_bundle_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "projection_policy_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "core_review_commit": {
+      "const": "06fd57f37b7dd810734873608e694e105258e0e0"
+    },
+    "core_source_root": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "core_profile_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "local_catalog_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,159}$(?![\\s\\S])"
+    },
+    "mode": {
+      "const": "new_unused_key_preview"
+    },
+    "selections": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "enum": [
+              "mechanical_properties.weight_kg_float",
+              "electrical_specs.input_voltage_nominal_v_float",
+              "electrical_specs.input_voltage_max_v_float",
+              "electrical_specs.peak_current_a_float",
+              "performance_limits.peak_torque_nm_float",
+              "performance_limits.continuous_torque_nm_float",
+              "performance_limits.max_speed_rad_s_float",
+              "mechanical_properties.rotor_inertia_kgm2_float",
+              "mechanical_properties.gear_ratio_internal_float",
+              "electrical_specs.phase_resistance_ohm_float",
+              "electrical_specs.phase_inductance_h_float"
+            ]
+          },
+          "assertion_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "field",
+          "assertion_ref",
+          "reason"
+        ]
+      }
+    },
+    "publication_authorized": {
+      "const": false
+    },
+    "physical_execution_authorized": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "maturity",
+    "model_pin",
+    "assertion_bundle_digest_profile",
+    "assertion_bundle_digest",
+    "projection_policy_digest",
+    "core_review_commit",
+    "core_source_root",
+    "core_profile_digest",
+    "local_catalog_key",
+    "mode",
+    "selections",
+    "publication_authorized",
+    "physical_execution_authorized"
+  ]
+}
