@@ -1,0 +1,20 @@
+{
+  "milestone": "ACT-02A",
+  "maturity": "candidate",
+  "normative": false,
+  "base": "3c23dafa4011fbe201438a285cfca6139f512dab",
+  "source_of_truth_proposal": "postgresql_transactional_ledger_and_exact_artifacts",
+  "prototype": "local_sqlite_private_only",
+  "gates": {
+    "technical_ci": "verify_exact_head",
+    "production_database": "not_provisioned",
+    "authenticated_review": "hold",
+    "publication": "hold",
+    "public_api": "design_only_disabled",
+    "portal": "not_deployed",
+    "core_owner": "hold"
+  },
+  "publication_authorized": false,
+  "physical_execution_authorized": false,
+  "next": "ACT-02B"
+}
