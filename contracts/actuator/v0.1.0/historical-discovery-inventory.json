@@ -1,0 +1,257 @@
+{
+  "milestone": "ACT-02B.3A",
+  "observed_date": "2026-11-29",
+  "maturity": "candidate",
+  "scope": "aggregate counts only; no private raw data, source URLs, row IDs or row digests in public repository",
+  "encoding": "positional_array_v1",
+  "datasets": [
+    {
+      "name": "applications",
+      "scope": "robot_and_market_context",
+      "records": 36,
+      "width": 20,
+      "shape_matches": 36,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "competitor_cluster_matrix",
+      "scope": "discovery_context",
+      "records": 1148,
+      "width": 6,
+      "shape_matches": 1148,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "competitors",
+      "scope": "discovery_context",
+      "records": 28,
+      "width": 19,
+      "shape_matches": 28,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "content_briefs",
+      "scope": "discovery_context",
+      "records": 50,
+      "width": 25,
+      "shape_matches": 50,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 1
+    },
+    {
+      "name": "data_dictionary",
+      "scope": "layout_reference",
+      "records": 429,
+      "width": 6,
+      "shape_matches": 429,
+      "missing_legacy_source_row_id": 429,
+      "lexical_hits": 0
+    },
+    {
+      "name": "evidence_assertions",
+      "scope": "priority_review",
+      "records": 99,
+      "width": 16,
+      "shape_matches": 99,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "internal_linking_matrix",
+      "scope": "discovery_context",
+      "records": 601,
+      "width": 7,
+      "shape_matches": 601,
+      "missing_legacy_source_row_id": 601,
+      "lexical_hits": 0
+    },
+    {
+      "name": "italian_organization_candidates",
+      "scope": "priority_review",
+      "records": 66,
+      "width": 35,
+      "shape_matches": 66,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 4
+    },
+    {
+      "name": "italian_research_map",
+      "scope": "robot_and_market_context",
+      "records": 14,
+      "width": 20,
+      "shape_matches": 14,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "keywords",
+      "scope": "discovery_context",
+      "records": 573,
+      "width": 21,
+      "shape_matches": 573,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 1
+    },
+    {
+      "name": "knowledge_graph_model",
+      "scope": "layout_reference",
+      "records": 12,
+      "width": 6,
+      "shape_matches": 12,
+      "missing_legacy_source_row_id": 12,
+      "lexical_hits": 0
+    },
+    {
+      "name": "macroclusters",
+      "scope": "discovery_context",
+      "records": 41,
+      "width": 8,
+      "shape_matches": 41,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "market_and_policy_facts",
+      "scope": "robot_and_market_context",
+      "records": 8,
+      "width": 11,
+      "shape_matches": 8,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "organizations",
+      "scope": "priority_review",
+      "records": 127,
+      "width": 35,
+      "shape_matches": 127,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 5
+    },
+    {
+      "name": "potential_pages",
+      "scope": "discovery_context",
+      "records": 437,
+      "width": 11,
+      "shape_matches": 437,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "query_research_102",
+      "scope": "discovery_context",
+      "records": 102,
+      "width": 32,
+      "shape_matches": 102,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 2
+    },
+    {
+      "name": "robot_variants_example",
+      "scope": "robot_and_market_context",
+      "records": 2,
+      "width": 7,
+      "shape_matches": 2,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "robots",
+      "scope": "robot_and_market_context",
+      "records": 117,
+      "width": 50,
+      "shape_matches": 117,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "search_result_metadata",
+      "scope": "discovery_context",
+      "records": 930,
+      "width": 12,
+      "shape_matches": 930,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 2
+    },
+    {
+      "name": "site_audit",
+      "scope": "discovery_context",
+      "records": 18,
+      "width": 13,
+      "shape_matches": 18,
+      "missing_legacy_source_row_id": 18,
+      "lexical_hits": 0
+    },
+    {
+      "name": "sources",
+      "scope": "priority_review",
+      "records": 378,
+      "width": 15,
+      "shape_matches": 378,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 4
+    },
+    {
+      "name": "subclusters",
+      "scope": "discovery_context",
+      "records": 123,
+      "width": 7,
+      "shape_matches": 123,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 1
+    },
+    {
+      "name": "technologies",
+      "scope": "priority_review",
+      "records": 112,
+      "width": 24,
+      "shape_matches": 112,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 3
+    },
+    {
+      "name": "top100_actions",
+      "scope": "discovery_context",
+      "records": 100,
+      "width": 15,
+      "shape_matches": 100,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    },
+    {
+      "name": "top50_editorial_opportunities",
+      "scope": "discovery_context",
+      "records": 50,
+      "width": 14,
+      "shape_matches": 50,
+      "missing_legacy_source_row_id": 0,
+      "lexical_hits": 0
+    }
+  ],
+  "catalog": {
+    "organizations": 25,
+    "products": 10,
+    "manufacturer_links": 10,
+    "products_with_specs": 8,
+    "source_links": 10,
+    "capability_links": 20,
+    "legacy_verified_flags": 10
+  },
+  "lineage": {
+    "research_rows": 5601,
+    "import_runs": 1,
+    "missing_row_hash": 0,
+    "orphan_dataset": 0,
+    "orphan_import_run": 0,
+    "string_cells": 74059,
+    "legacy_evidence_assertions": 99,
+    "unique_same_run_source": 99,
+    "unique_same_run_robot_subject": 99,
+    "ambiguous": 0
+  },
+  "admitted_models": 0,
+  "publication_authorized": false
+}

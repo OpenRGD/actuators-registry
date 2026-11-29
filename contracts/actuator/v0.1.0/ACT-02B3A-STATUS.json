@@ -1,0 +1,14 @@
+{
+  "milestone": "ACT-02B.3A",
+  "maturity": "candidate",
+  "base": "7062f95931191be8f0a5440038a736714cba70d5",
+  "gates": {
+    "live_inventory": "pass",
+    "source_subject_join": "pass_scoped",
+    "decoder_ci": "verify_exact_head",
+    "normalization": "next",
+    "admission": "hold",
+    "publication": "hold"
+  },
+  "source_mutated": false
+}
