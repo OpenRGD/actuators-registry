@@ -1,0 +1,1218 @@
+{
+  "schema_version": "0.1.0-candidate",
+  "milestone": "ACT-02B.3B.1",
+  "maturity": "candidate",
+  "observed_date": "2026-11-29",
+  "scope": "public-source reconciliation plan; not catalog data release or reviewed identity binding",
+  "source_bytes_persisted": false,
+  "publication_authorized": false,
+  "physical_execution_authorized": false,
+  "sources": [
+    {
+      "id": "aw_mech",
+      "manufacturer": "AutomationWare",
+      "url": "https://automationware.it/linear-actuators/?lang=en",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Mech family and subfamilies",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "aw_motor",
+      "manufacturer": "AutomationWare",
+      "url": "https://automationware.it/aw-motors/?lang=en",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Servo motor family and AWM-B sizes",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "aw_motion",
+      "manufacturer": "AutomationWare",
+      "url": "https://automationware.it/aw-motion/",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Broader motor/drives summary",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "aw_download",
+      "manufacturer": "AutomationWare",
+      "url": "https://automationware.it/download/?lang=en",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Download landing page only",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "c3e",
+      "manufacturer": "Camozzi Automation",
+      "url": "https://media.camozzi.com/pdf/3E-ENG.pdf",
+      "observed_date": "2026-11-29",
+      "access": "pdf_text_and_selected_visual",
+      "document_version": "2025/07",
+      "scope": "3E general data and mechanical characteristics; PDF pages 1–2 visually inspected",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "c3e_shop",
+      "manufacturer": "Camozzi Automation",
+      "url": "https://shop.camozzi.com/store/camozzi/in/en/electric-actuation/series-3e/p/13-3e20-010001",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Specific assembled-cylinder order code",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "qr_catalog",
+      "manufacturer": "Camozzi Automation",
+      "url": "https://media.camozzi.com/pdf/QR-ENG.pdf",
+      "observed_date": "2026-11-29",
+      "access": "pdf_text_visual_unavailable",
+      "document_version": "2024/10",
+      "scope": "QR family general data and coding; screenshot unavailable",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "qr_instructions",
+      "manufacturer": "Camozzi Automation",
+      "url": "https://media.camozzi.com/pdf_doc/Instruction/pneumatic_actuation/Instruction_QR.pdf",
+      "observed_date": "2026-11-29",
+      "access": "pdf_text_and_selected_visual",
+      "document_version": "93-7505-0005 Rev.A / 5000024977 Ver.00",
+      "scope": "QR installation/use instructions; first page visually inspected",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "qr_list",
+      "manufacturer": "Camozzi Automation",
+      "url": "https://shop.camozzi.com/store/camozzi/ba/en/pneumatic-actuation/rotary-cylinders/series-qr/p/sub-series-qr-rotary-actuators",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Purchasable codes list and configuration options",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "qr_item",
+      "manufacturer": "Camozzi Automation",
+      "url": "https://shop.camozzi.com/store/camozzi/nz/en/pneumatic-actuation/rotary-cylinders/series-qr/p/10-qr20-000a",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "QR20A specific commercial configuration",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "gimatic_old",
+      "manufacturer": "Gimatic",
+      "url": "https://www.gimatic.com/wp-content/uploads/2024/02/BRO-PRODUCT-EN.pdf",
+      "observed_date": "2026-11-29",
+      "access": "unavailable",
+      "document_version": null,
+      "scope": "Historical brochure URL returned 404; no evidence extracted",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "gimatic_eoat",
+      "manufacturer": "Gimatic",
+      "url": "https://www.gimatic.com/wp-content/uploads/2024/09/EOAT-EN.pdf",
+      "observed_date": "2026-11-29",
+      "access": "pdf_text_visual_unavailable",
+      "document_version": null,
+      "scope": "EOAT portfolio; screenshot unavailable",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "rg2_item",
+      "manufacturer": "OnRobot",
+      "url": "https://b2b.onrobot.com/rg2/",
+      "observed_date": "2026-11-29",
+      "access": "html_text",
+      "document_version": null,
+      "scope": "RG2 item and vendor certification statement",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "rg2_ds",
+      "manufacturer": "OnRobot",
+      "url": "https://onrobot.com/sites/default/files/documents/Datasheet_RG2_v1.2_EN.pdf",
+      "observed_date": "2026-11-29",
+      "access": "pdf_text_visual_unavailable",
+      "document_version": "v1.2",
+      "scope": "Section 1.1 RG2; screenshot unavailable",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "sh_page",
+      "manufacturer": "qbrobotics",
+      "url": "https://qbrobotics.com/it/prodotti/qb-softhand-industry/",
+      "observed_date": "2026-11-29",
+      "access": "html_text",
+      "document_version": null,
+      "scope": "SoftHand Industry features and software/downloads",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "sh_ds",
+      "manufacturer": "qbrobotics",
+      "url": "https://qbrobotics.com/wp-content/uploads/2022/08/SHIN100_datasheet_r112.pdf",
+      "observed_date": "2026-11-29",
+      "access": "pdf_text_and_selected_visual",
+      "document_version": "March 2021, release 2.1.3 (printed)",
+      "scope": "Second PDF page, technical data, handedness, charts and chart notes",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "qb_page",
+      "manufacturer": "qbrobotics",
+      "url": "https://qbrobotics.com/it/prodotti/qbmove-advanced/",
+      "observed_date": "2026-11-29",
+      "access": "html_text",
+      "document_version": null,
+      "scope": "qbmove Advanced specifications and software",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "qb_ds",
+      "manufacturer": "qbrobotics",
+      "url": "https://qbrobotics.com/wp-content/uploads/2021/08/qbmove-Advanced-datasheet.pdf",
+      "observed_date": "2026-11-29",
+      "access": "unavailable",
+      "document_version": null,
+      "scope": "Datasheet link identified; retrieval exceeded tool size limit",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "egu_ei",
+      "manufacturer": "SCHUNK",
+      "url": "https://schunk.com/it/it/sistemi-di-presa/pinza-parallela/egu/egu-50-ei-m-sd/p/000000000001504580",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Exact EGU 50-EI-M-SD, ID 1504580",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "egu_ec",
+      "manufacturer": "SCHUNK",
+      "url": "https://schunk.com/it/it/sistemi-di-presa/pinza-parallela/egu/egu-50-ec-m-b/p/000000000001491546",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Exact EGU 50-EC-M-B, ID 1491546",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "gep_series",
+      "manufacturer": "Zimmer Group",
+      "url": "https://www.zimmer-group.com/en-us/products/components/handling-technology/2-jaw-parallel-grippers/series-gep2000",
+      "observed_date": "2026-11-29",
+      "access": "html_text",
+      "document_version": null,
+      "scope": "Series features and control options",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "gep_overview",
+      "manufacturer": "Zimmer Group",
+      "url": "https://www.zimmer-group.com/fileadmin/daten/service/download-center/allgemein/PRODUCT_OVERVIEW_EN.pdf",
+      "observed_date": "2026-11-29",
+      "access": "pdf_text_visual_unavailable",
+      "document_version": null,
+      "scope": "Printed product overview grippers table, GEP2000 row (printed p. 8); screenshot unavailable",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "gep_category",
+      "manufacturer": "Zimmer Group",
+      "url": "https://www.zimmer-group.com/en-us/products/components/handling-technology/2-jaw-parallel-grippers",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Category-level series summary; narrower force range",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "gep_variant_list",
+      "manufacturer": "Zimmer Group",
+      "url": "https://www.zimmer-group.com/en-us/products/components/handling-technology/2-jaw-parallel-grippers/series-gep2000",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Indexed order-number list, nominal force column; not complete enumeration",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    },
+    {
+      "id": "gep_item",
+      "manufacturer": "Zimmer Group",
+      "url": "https://www.zimmer-group.com/en/products/components/handling-technology/2-jaw-parallel-grippers/series-gep2000/products/gep2006il-00-b",
+      "observed_date": "2026-11-29",
+      "access": "indexed_text",
+      "document_version": null,
+      "scope": "Exact GEP2006IL-00-B technical data and four force levels",
+      "content_digest": null,
+      "rights_state": "unknown",
+      "source_authenticity_verified": false,
+      "redistribution_authorized": false
+    }
+  ],
+  "products": [
+    {
+      "manufacturer": "AutomationWare",
+      "name": "AutomationWare Mech Series",
+      "identity_scope": "family",
+      "source_refs": [
+        "aw_mech",
+        "aw_download"
+      ],
+      "identity_notes": "Mech Value; Mech Line, Force, Plus; Mech Extreme. Motor arrangements and screw options require separate variants. No exact order code established.",
+      "order_code_candidates": [],
+      "fields": [
+        {
+          "pointer": "/specs_jsonb/control",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "aw_mech",
+              "locator": "Mech introduction"
+            }
+          ],
+          "note": "Electronic drive and encoder are offered options; do not treat as installed hardware.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/subfamilies",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "aw_mech",
+              "locator": "Subfamily headings"
+            }
+          ],
+          "note": "Five named lines are separate commercial groupings.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/max_speed_up_to_m_s",
+          "decision": "not_located",
+          "evidence": [
+            {
+              "source": "aw_mech",
+              "locator": "Family introduction and subfamily descriptions"
+            }
+          ],
+          "note": "Specific 2 m/s value not located in reviewed official text. Seek model tables; retain historical claim.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/line_force_plus_thrust_over_kn",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "aw_mech",
+              "locator": "Mech Line - Force - Plus"
+            }
+          ],
+          "note": "Thrust greater than 200 kN is a subfamily statement, not an exact maximum or nominal value.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/mech_extreme_dynamic_load_up_to_kn",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "aw_mech",
+              "locator": "Mech Extreme"
+            }
+          ],
+          "note": "700 kN dynamic load is not proven equivalent to output thrust.",
+          "variant_label": null
+        }
+      ]
+    },
+    {
+      "manufacturer": "AutomationWare",
+      "name": "AW-Motors",
+      "identity_scope": "family",
+      "source_refs": [
+        "aw_motor",
+        "aw_motion",
+        "aw_download"
+      ],
+      "identity_notes": "Six named sizes AWM-B05/B07/B10/B14/B20/B26. Body lengths, supply/winding and natural versus forced cooling are separate configurations.",
+      "order_code_candidates": [],
+      "fields": [
+        {
+          "pointer": "/specs_jsonb/feedback",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "aw_motor",
+              "locator": "AW-Motors summary"
+            }
+          ],
+          "note": "Encoder or resolver alternatives; exact configuration unresolved.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/power_range",
+          "decision": "discrepancy_review",
+          "evidence": [
+            {
+              "source": "aw_motor",
+              "locator": "AW-Motors summary"
+            },
+            {
+              "source": "aw_motion",
+              "locator": "AW-Motors paragraph"
+            }
+          ],
+          "note": "Product page states 150 W–12.8 kW; broader overview extends above 100 kW. Scope and power boundary unresolved.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/stall_torque_range",
+          "decision": "discrepancy_review",
+          "evidence": [
+            {
+              "source": "aw_motor",
+              "locator": "AW-Motors summary; AWM-B26 Servoventilato"
+            }
+          ],
+          "note": "Summary ceiling 400 N·m vs B26 forced-air S1 figure 445 N·m. Do not infer equal ratings or overwrite.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/max_speed_on_request_rpm",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "aw_motor",
+              "locator": "AW-Motors summary"
+            }
+          ],
+          "note": "6000 rpm applies on request, not standard for all variants.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/standard_rated_speed_rpm",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "aw_motor",
+              "locator": "AW-Motors summary"
+            }
+          ],
+          "note": "3000 rpm is described as starting rated speed; no exact model-wide rating inferred.",
+          "variant_label": null
+        }
+      ]
+    },
+    {
+      "manufacturer": "Camozzi Automation",
+      "name": "Camozzi Series 3E",
+      "identity_scope": "configurable_family",
+      "source_refs": [
+        "c3e",
+        "c3e_shop"
+      ],
+      "identity_notes": "Coding specifies size, ball screw, stroke, pitch, construction and optional motor assembly. Bare cylinder and assembled motor are separate boundaries.",
+      "order_code_candidates": [
+        {
+          "code": "3E020BS0100P10M/PMA00",
+          "label": "3E assembled-motor configuration",
+          "source": "c3e_shop",
+          "locator": "Product heading / configuration code",
+          "status": "manufacturer_listed_code_candidate",
+          "model_id": null
+        }
+      ],
+      "fields": [
+        {
+          "pointer": "/specs_jsonb/sizes_mm",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "c3e",
+              "locator": "Printed p. 2, coding examples / mechanical characteristics"
+            }
+          ],
+          "note": "20 and 32 are size designations, not asserted envelope axes.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/max_force_n",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "c3e",
+              "locator": "Printed p. 2, mechanical characteristics, max force and footnote B"
+            }
+          ],
+          "note": "Family ceiling 1000 N for size 32; size 20 is lower; dependent on stroke.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/max_speed_m_s",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "c3e",
+              "locator": "Printed p. 2, mechanical characteristics, max linear speed and footnote B"
+            }
+          ],
+          "note": "Pitch-dependent ceiling; no unconditional operating point.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/max_stroke_mm",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "c3e",
+              "locator": "Printed p. 2, mechanical characteristics, min/max stroke"
+            }
+          ],
+          "note": "500 mm family maximum; size 20 limited to 300 mm.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/screw_pitch_mm",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "c3e",
+              "locator": "Printed p. 2, coding examples, P03/P10"
+            }
+          ],
+          "note": "3 and 10 mm are discrete pitch choices, not continuous range or inferred screw lead.",
+          "variant_label": null
+        }
+      ]
+    },
+    {
+      "manufacturer": "Camozzi Automation",
+      "name": "Camozzi Series QR",
+      "identity_scope": "configurable_family",
+      "source_refs": [
+        "qr_catalog",
+        "qr_instructions",
+        "qr_list",
+        "qr_item"
+      ],
+      "identity_notes": "Nine listed codes across five sizes; A mechanical-stop and S shock-absorber variants differ. Family pressure range must retain size/cushioning conditions. No historical specs to compare.",
+      "order_code_candidates": [
+        {
+          "code": "QR20A",
+          "label": "QR20A",
+          "source": "qr_item",
+          "locator": "Product heading and facet features; size 20 and mechanical stop",
+          "status": "manufacturer_listed_code_candidate",
+          "model_id": null
+        }
+      ],
+      "fields": []
+    },
+    {
+      "manufacturer": "Gimatic",
+      "name": "Gimatic Grippers & EOAT",
+      "identity_scope": "portfolio",
+      "source_refs": [
+        "gimatic_old",
+        "gimatic_eoat"
+      ],
+      "identity_notes": "Historical brochure URL unavailable. Replacement official EOAT brochure confirms a portfolio of grippers, auxiliary tools and custom assemblies, not a single actuator. No model code or technical field assigned.",
+      "order_code_candidates": [],
+      "fields": []
+    },
+    {
+      "manufacturer": "OnRobot",
+      "name": "OnRobot RG2",
+      "identity_scope": "named_composite_module",
+      "source_refs": [
+        "rg2_item",
+        "rg2_ds"
+      ],
+      "identity_notes": "RG2 item 102012; distinct from RG2-FT. Datasheet v1.2 is document revision, not proven hardware revision.",
+      "order_code_candidates": [
+        {
+          "code": "102012",
+          "label": "RG2",
+          "source": "rg2_item",
+          "locator": "Information / Item No.",
+          "status": "manufacturer_listed_code_candidate",
+          "model_id": null
+        }
+      ],
+      "fields": [
+        {
+          "pointer": "/specs_jsonb/stroke_mm",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "rg2_ds",
+              "locator": "Section 1.1, General Properties, Total stroke (adjustable)"
+            }
+          ],
+          "note": "110 mm is total adjustable stroke, not per-jaw travel.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/payload_kg",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "rg2_ds",
+              "locator": "Section 1.1, General Properties, Payload Force Fit / Form Fit"
+            }
+          ],
+          "note": "2 kg force-fit and 5 kg form-fit are different maximum payload claims.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/certification",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "rg2_item",
+              "locator": "RG2 description"
+            }
+          ],
+          "note": "Vendor TÜV certification statement only; certificate number, revision and scope still required.",
+          "variant_label": null
+        }
+      ]
+    },
+    {
+      "manufacturer": "qbrobotics",
+      "name": "qb SoftHand Industry",
+      "identity_scope": "named_composite_module",
+      "source_refs": [
+        "sh_page",
+        "sh_ds"
+      ],
+      "identity_notes": "Right and left versions documented; external driver and interchangeable gloves change configuration boundary. Do not allocate one code or infer handedness from name.",
+      "order_code_candidates": [],
+      "fields": [
+        {
+          "pointer": "/specs_jsonb/dof",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "sh_page",
+              "locator": "Specifications, DOF/synergy statement"
+            }
+          ],
+          "note": "19 kinematic DOFs; no independent controlled-DOF count inferred.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/fingers",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "sh_page",
+              "locator": "Specifications, anthropomorphic fingers"
+            }
+          ],
+          "note": "Five fingers; not five independent drives.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/software",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "sh_page",
+              "locator": "Specifications and Software download section"
+            }
+          ],
+          "note": "ROS/ROS2, C++ API and URCap listed; version compatibility not verified.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/actuation",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "sh_page",
+              "locator": "Specifications, DOF/synergy statement"
+            }
+          ],
+          "note": "One motor and one synergy reported, not internal motor model identification.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/weight_kg",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "sh_ds",
+              "locator": "PDF p. 2, Mechanical, weight nominal"
+            }
+          ],
+          "note": "0.99 kg nominal assembly claim; included accessories and exact handed variant unresolved.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/protection",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "sh_ds",
+              "locator": "PDF p. 2, Features / normative compliance"
+            }
+          ],
+          "note": "IP65 vendor claim; not independent certification or operational safety.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/closing_time_s",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "sh_ds",
+              "locator": "PDF p. 2, Mechanical, full closing time maximum"
+            }
+          ],
+          "note": "1.2 s is maximum full-closing time, not generic response latency.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/communications",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "sh_ds",
+              "locator": "PDF p. 2, Control"
+            }
+          ],
+          "note": "EtherCAT and UDP plus digital I/O; external driver boundary retained.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/pinch_grasp_payload_kg",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "sh_ds",
+              "locator": "PDF p. 2, Mechanical and maximum payload chart; chart notes"
+            }
+          ],
+          "note": "0.6 kg maximum pinch claim; depends on shape, diameter, friction and operating context.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/power_grasp_payload_kg",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "sh_ds",
+              "locator": "PDF p. 2, Mechanical and maximum payload chart; chart notes"
+            }
+          ],
+          "note": "2 kg maximum power grasp claim; hanging payload is separate; no generic safe payload.",
+          "variant_label": null
+        }
+      ]
+    },
+    {
+      "manufacturer": "qbrobotics",
+      "name": "qbmove Advanced",
+      "identity_scope": "named_actuator",
+      "source_refs": [
+        "qb_page",
+        "qb_ds"
+      ],
+      "identity_notes": "Named variable-stiffness actuator; hardware revision and exact order code unresolved. Manufacturer datasheet link found but content unavailable; product page is the basis of this review.",
+      "order_code_candidates": [],
+      "fields": [
+        {
+          "pointer": "/specs_jsonb/software",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "qb_page",
+              "locator": "Specifications and Software download section"
+            }
+          ],
+          "note": "Compatibility claims only.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/weight_kg",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "qb_page",
+              "locator": "Specifications, weight"
+            }
+          ],
+          "note": "0.45 kg stated; assembly boundary unresolved.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/interfaces",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "qb_page",
+              "locator": "Specifications, interface"
+            }
+          ],
+          "note": "USB and RS485 listed; no device binding.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/rotation_deg",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "qb_page",
+              "locator": "Specifications, rotation interval"
+            }
+          ],
+          "note": "Signed ±180°; output origin and conditions unresolved.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/dimensions_mm",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "qb_page",
+              "locator": "Specifications, dimensions"
+            }
+          ],
+          "note": "66 mm on each listed dimension; coordinate frame not established.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/nominal_torque_nm",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "qb_page",
+              "locator": "Specifications, nominal torque"
+            }
+          ],
+          "note": "5.5 N·m nominal; cannot infer continuous rating.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/nominal_voltage_v",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "qb_page",
+              "locator": "Specifications, nominal voltage"
+            }
+          ],
+          "note": "24 V nominal; winding/supply and electrical convention need review.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/nominal_speed_rad_s",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "qb_page",
+              "locator": "Specifications, nominal speed"
+            }
+          ],
+          "note": "5.5 rad/s nominal, not max/no-load.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/variable_stiffness_nm_rad",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "qb_page",
+              "locator": "Specifications, variable compliance entry"
+            }
+          ],
+          "note": "0.5–83.5 N·m/rad stated with stiffness dimensions; terminology, reference and conditions need datasheet confirmation.",
+          "variant_label": null
+        }
+      ]
+    },
+    {
+      "manufacturer": "SCHUNK",
+      "name": "SCHUNK EGU 50",
+      "identity_scope": "configurable_family",
+      "source_refs": [
+        "egu_ei",
+        "egu_ec"
+      ],
+      "identity_notes": "Different communication and dustproof configuration; two exact commercial article IDs. No ACT UUID allocated.",
+      "order_code_candidates": [
+        {
+          "code": "1504580",
+          "label": "EGU 50-EI-M-SD",
+          "source": "egu_ei",
+          "locator": "Product heading / ID",
+          "status": "manufacturer_listed_code_candidate",
+          "model_id": null
+        },
+        {
+          "code": "1491546",
+          "label": "EGU 50-EC-M-B",
+          "source": "egu_ec",
+          "locator": "Product heading / ID",
+          "status": "manufacturer_listed_code_candidate",
+          "model_id": null
+        }
+      ],
+      "fields": [
+        {
+          "pointer": "/specs_jsonb/variant_examples",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "egu_ei",
+              "locator": "Product heading and article ID"
+            },
+            {
+              "source": "egu_ec",
+              "locator": "Product heading and article ID"
+            }
+          ],
+          "note": "Two different orderable variants; never merge or treat the first page as second variant evidence.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/0/model",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "egu_ei",
+              "locator": "Product heading / article ID"
+            }
+          ],
+          "note": "Exact manufacturer label and distinct article ID.",
+          "variant_label": "EGU 50-EI-M-SD"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/0/interface",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "egu_ei",
+              "locator": "Product description, communication interface"
+            }
+          ],
+          "note": "Protocol tied to the exact variant.",
+          "variant_label": "EGU 50-EI-M-SD"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/0/voltage_v",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "egu_ei",
+              "locator": "Technical details, power supply"
+            }
+          ],
+          "note": "24 V supply stated; do not infer winding voltage.",
+          "variant_label": "EGU 50-EI-M-SD"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/0/stroke_per_jaw_mm",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "egu_ei",
+              "locator": "Technical details, stroke per jaw"
+            }
+          ],
+          "note": "Separate per-jaw travel for each variant.",
+          "variant_label": "EGU 50-EI-M-SD"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/0/gripping_force_min_n",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "egu_ei",
+              "locator": "Technical details, minimum gripping force"
+            }
+          ],
+          "note": "Minimum setting, not continuous/peak or per-jaw force inferred.",
+          "variant_label": "EGU 50-EI-M-SD"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/0/gripping_force_max_n",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "egu_ei",
+              "locator": "Technical details, maximum gripping force"
+            }
+          ],
+          "note": "Maximum setting; geometry and force convention still need review.",
+          "variant_label": "EGU 50-EI-M-SD"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/1/model",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "egu_ec",
+              "locator": "Product heading / article ID"
+            }
+          ],
+          "note": "Exact manufacturer label and distinct article ID.",
+          "variant_label": "EGU 50-EC-M-B"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/1/interface",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "egu_ec",
+              "locator": "Product description, communication interface"
+            }
+          ],
+          "note": "Protocol tied to the exact variant.",
+          "variant_label": "EGU 50-EC-M-B"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/1/voltage_v",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "egu_ec",
+              "locator": "Technical details, power supply"
+            }
+          ],
+          "note": "24 V supply stated; do not infer winding voltage.",
+          "variant_label": "EGU 50-EC-M-B"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/1/stroke_per_jaw_mm",
+          "decision": "corroborated",
+          "evidence": [
+            {
+              "source": "egu_ec",
+              "locator": "Technical details, stroke per jaw"
+            }
+          ],
+          "note": "Separate per-jaw travel for each variant.",
+          "variant_label": "EGU 50-EC-M-B"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/1/gripping_force_min_n",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "egu_ec",
+              "locator": "Technical details, minimum gripping force"
+            }
+          ],
+          "note": "Minimum setting, not continuous/peak or per-jaw force inferred.",
+          "variant_label": "EGU 50-EC-M-B"
+        },
+        {
+          "pointer": "/specs_jsonb/variant_examples/1/gripping_force_max_n",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "egu_ec",
+              "locator": "Technical details, maximum gripping force"
+            }
+          ],
+          "note": "Maximum setting; geometry and force convention still need review.",
+          "variant_label": "EGU 50-EC-M-B"
+        }
+      ]
+    },
+    {
+      "manufacturer": "Zimmer Group",
+      "name": "Zimmer GEP2000",
+      "identity_scope": "configurable_family",
+      "source_refs": [
+        "gep_series",
+        "gep_overview",
+        "gep_category",
+        "gep_variant_list",
+        "gep_item"
+      ],
+      "identity_notes": "GEP2000 size and IO-Link/I/O, protection and force-setting variants. Exact order code example is a new discovery candidate, not historical identity equivalence.",
+      "order_code_candidates": [
+        {
+          "code": "GEP2006IL-00-B",
+          "label": "GEP2006IL-00-B",
+          "source": "gep_item",
+          "locator": "Product heading and Technical Data",
+          "status": "manufacturer_listed_code_candidate",
+          "model_id": null
+        }
+      ],
+      "fields": [
+        {
+          "pointer": "/specs_jsonb/ip_class",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "gep_series",
+              "locator": "Series features"
+            },
+            {
+              "source": "gep_item",
+              "locator": "Technical Data, protection"
+            }
+          ],
+          "note": "IP40/IP54 are alternatives; exact example IP40.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/weight_kg",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "gep_overview",
+              "locator": "Grippers at a glance, GEP2000 row, printed p. 8"
+            },
+            {
+              "source": "gep_item",
+              "locator": "Technical Data, weight"
+            }
+          ],
+          "note": "Family 0.18–1.3 kg spans variants; exact example 0.18 kg.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/gripping_force_n",
+          "decision": "discrepancy_review",
+          "evidence": [
+            {
+              "source": "gep_overview",
+              "locator": "GEP2000 row, gripping force"
+            },
+            {
+              "source": "gep_category",
+              "locator": "GEP2000 series summary"
+            },
+            {
+              "source": "gep_item",
+              "locator": "Technical Data, nominal gripping force and force levels"
+            }
+          ],
+          "note": "Overview 40–500 N vs category 145–500 N. Example separates nominal 145 N from level 1 at 40 N; retain scope difference, no automatic replacement.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/stroke_per_jaw_mm",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "gep_overview",
+              "locator": "GEP2000 row, stroke per jaw"
+            },
+            {
+              "source": "gep_item",
+              "locator": "Technical Data, stroke per jaw"
+            }
+          ],
+          "note": "6–20 mm is family span; exact example 6 mm, no double-travel inference.",
+          "variant_label": null
+        },
+        {
+          "pointer": "/specs_jsonb/maintenance_free_cycles_max",
+          "decision": "scope_refinement",
+          "evidence": [
+            {
+              "source": "gep_series",
+              "locator": "Series features, maintenance-free cycles"
+            },
+            {
+              "source": "gep_item",
+              "locator": "Technical Data, B10d value"
+            }
+          ],
+          "note": "Up to 10 million maintenance-free cycles is distinct from B10d, even when numbers coincide.",
+          "variant_label": null
+        }
+      ]
+    }
+  ]
+}
