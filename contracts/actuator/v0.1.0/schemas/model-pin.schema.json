@@ -7,7 +7,7 @@
   "properties": {
     "model_id": {
       "type": "string",
-      "pattern": "^urn:openrgd:actuator:model:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      "pattern": "^urn:openrgd:actuator:model:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])"
     },
     "revision": {
       "type": "integer",
@@ -19,7 +19,7 @@
     },
     "digest": {
       "type": "string",
-      "pattern": "^sha256:[0-9a-f]{64}$"
+      "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
     }
   },
   "required": [

@@ -78,6 +78,11 @@ class IdentityTests(unittest.TestCase):
     def test_bad_model_id(self):
         self.bad(lambda r: r.update(model_id="tmotor/ak80_9_v2"))
 
+    def test_trailing_newline_identifiers(self):
+        self.bad(lambda r: r.update(model_id=r["model_id"]+"\n"))
+        self.bad(lambda r: r["outputs"][0].update(id="rotor\n"))
+        self.bad(lambda r: r["classification"]["principles"].append("futurelab:unknown\n"))
+
     def test_unknown_rgd_term(self):
         self.bad(lambda r: r["classification"]["principles"].append("rgd:invented"))
 
