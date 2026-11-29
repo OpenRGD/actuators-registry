@@ -1,0 +1,17 @@
+{
+  "milestone": "ACT-01B",
+  "maturity": "candidate",
+  "normative": false,
+  "base": "3af4ac2ffa77c86fcfa74c10760d6faea0dc373f",
+  "scope": "offline assertion bundle, conditions, evidence and explicit conversion",
+  "gates": {
+    "ci": "verify_exact_head",
+    "core_owner_acceptance": "hold",
+    "publication": "hold",
+    "runtime": "out_of_scope"
+  },
+  "publication_authorized": false,
+  "physical_execution_authorized": false,
+  "evidence_verified": false,
+  "next": "ACT-01C"
+}
