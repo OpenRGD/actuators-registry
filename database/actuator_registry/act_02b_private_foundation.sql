@@ -10,7 +10,7 @@ CREATE TABLE actuator_registry.artifact (
  CHECK(digest='sha256:'||encode(pg_catalog.sha256(payload),'hex'))
 );
 CREATE TABLE actuator_registry.model_revision (
- model_id text NOT NULL CHECK(model_id ~ '^urn:openrgd:actuator:model:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' AND length(model_id)=62),
+ model_id text NOT NULL CHECK(model_id ~ '^urn:openrgd:actuator:model:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' AND length(model_id)=63),
  revision integer NOT NULL CHECK(revision>=1),
  digest text NOT NULL UNIQUE REFERENCES actuator_registry.artifact(digest),
  data_class text NOT NULL CHECK(data_class IN ('synthetic_fixture','unreviewed_candidate')),
