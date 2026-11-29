@@ -1,0 +1,14 @@
+{
+  "milestone": "ACT-02B.2A",
+  "maturity": "candidate",
+  "base": "7062f95931191be8f0a5440038a736714cba70d5",
+  "gates": {
+    "metadata_audit": "pass",
+    "public_rehearsal_rollback": "pass",
+    "legacy_owner_regression": "hold",
+    "managed_net_owner": "hold",
+    "production_login": "hold",
+    "publication": "hold"
+  },
+  "durable_database_change": false
+}
