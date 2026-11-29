@@ -1,0 +1,482 @@
+{
+  "schema_version": "0.1.0-candidate",
+  "maturity": "candidate",
+  "historical_registry": {
+    "commit": "e1bce20b3092c2e7225a849ea07d33c565af2b15",
+    "path": "schemas/actuator_model_schema.jsonc",
+    "group_dispositions": {
+      "meta_group": "identity_metadata_and_unverified_provenance_review",
+      "lineage_group": "explicit_revision_or_consumer_local_lineage_review",
+      "assets_uri_map": "defer_asset_evidence_rights_ACT_01B",
+      "overrides_group": "consumer_local_only",
+      "local_extensions_group": "consumer_local_only",
+      "vendor_extensions_group": "preserve_opaque_namespaced_review",
+      "llm_guidance": "documentation_not_executable"
+    },
+    "quantities": {
+      "electrical_specs.input_voltage_nominal_v_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:voltage",
+        "note": "nominal"
+      },
+      "electrical_specs.input_voltage_max_v_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:voltage",
+        "note": "max"
+      },
+      "electrical_specs.kv_rating_rpm_v_float": {
+        "disposition": "requires_conversion_context",
+        "quantity": "rgd:motor_speed_constant",
+        "note": "rpm/V -> rad/s/V, multiply 2*pi/60 only after winding/reference semantics"
+      },
+      "electrical_specs.phase_resistance_ohm_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:resistance",
+        "note": ""
+      },
+      "electrical_specs.phase_inductance_h_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:inductance",
+        "note": ""
+      },
+      "electrical_specs.back_emf_constant_kev_v_per_rad_s_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:back_emf_constant",
+        "note": ""
+      },
+      "electrical_specs.torque_constant_kt_nm_a_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:torque_constant",
+        "note": ""
+      },
+      "electrical_specs.peak_current_a_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:current",
+        "note": "peak"
+      },
+      "electrical_specs.continuous_current_a_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:current",
+        "note": "continuous"
+      },
+      "performance_limits.peak_torque_nm_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:torque",
+        "note": "peak, not stall"
+      },
+      "performance_limits.continuous_torque_nm_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:torque",
+        "note": "continuous"
+      },
+      "performance_limits.max_speed_rad_s_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:angular_speed",
+        "note": "max, not necessarily no-load"
+      },
+      "performance_limits.peak_force_n_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:force",
+        "note": "peak"
+      },
+      "performance_limits.continuous_force_n_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:force",
+        "note": "continuous"
+      },
+      "performance_limits.max_linear_speed_m_s_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:linear_speed",
+        "note": ""
+      },
+      "performance_limits.stroke_m_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:stroke",
+        "note": ""
+      },
+      "performance_limits.rotary_backlash_arcmin_float": {
+        "disposition": "requires_conversion_context",
+        "quantity": "rgd:rotary_backlash",
+        "note": "arcmin -> rad multiply pi/10800"
+      },
+      "performance_limits.linear_backlash_m_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:linear_backlash",
+        "note": ""
+      },
+      "thermal_properties.thermal_mass_j_k_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:thermal_capacitance",
+        "note": ""
+      },
+      "thermal_properties.thermal_resistance_housing_c_w_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:thermal_resistance",
+        "note": "temperature difference °C/W equals K/W; thermal endpoints needed"
+      },
+      "thermal_properties.max_coil_temp_c_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:temperature",
+        "note": "winding limit claim"
+      },
+      "thermal_properties.warning_temp_c_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:temperature",
+        "note": "warning location unknown; not operating permission"
+      },
+      "mechanical_properties.weight_kg_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:mass",
+        "note": ""
+      },
+      "mechanical_properties.rotor_inertia_kgm2_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:rotary_inertia",
+        "note": "rotor plane"
+      },
+      "mechanical_properties.gear_ratio_internal_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:transmission_ratio",
+        "note": ""
+      },
+      "mechanical_properties.transmission_efficiency_pct_float": {
+        "disposition": "requires_conversion_context",
+        "quantity": "rgd:efficiency",
+        "note": "percentage /100 only with explicit source scale and transmission boundary"
+      },
+      "mechanical_properties.viscous_friction_nm_s_per_rad_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:rotary_viscous_friction",
+        "note": ""
+      },
+      "mechanical_properties.coulomb_friction_nm_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:rotary_coulomb_friction",
+        "note": ""
+      },
+      "mechanical_properties.moving_mass_kg_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:moving_mass",
+        "note": ""
+      },
+      "mechanical_properties.viscous_friction_n_s_per_m_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:linear_viscous_friction",
+        "note": ""
+      },
+      "mechanical_properties.coulomb_friction_n_float": {
+        "disposition": "requires_context",
+        "quantity": "rgd:linear_coulomb_friction",
+        "note": ""
+      }
+    },
+    "curve_fields": {
+      "torque_speed_curve_points_list.*.speed_rad_s_float": {
+        "disposition": "requires_curve_context",
+        "quantity": "rgd:angular_speed"
+      },
+      "torque_speed_curve_points_list.*.available_torque_nm_float": {
+        "disposition": "requires_curve_context",
+        "quantity": "rgd:torque"
+      },
+      "force_speed_curve_points_list.*.speed_m_s_float": {
+        "disposition": "requires_curve_context",
+        "quantity": "rgd:linear_speed"
+      },
+      "force_speed_curve_points_list.*.available_force_n_float": {
+        "disposition": "requires_curve_context",
+        "quantity": "rgd:force"
+      }
+    }
+  },
+  "core": {
+    "commit": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+    "library": {
+      "path": "standard/01_foundation/actuation_library.json",
+      "catalog": "component_catalog_map",
+      "quantity_fields": {
+        "electrical_specs.input_voltage_nominal_v_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:voltage",
+          "note": "nominal"
+        },
+        "electrical_specs.input_voltage_max_v_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:voltage",
+          "note": "max"
+        },
+        "electrical_specs.kv_rating_rpm_v_float": {
+          "disposition": "requires_conversion_context",
+          "quantity": "rgd:motor_speed_constant",
+          "note": "rpm/V -> rad/s/V, multiply 2*pi/60 only after winding/reference semantics"
+        },
+        "electrical_specs.phase_resistance_ohm_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:resistance",
+          "note": ""
+        },
+        "electrical_specs.phase_inductance_h_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:inductance",
+          "note": ""
+        },
+        "electrical_specs.back_emf_constant_kev_v_per_rad_s_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:back_emf_constant",
+          "note": ""
+        },
+        "electrical_specs.torque_constant_kt_nm_a_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:torque_constant",
+          "note": ""
+        },
+        "electrical_specs.peak_current_a_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:current",
+          "note": "peak"
+        },
+        "electrical_specs.continuous_current_a_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:current",
+          "note": "continuous"
+        },
+        "performance_limits.peak_torque_nm_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:torque",
+          "note": "peak, not stall"
+        },
+        "performance_limits.continuous_torque_nm_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:torque",
+          "note": "continuous"
+        },
+        "performance_limits.max_speed_rad_s_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:angular_speed",
+          "note": "max, not necessarily no-load"
+        },
+        "performance_limits.peak_force_n_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:force",
+          "note": "peak"
+        },
+        "performance_limits.continuous_force_n_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:force",
+          "note": "continuous"
+        },
+        "performance_limits.max_linear_speed_m_s_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:linear_speed",
+          "note": ""
+        },
+        "performance_limits.stroke_m_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:stroke",
+          "note": ""
+        },
+        "performance_limits.rotary_backlash_arcmin_float": {
+          "disposition": "requires_conversion_context",
+          "quantity": "rgd:rotary_backlash",
+          "note": "arcmin -> rad multiply pi/10800"
+        },
+        "performance_limits.linear_backlash_m_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:linear_backlash",
+          "note": ""
+        },
+        "thermal_properties.thermal_mass_j_k_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:thermal_capacitance",
+          "note": ""
+        },
+        "thermal_properties.thermal_resistance_housing_c_w_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:thermal_resistance",
+          "note": "temperature difference °C/W equals K/W; thermal endpoints needed"
+        },
+        "thermal_properties.max_coil_temp_c_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:temperature",
+          "note": "winding limit claim"
+        },
+        "thermal_properties.warning_temp_c_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:temperature",
+          "note": "warning location unknown; not operating permission"
+        },
+        "mechanical_properties.weight_kg_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:mass",
+          "note": ""
+        },
+        "mechanical_properties.rotor_inertia_kgm2_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:rotary_inertia",
+          "note": "rotor plane"
+        },
+        "mechanical_properties.gear_ratio_internal_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:transmission_ratio",
+          "note": ""
+        },
+        "mechanical_properties.transmission_efficiency_pct_float": {
+          "disposition": "requires_conversion_context",
+          "quantity": "rgd:efficiency",
+          "note": "percentage /100 only with explicit source scale and transmission boundary"
+        },
+        "mechanical_properties.viscous_friction_nm_s_per_rad_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:rotary_viscous_friction",
+          "note": ""
+        },
+        "mechanical_properties.coulomb_friction_nm_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:rotary_coulomb_friction",
+          "note": ""
+        },
+        "mechanical_properties.moving_mass_kg_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:moving_mass",
+          "note": ""
+        },
+        "mechanical_properties.viscous_friction_n_s_per_m_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:linear_viscous_friction",
+          "note": ""
+        },
+        "mechanical_properties.coulomb_friction_n_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:linear_coulomb_friction",
+          "note": ""
+        },
+        "performance_limits.torque_constant_kt_nm_a_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:torque_constant",
+          "note": ""
+        },
+        "performance_limits.backlash_arcmin_float": {
+          "disposition": "requires_conversion_context",
+          "quantity": "rgd:rotary_backlash",
+          "note": "arcmin -> rad multiply pi/10800"
+        }
+      },
+      "metadata_prefixes": [
+        "type_enum",
+        "manufacturer_str",
+        "description_str",
+        "product_page_uri_str",
+        "assets_uri_map"
+      ]
+    },
+    "dynamics": {
+      "path": "standard/01_foundation/actuation_dynamics.json",
+      "catalog": "actuator_model_dynamics_map",
+      "fields": {
+        "electrical_model.input_voltage_nominal_v_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:voltage",
+          "note": "nominal"
+        },
+        "electrical_model.input_voltage_max_v_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:voltage",
+          "note": "max"
+        },
+        "electrical_model.kv_rating_rpm_v_float": {
+          "disposition": "requires_conversion_context",
+          "quantity": "rgd:motor_speed_constant",
+          "note": "rpm/V -> rad/s/V, multiply 2*pi/60 only after winding/reference semantics"
+        },
+        "electrical_model.phase_resistance_ohm_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:resistance",
+          "note": ""
+        },
+        "electrical_model.phase_inductance_h_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:inductance",
+          "note": ""
+        },
+        "electrical_model.back_emf_constant_kev_v_per_rad_s_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:back_emf_constant",
+          "note": ""
+        },
+        "electrical_model.torque_constant_kt_nm_a_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:torque_constant",
+          "note": ""
+        },
+        "electrical_model.peak_current_a_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:current",
+          "note": "peak"
+        },
+        "electrical_model.continuous_current_a_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:current",
+          "note": "continuous"
+        },
+        "rotor_dynamics.rotor_inertia_kgm2_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:rotary_inertia",
+          "note": "rotor plane"
+        },
+        "rotor_dynamics.viscous_friction_nm_s_per_rad_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:rotary_viscous_friction",
+          "note": ""
+        },
+        "rotor_dynamics.coulomb_friction_nm_float": {
+          "disposition": "requires_context",
+          "quantity": "rgd:rotary_coulomb_friction",
+          "note": ""
+        },
+        "torque_speed_curve_points_list.*.speed_rad_s_float": {
+          "disposition": "requires_curve_context",
+          "quantity": "rgd:angular_speed",
+          "note": "No inferred envelope"
+        },
+        "torque_speed_curve_points_list.*.available_torque_nm_float": {
+          "disposition": "requires_curve_context",
+          "quantity": "rgd:torque",
+          "note": "No inferred envelope"
+        },
+        "efficiency_model.peak_efficiency_pct_float": {
+          "disposition": "ambiguous_scale_requires_review",
+          "quantity": "rgd:efficiency",
+          "note": "Legacy pct fields contain 0.xx; do not infer fraction or percentage"
+        },
+        "efficiency_model.nominal_efficiency_pct_float": {
+          "disposition": "ambiguous_scale_requires_review",
+          "quantity": "rgd:efficiency",
+          "note": "Legacy pct fields contain 0.xx; do not infer fraction or percentage"
+        },
+        "saturation_model.max_commandable_torque_nm_float": {
+          "disposition": "consumer_policy_only",
+          "note": "Do not import as nominal authority"
+        },
+        "saturation_model.max_commandable_speed_rad_s_float": {
+          "disposition": "consumer_policy_only",
+          "note": "Do not import as nominal authority"
+        },
+        "saturation_model.thermal_derating_enabled_bool": {
+          "disposition": "consumer_policy_only",
+          "note": "Do not import as nominal authority"
+        },
+        "base_component_ref_str": {
+          "disposition": "exact_local_reference_only"
+        }
+      }
+    },
+    "other_domains": {
+      "actuation_topology": "all local mappings, gains, transmission application and limits remain consumer-owned",
+      "soft_body_dynamics": "nominal pressure/strain/response/rest length are possible claims; actual geometry, local pressure safety, source/control channel remain local",
+      "soft_materials_library": "material property references not actuator identity; no automatic material-to-actuator promotion",
+      "power_distribution": "actual bus and resource limits remain local",
+      "calibration": "no instance profile import"
+    }
+  },
+  "no_automatic_import": true
+}

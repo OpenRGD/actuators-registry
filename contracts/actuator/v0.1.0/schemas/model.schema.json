@@ -1,0 +1,428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openrgd:actuator:model:v0.1.0-candidate",
+  "title": "ACT-01A model identity and structural ontology candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0-candidate"
+    },
+    "record_kind": {
+      "const": "actuator_model"
+    },
+    "maturity": {
+      "const": "candidate"
+    },
+    "data_class": {
+      "enum": [
+        "synthetic_fixture",
+        "unreviewed_candidate"
+      ]
+    },
+    "publication_authorized": {
+      "const": false
+    },
+    "physical_execution_authorized": {
+      "const": false
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^urn:openrgd:actuator:model:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "predecessor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Pin"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "manufacturer_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:openrgd:organization:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manufacturer_name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "manufacturer_part_number": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hardware_variant": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manufacturer_revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "manufacturer_id",
+        "manufacturer_name",
+        "model_name",
+        "manufacturer_part_number",
+        "hardware_variant",
+        "manufacturer_revision"
+      ]
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assembly_kind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+          "maxLength": 129
+        },
+        "principles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+            "maxLength": 129
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "mechanisms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+            "maxLength": 129
+          },
+          "minItems": 0,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "assembly_kind",
+        "principles",
+        "mechanisms"
+      ]
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+            "maxLength": 129
+          },
+          "reference_plane": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+            "maxLength": 129
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "reference_plane"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "energy_ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "domain": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+            "maxLength": 129
+          },
+          "direction": {
+            "enum": [
+              "input",
+              "output",
+              "bidirectional",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "domain",
+          "direction"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "thermal_locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+            "maxLength": 129
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+            "maxLength": 129
+          },
+          "technology": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+                "maxLength": 129
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "technology"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "transmissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,31}:[a-z][a-z0-9._-]{0,95}$",
+            "maxLength": 129
+          },
+          "input_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "output_ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "input_ref",
+          "output_ref"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "alias_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "namespace": {
+            "enum": [
+              "core.foundation.catalog_key",
+              "legacy.registry.model_id",
+              "manufacturer.part_number"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "namespace",
+          "scope",
+          "value"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 128
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "maturity",
+    "data_class",
+    "publication_authorized",
+    "physical_execution_authorized",
+    "model_id",
+    "revision",
+    "predecessor",
+    "identity",
+    "classification",
+    "outputs",
+    "energy_ports",
+    "thermal_locations",
+    "interfaces",
+    "transmissions",
+    "alias_claims"
+  ],
+  "$defs": {
+    "Pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "pattern": "^urn:openrgd:actuator:model:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "digest_profile": {
+          "const": "OPENRGD_ACTUATOR_MODEL_JSON_BYTES_SHA256_V0_1"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "model_id",
+        "revision",
+        "digest_profile",
+        "digest"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "revision": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "predecessor": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "predecessor": {
+            "$ref": "#/$defs/Pin"
+          }
+        }
+      }
+    }
+  ]
+}

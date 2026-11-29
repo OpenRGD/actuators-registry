@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.1.0-candidate",
+  "record_kind": "actuator_model",
+  "maturity": "candidate",
+  "data_class": "synthetic_fixture",
+  "publication_authorized": false,
+  "physical_execution_authorized": false,
+  "model_id": "urn:openrgd:actuator:model:00000000-0000-4000-8000-000000000002",
+  "revision": 1,
+  "predecessor": null,
+  "identity": {
+    "manufacturer_id": null,
+    "manufacturer_name": null,
+    "model_name": "Synthetic screw linear actuator",
+    "manufacturer_part_number": null,
+    "hardware_variant": null,
+    "manufacturer_revision": null
+  },
+  "classification": {
+    "assembly_kind": "rgd:integrated_actuator",
+    "principles": [
+      "rgd:electromagnetic"
+    ],
+    "mechanisms": [
+      "rgd:screw"
+    ]
+  },
+  "outputs": [
+    {
+      "id": "rotor",
+      "kind": "rgd:rotary",
+      "reference_plane": "rgd:rotor"
+    },
+    {
+      "id": "rod",
+      "kind": "rgd:linear",
+      "reference_plane": "rgd:integrated_output"
+    }
+  ],
+  "energy_ports": [
+    {
+      "id": "bus",
+      "domain": "rgd:electric",
+      "direction": "input"
+    }
+  ],
+  "thermal_locations": [],
+  "interfaces": [],
+  "transmissions": [
+    {
+      "id": "screw",
+      "kind": "rgd:screw",
+      "input_ref": "rotor",
+      "output_ref": "rod"
+    }
+  ],
+  "alias_claims": []
+}
