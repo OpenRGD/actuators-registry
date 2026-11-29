@@ -1,0 +1,651 @@
+{
+  "version": "ACT-01B-v0.1-candidate",
+  "ratings": {
+    "parameter": [
+      "parameter"
+    ],
+    "nominal_or_max": [
+      "nominal",
+      "max"
+    ],
+    "peak_or_continuous": [
+      "peak",
+      "continuous"
+    ],
+    "peak_continuous_stall_or_point": [
+      "peak",
+      "continuous",
+      "stall",
+      "point"
+    ],
+    "max_no_load_or_point": [
+      "max",
+      "no_load",
+      "point"
+    ],
+    "range": [
+      "range"
+    ],
+    "limit_warning_or_operating": [
+      "limit",
+      "warning",
+      "operating"
+    ],
+    "peak_nominal_or_point": [
+      "peak",
+      "nominal",
+      "point"
+    ],
+    "operating_or_limit": [
+      "operating",
+      "limit"
+    ],
+    "point_or_max": [
+      "point",
+      "max"
+    ],
+    "range_or_point": [
+      "range",
+      "point"
+    ],
+    "point": [
+      "point"
+    ],
+    "limit_or_point": [
+      "limit",
+      "point"
+    ],
+    "peak_continuous_or_point": [
+      "peak",
+      "continuous",
+      "point"
+    ],
+    "rating": [
+      "rating"
+    ],
+    "failure_rating": [
+      "failure_rating"
+    ]
+  },
+  "axis_kinds": {
+    "rgd:motor_speed_constant": [
+      "rgd:rotary"
+    ],
+    "rgd:back_emf_constant": [
+      "rgd:rotary"
+    ],
+    "rgd:torque_constant": [
+      "rgd:rotary"
+    ],
+    "rgd:torque": [
+      "rgd:rotary"
+    ],
+    "rgd:angular_speed": [
+      "rgd:rotary"
+    ],
+    "rgd:angular_travel": [
+      "rgd:rotary"
+    ],
+    "rgd:rotary_backlash": [
+      "rgd:rotary"
+    ],
+    "rgd:rotary_inertia": [
+      "rgd:rotary"
+    ],
+    "rgd:rotary_viscous_friction": [
+      "rgd:rotary"
+    ],
+    "rgd:rotary_coulomb_friction": [
+      "rgd:rotary"
+    ],
+    "rgd:rotary_stiffness": [
+      "rgd:rotary"
+    ],
+    "rgd:output_resolution": [
+      "rgd:rotary"
+    ],
+    "rgd:repeatability_angle": [
+      "rgd:rotary"
+    ],
+    "rgd:force": [
+      "rgd:linear"
+    ],
+    "rgd:linear_speed": [
+      "rgd:linear"
+    ],
+    "rgd:stroke": [
+      "rgd:linear"
+    ],
+    "rgd:linear_backlash": [
+      "rgd:linear"
+    ],
+    "rgd:moving_mass": [
+      "rgd:linear"
+    ],
+    "rgd:linear_viscous_friction": [
+      "rgd:linear"
+    ],
+    "rgd:linear_coulomb_friction": [
+      "rgd:linear"
+    ],
+    "rgd:linear_stiffness": [
+      "rgd:linear"
+    ],
+    "rgd:linear_resolution": [
+      "rgd:linear"
+    ],
+    "rgd:repeatability_length": [
+      "rgd:linear"
+    ],
+    "rgd:strain": [
+      "rgd:deformation"
+    ],
+    "rgd:rest_length": [
+      "rgd:linear",
+      "rgd:deformation"
+    ],
+    "rgd:mechanical_power": [
+      "rgd:linear",
+      "rgd:rotary"
+    ],
+    "rgd:response_time": [
+      "rgd:linear",
+      "rgd:rotary",
+      "rgd:deformation",
+      "rgd:stiffness"
+    ]
+  },
+  "port_domains": {
+    "rgd:voltage": [
+      "rgd:electric"
+    ],
+    "rgd:current": [
+      "rgd:electric"
+    ],
+    "rgd:resistance": [
+      "rgd:electric"
+    ],
+    "rgd:inductance": [
+      "rgd:electric"
+    ],
+    "rgd:pressure": [
+      "rgd:hydraulic",
+      "rgd:pneumatic"
+    ],
+    "rgd:burst_pressure": [
+      "rgd:hydraulic",
+      "rgd:pneumatic"
+    ],
+    "rgd:volumetric_flow": [
+      "rgd:hydraulic",
+      "rgd:pneumatic"
+    ],
+    "rgd:input_power": [
+      "rgd:electric",
+      "rgd:hydraulic",
+      "rgd:pneumatic",
+      "rgd:thermal",
+      "rgd:chemical",
+      "rgd:mechanical",
+      "rgd:optical"
+    ]
+  },
+  "condition_types": {
+    "supply_or_winding": {
+      "kind": "enum",
+      "values": [
+        "supply",
+        "winding"
+      ]
+    },
+    "ac_dc_convention": {
+      "kind": "enum",
+      "values": [
+        "dc",
+        "ac_rms",
+        "ac_peak",
+        "ac_peak_to_peak"
+      ]
+    },
+    "peak_rms_dc": {
+      "kind": "enum",
+      "values": [
+        "peak",
+        "rms",
+        "dc",
+        "peak_to_peak"
+      ]
+    },
+    "phase_line_convention": {
+      "kind": "enum",
+      "values": [
+        "phase_to_phase",
+        "phase_to_neutral",
+        "phase_winding"
+      ]
+    },
+    "current_convention": {
+      "kind": "enum",
+      "values": [
+        "phase_peak",
+        "phase_rms",
+        "line_peak",
+        "line_rms",
+        "dc"
+      ]
+    },
+    "absolute_gauge_differential": {
+      "kind": "enum",
+      "values": [
+        "absolute",
+        "gauge",
+        "differential"
+      ]
+    },
+    "cooling": {
+      "kind": "enum",
+      "values": [
+        "passive",
+        "active_liquid",
+        "active_air",
+        "conduction",
+        "other"
+      ]
+    },
+    "dimension_axis": {
+      "kind": "enum",
+      "values": [
+        "x",
+        "y",
+        "z",
+        "diameter",
+        "length",
+        "width",
+        "height"
+      ]
+    },
+    "sign_convention": {
+      "kind": "enum",
+      "values": [
+        "signed",
+        "unsigned_magnitude"
+      ]
+    },
+    "transport": {
+      "kind": "enum",
+      "values": [
+        "can",
+        "can_fd",
+        "rs485",
+        "uart",
+        "ethercat",
+        "pwm",
+        "analog",
+        "ethernet",
+        "spi",
+        "i2c",
+        "other"
+      ]
+    },
+    "reference_plane": {
+      "kind": "ref",
+      "table": "outputs"
+    },
+    "axis": {
+      "kind": "ref",
+      "table": "outputs"
+    },
+    "temperature_location": {
+      "kind": "ref",
+      "table": "thermal_locations"
+    },
+    "thermal_boundary": {
+      "kind": "thermal_boundary"
+    },
+    "supply": {
+      "kind": "supply"
+    },
+    "duration_or_thermal_equilibrium": {
+      "kind": "duration_or_equilibrium"
+    },
+    "duration": {
+      "kind": "duration"
+    },
+    "temperature": {
+      "kind": "quantity",
+      "quantities": [
+        "rgd:temperature"
+      ]
+    },
+    "speed": {
+      "kind": "quantity",
+      "quantities": [
+        "rgd:angular_speed",
+        "rgd:linear_speed"
+      ]
+    },
+    "load": {
+      "kind": "quantity",
+      "quantities": [
+        "rgd:torque",
+        "rgd:force"
+      ]
+    },
+    "test_load": {
+      "kind": "quantity",
+      "quantities": [
+        "rgd:torque",
+        "rgd:force"
+      ]
+    },
+    "pressure": {
+      "kind": "quantity",
+      "quantities": [
+        "rgd:pressure"
+      ]
+    },
+    "reference_length": {
+      "kind": "quantity",
+      "quantities": [
+        "rgd:rest_length"
+      ]
+    },
+    "deformation": {
+      "kind": "quantity",
+      "quantities": [
+        "rgd:strain"
+      ]
+    },
+    "frequency": {
+      "kind": "quantity_special",
+      "unit": "Hz"
+    },
+    "strain_rate": {
+      "kind": "quantity_special",
+      "unit": "1/s"
+    },
+    "electrical_convention": {
+      "kind": "text"
+    },
+    "test_method": {
+      "kind": "text"
+    },
+    "assembly_boundary": {
+      "kind": "text"
+    },
+    "input_output_definition": {
+      "kind": "text"
+    },
+    "energy_boundary": {
+      "kind": "text"
+    },
+    "fluid": {
+      "kind": "text"
+    },
+    "reference_conditions": {
+      "kind": "text"
+    },
+    "material_state": {
+      "kind": "text"
+    },
+    "state": {
+      "kind": "text"
+    },
+    "response_definition": {
+      "kind": "text"
+    },
+    "cycle_definition": {
+      "kind": "text"
+    },
+    "measurement_method": {
+      "kind": "text"
+    },
+    "failure_criterion": {
+      "kind": "text"
+    }
+  },
+  "conversions": {
+    "1": {
+      "%": [
+        "0.01",
+        "0",
+        "exact"
+      ]
+    },
+    "rad/s": {
+      "rpm": [
+        "0.1047197551196597746154214461093168",
+        "0",
+        "pi_rounded"
+      ]
+    },
+    "rad/s/V": {
+      "rpm/V": [
+        "0.1047197551196597746154214461093168",
+        "0",
+        "pi_rounded"
+      ]
+    },
+    "rad": {
+      "deg": [
+        "0.01745329251994329576923690768488613",
+        "0",
+        "pi_rounded"
+      ],
+      "arcmin": [
+        "0.0002908882086657215961539484614147688",
+        "0",
+        "pi_rounded"
+      ]
+    },
+    "Pa": {
+      "kPa": [
+        "1000",
+        "0",
+        "exact"
+      ],
+      "MPa": [
+        "1000000",
+        "0",
+        "exact"
+      ],
+      "bar": [
+        "100000",
+        "0",
+        "exact"
+      ]
+    },
+    "m": {
+      "mm": [
+        "0.001",
+        "0",
+        "exact"
+      ],
+      "cm": [
+        "0.01",
+        "0",
+        "exact"
+      ]
+    },
+    "kg": {
+      "g": [
+        "0.001",
+        "0",
+        "exact"
+      ]
+    },
+    "s": {
+      "ms": [
+        "0.001",
+        "0",
+        "exact"
+      ]
+    },
+    "degC": {
+      "K": [
+        "1",
+        "-273.15",
+        "exact"
+      ]
+    },
+    "K/W": {
+      "degC/W": [
+        "1",
+        "0",
+        "exact"
+      ]
+    },
+    "A": {
+      "mA": [
+        "0.001",
+        "0",
+        "exact"
+      ]
+    },
+    "V": {
+      "mV": [
+        "0.001",
+        "0",
+        "exact"
+      ]
+    },
+    "H": {
+      "mH": [
+        "0.001",
+        "0",
+        "exact"
+      ],
+      "uH": [
+        "0.000001",
+        "0",
+        "exact"
+      ]
+    },
+    "ohm": {
+      "mohm": [
+        "0.001",
+        "0",
+        "exact"
+      ]
+    },
+    "N.m": {
+      "mN.m": [
+        "0.001",
+        "0",
+        "exact"
+      ]
+    },
+    "m/s": {
+      "mm/s": [
+        "0.001",
+        "0",
+        "exact"
+      ]
+    },
+    "m3/s": {
+      "L/s": [
+        "0.001",
+        "0",
+        "exact"
+      ]
+    },
+    "m3": {
+      "L": [
+        "0.001",
+        "0",
+        "exact"
+      ]
+    },
+    "W": {
+      "kW": [
+        "1000",
+        "0",
+        "exact"
+      ]
+    }
+  },
+  "nonnegative_quantities": [
+    "rgd:current",
+    "rgd:voltage",
+    "rgd:resistance",
+    "rgd:inductance",
+    "rgd:motor_speed_constant",
+    "rgd:back_emf_constant",
+    "rgd:torque_constant",
+    "rgd:stroke",
+    "rgd:angular_travel",
+    "rgd:rotary_backlash",
+    "rgd:linear_backlash",
+    "rgd:thermal_capacitance",
+    "rgd:thermal_resistance",
+    "rgd:mass",
+    "rgd:rotary_inertia",
+    "rgd:rotary_viscous_friction",
+    "rgd:rotary_coulomb_friction",
+    "rgd:moving_mass",
+    "rgd:linear_viscous_friction",
+    "rgd:linear_coulomb_friction",
+    "rgd:fluid_volume",
+    "rgd:young_modulus",
+    "rgd:response_time",
+    "rgd:envelope_dimension",
+    "rgd:output_resolution",
+    "rgd:linear_resolution",
+    "rgd:repeatability_angle",
+    "rgd:repeatability_length",
+    "rgd:service_life_cycles",
+    "rgd:rest_length",
+    "rgd:latency"
+  ],
+  "fraction_01": [
+    "rgd:efficiency",
+    "rgd:duty_cycle"
+  ],
+  "percentage_quantities": [
+    "rgd:efficiency",
+    "rgd:duty_cycle",
+    "rgd:strain",
+    "rgd:volume_change_fraction"
+  ],
+  "curve_pairs": {
+    "rgd:torque": "rgd:angular_speed",
+    "rgd:force": "rgd:linear_speed"
+  },
+  "origin_source_kinds": {
+    "vendor_reported": [
+      "vendor_datasheet"
+    ],
+    "independent_measurement": [
+      "lab_report",
+      "research"
+    ],
+    "community_estimated": [
+      "community_report"
+    ],
+    "derived": [
+      "calculation",
+      "research",
+      "vendor_datasheet",
+      "lab_report",
+      "community_report",
+      "simulation",
+      "other"
+    ],
+    "simulation": [
+      "simulation",
+      "research"
+    ],
+    "synthetic": [
+      "synthetic"
+    ],
+    "unspecified": [
+      "vendor_datasheet",
+      "lab_report",
+      "community_report",
+      "research",
+      "simulation",
+      "calculation",
+      "other"
+    ]
+  }
+}
