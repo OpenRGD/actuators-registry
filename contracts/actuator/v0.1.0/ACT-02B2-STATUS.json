@@ -1,0 +1,16 @@
+{
+  "milestone": "ACT-02B.2",
+  "maturity": "candidate",
+  "base": "ca358976c85ced9a5b205128f45d6ba6815a6777",
+  "publication_authorized": false,
+  "physical_execution_authorized": false,
+  "scope": "private validated system-role admission",
+  "gates": {
+    "isolated_pg": "verify_exact_head",
+    "shared_migration": "verify_live",
+    "production_login": "hold",
+    "production_service": "hold",
+    "catalog_reconciliation": "next",
+    "publication": "hold"
+  }
+}
