@@ -1,0 +1,887 @@
+{
+  "schema_version": "0.2.0-candidate",
+  "maturity": "candidate",
+  "normative": false,
+  "base_definition_pins": {
+    "ontology_sha256": "sha256:4a5ef86c68bb6b12017973f3c8c9a4fe7f43189d2640605ed75d27cb8998786d",
+    "assertion_policy_sha256": "sha256:d0b4dc13c47cee5ed3d2f4ac914125cddbf82fe4be75bd20f4f027d21aca4875"
+  },
+  "inheritance": "all 50 original quantity definitions unchanged; extension profile applies only to listed profiles",
+  "added_quantities": {
+    "rgd:screw_pitch": {
+      "unit": "m",
+      "target": "transmission",
+      "rating": "extension_specific",
+      "conditions": [
+        "pitch_definition",
+        "thread_form"
+      ],
+      "note": "Axial spacing between adjacent threads, not lead per revolution or lead per radian."
+    },
+    "rgd:screw_start_count": {
+      "unit": "1",
+      "target": "transmission",
+      "rating": "extension_specific",
+      "conditions": [
+        "thread_form"
+      ],
+      "note": "Number of thread starts; no automatic inference of lead."
+    },
+    "rgd:grasp_payload": {
+      "unit": "kg",
+      "target": "model",
+      "rating": "extension_specific",
+      "conditions": [
+        "grasp_mode",
+        "workpiece_geometry",
+        "workpiece_diameter",
+        "friction_coefficient",
+        "load_orientation",
+        "supply_context",
+        "temperature"
+      ],
+      "note": "Payload mass under declared grasp and loading conditions; distinct from assembly mass or force."
+    },
+    "rgd:jaw_travel": {
+      "unit": "m",
+      "target": "model",
+      "rating": "extension_specific",
+      "conditions": [
+        "assembly_boundary",
+        "load_profile"
+      ],
+      "note": "Declared travel of a single jaw; no doubling or inferred opening."
+    },
+    "rgd:gripper_opening_width": {
+      "unit": "m",
+      "target": "model",
+      "rating": "extension_specific",
+      "conditions": [
+        "assembly_boundary",
+        "workpiece_geometry",
+        "load_profile"
+      ],
+      "note": "Separation at a stated contact/reference geometry, not per-jaw travel."
+    },
+    "rgd:gripping_force": {
+      "unit": "N",
+      "target": "model",
+      "rating": "extension_specific",
+      "conditions": [
+        "force_convention",
+        "grasp_mode",
+        "workpiece_geometry",
+        "force_setting_index",
+        "jaw_travel",
+        "supply_context",
+        "temperature"
+      ],
+      "note": "Declared gripping force with explicit total/per-jaw/contact convention, distinct from actuator output force."
+    },
+    "rgd:cycle_phase_duration": {
+      "unit": "s",
+      "target": "model",
+      "rating": "extension_specific",
+      "conditions": [
+        "cycle_phase",
+        "cycle_definition",
+        "jaw_travel",
+        "force_setting_index",
+        "load_profile",
+        "supply_context",
+        "temperature"
+      ],
+      "note": "Duration of declared motion phase with start/end criterion; not response time or latency."
+    },
+    "rgd:maintenance_interval_cycles": {
+      "unit": "1",
+      "target": "model",
+      "rating": "extension_specific",
+      "conditions": [
+        "maintenance_definition",
+        "cycle_definition",
+        "load_profile",
+        "temperature"
+      ],
+      "note": "Maintenance interval, not failure lifetime or B10d."
+    },
+    "rgd:b10d_cycles": {
+      "unit": "1",
+      "target": "model",
+      "rating": "extension_specific",
+      "conditions": [
+        "dangerous_failure_definition",
+        "cycle_definition",
+        "load_profile",
+        "test_method",
+        "temperature"
+      ],
+      "note": "Declared cycles at which 10% of population are expected to fail dangerously under specified assumptions; documentary only, no safety certification or calculation."
+    }
+  },
+  "profiles": {
+    "rgd:torque": {
+      "base_conditions": [
+        "reference_plane",
+        "supply",
+        "temperature",
+        "duration_or_thermal_equilibrium",
+        "speed",
+        "cooling"
+      ],
+      "extra_conditions": [
+        "duty_class"
+      ],
+      "ratings": [
+        "peak",
+        "continuous",
+        "stall",
+        "point",
+        "nominal",
+        "rated",
+        "max",
+        "min"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "sampled_relation"
+      ],
+      "axes": {
+        "speed": {
+          "unit": "rad/s",
+          "quantity": "rgd:angular_speed",
+          "domain": "nonnegative"
+        }
+      },
+      "domain": "nonnegative"
+    },
+    "rgd:angular_speed": {
+      "base_conditions": [
+        "reference_plane",
+        "supply",
+        "load",
+        "temperature"
+      ],
+      "extra_conditions": [
+        "duty_class"
+      ],
+      "ratings": [
+        "max",
+        "no_load",
+        "point",
+        "nominal",
+        "rated",
+        "min"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative"
+    },
+    "rgd:force": {
+      "base_conditions": [
+        "reference_plane",
+        "supply",
+        "temperature",
+        "duration_or_thermal_equilibrium",
+        "speed",
+        "cooling"
+      ],
+      "extra_conditions": [
+        "stroke_position",
+        "stroke_datum",
+        "duty_class"
+      ],
+      "ratings": [
+        "peak",
+        "continuous",
+        "stall",
+        "point",
+        "nominal",
+        "rated",
+        "max",
+        "min"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "sampled_relation"
+      ],
+      "axes": {
+        "speed": {
+          "unit": "m/s",
+          "quantity": "rgd:linear_speed",
+          "domain": "nonnegative"
+        },
+        "stroke_position": {
+          "unit": "m",
+          "domain": "nonnegative"
+        }
+      },
+      "domain": "nonnegative"
+    },
+    "rgd:stroke": {
+      "base_conditions": [
+        "load",
+        "reference_plane"
+      ],
+      "extra_conditions": [],
+      "ratings": [
+        "range",
+        "max",
+        "min",
+        "parameter"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative"
+    },
+    "rgd:linear_speed": {
+      "base_conditions": [
+        "reference_plane",
+        "supply",
+        "load",
+        "temperature"
+      ],
+      "extra_conditions": [
+        "stroke_position",
+        "stroke_datum"
+      ],
+      "ratings": [
+        "max",
+        "no_load",
+        "point",
+        "nominal",
+        "rated",
+        "min"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative"
+    },
+    "rgd:voltage": {
+      "base_conditions": [
+        "supply_or_winding",
+        "ac_dc_convention"
+      ],
+      "extra_conditions": [],
+      "ratings": [
+        "nominal",
+        "max",
+        "min",
+        "reported_unspecified"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative"
+    },
+    "rgd:mass": {
+      "base_conditions": [
+        "assembly_boundary"
+      ],
+      "extra_conditions": [],
+      "ratings": [
+        "parameter"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative"
+    },
+    "rgd:envelope_dimension": {
+      "base_conditions": [
+        "dimension_axis",
+        "assembly_boundary"
+      ],
+      "extra_conditions": [],
+      "ratings": [
+        "parameter"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options",
+        "ordered_dimensions"
+      ],
+      "axes": {},
+      "domain": "nonnegative"
+    },
+    "rgd:mechanical_power": {
+      "base_conditions": [
+        "reference_plane",
+        "load",
+        "speed",
+        "duration_or_thermal_equilibrium"
+      ],
+      "extra_conditions": [
+        "duty_class"
+      ],
+      "ratings": [
+        "peak",
+        "continuous",
+        "point",
+        "nominal",
+        "rated",
+        "max",
+        "min"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative"
+    },
+    "rgd:input_power": {
+      "base_conditions": [
+        "supply",
+        "load",
+        "duration_or_thermal_equilibrium"
+      ],
+      "extra_conditions": [
+        "duty_class"
+      ],
+      "ratings": [
+        "peak",
+        "continuous",
+        "point",
+        "nominal",
+        "rated",
+        "max",
+        "min"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative"
+    },
+    "rgd:rotary_stiffness": {
+      "base_conditions": [
+        "reference_plane",
+        "load",
+        "temperature",
+        "state"
+      ],
+      "extra_conditions": [],
+      "ratings": [
+        "range",
+        "point",
+        "nominal",
+        "min",
+        "max"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative"
+    },
+    "rgd:pressure": {
+      "base_conditions": [
+        "absolute_gauge_differential",
+        "fluid",
+        "temperature"
+      ],
+      "extra_conditions": [],
+      "ratings": [
+        "operating",
+        "limit",
+        "min",
+        "max",
+        "nominal"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "signed"
+    },
+    "rgd:screw_pitch": {
+      "base_conditions": [],
+      "extra_conditions": [
+        "pitch_definition",
+        "thread_form"
+      ],
+      "ratings": [
+        "parameter",
+        "range"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "positive",
+      "assembly": null
+    },
+    "rgd:screw_start_count": {
+      "base_conditions": [],
+      "extra_conditions": [
+        "thread_form"
+      ],
+      "ratings": [
+        "parameter"
+      ],
+      "shapes": [
+        "scalar",
+        "options"
+      ],
+      "axes": {},
+      "domain": "positive_integer",
+      "assembly": null
+    },
+    "rgd:grasp_payload": {
+      "base_conditions": [],
+      "extra_conditions": [
+        "grasp_mode",
+        "workpiece_geometry",
+        "workpiece_diameter",
+        "friction_coefficient",
+        "load_orientation",
+        "supply_context",
+        "temperature"
+      ],
+      "ratings": [
+        "nominal",
+        "max",
+        "min",
+        "point",
+        "range"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "sampled_relation"
+      ],
+      "axes": {
+        "workpiece_diameter": {
+          "unit": "m",
+          "domain": "positive"
+        },
+        "friction_coefficient": {
+          "unit": "1",
+          "domain": "nonnegative"
+        }
+      },
+      "domain": "nonnegative",
+      "assembly": "grasp"
+    },
+    "rgd:jaw_travel": {
+      "base_conditions": [],
+      "extra_conditions": [
+        "assembly_boundary",
+        "load_profile"
+      ],
+      "ratings": [
+        "parameter",
+        "max",
+        "min",
+        "range"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative",
+      "assembly": "grasp"
+    },
+    "rgd:gripper_opening_width": {
+      "base_conditions": [],
+      "extra_conditions": [
+        "assembly_boundary",
+        "workpiece_geometry",
+        "load_profile"
+      ],
+      "ratings": [
+        "parameter",
+        "max",
+        "min",
+        "range",
+        "point"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "options"
+      ],
+      "axes": {},
+      "domain": "nonnegative",
+      "assembly": "grasp"
+    },
+    "rgd:gripping_force": {
+      "base_conditions": [],
+      "extra_conditions": [
+        "force_convention",
+        "grasp_mode",
+        "workpiece_geometry",
+        "force_setting_index",
+        "jaw_travel",
+        "supply_context",
+        "temperature"
+      ],
+      "ratings": [
+        "nominal",
+        "rated",
+        "max",
+        "min",
+        "point",
+        "range"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "sampled_relation"
+      ],
+      "axes": {
+        "force_setting_index": {
+          "unit": "1",
+          "domain": "positive_integer"
+        },
+        "jaw_travel": {
+          "unit": "m",
+          "domain": "nonnegative"
+        }
+      },
+      "domain": "nonnegative",
+      "assembly": "grasp"
+    },
+    "rgd:cycle_phase_duration": {
+      "base_conditions": [],
+      "extra_conditions": [
+        "cycle_phase",
+        "cycle_definition",
+        "jaw_travel",
+        "force_setting_index",
+        "load_profile",
+        "supply_context",
+        "temperature"
+      ],
+      "ratings": [
+        "nominal",
+        "max",
+        "min",
+        "point",
+        "range"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound",
+        "sampled_relation"
+      ],
+      "axes": {
+        "force_setting_index": {
+          "unit": "1",
+          "domain": "positive_integer"
+        },
+        "jaw_travel": {
+          "unit": "m",
+          "domain": "nonnegative"
+        }
+      },
+      "domain": "nonnegative",
+      "assembly": "grasp"
+    },
+    "rgd:maintenance_interval_cycles": {
+      "base_conditions": [],
+      "extra_conditions": [
+        "maintenance_definition",
+        "cycle_definition",
+        "load_profile",
+        "temperature"
+      ],
+      "ratings": [
+        "rating",
+        "max",
+        "min",
+        "parameter"
+      ],
+      "shapes": [
+        "scalar",
+        "interval",
+        "bound"
+      ],
+      "axes": {},
+      "domain": "positive_integer",
+      "assembly": null
+    },
+    "rgd:b10d_cycles": {
+      "base_conditions": [],
+      "extra_conditions": [
+        "dangerous_failure_definition",
+        "cycle_definition",
+        "load_profile",
+        "test_method",
+        "temperature"
+      ],
+      "ratings": [
+        "rating"
+      ],
+      "shapes": [
+        "scalar"
+      ],
+      "axes": {},
+      "domain": "positive_integer",
+      "assembly": null
+    }
+  },
+  "extra_condition_types": {
+    "duty_class": {
+      "kind": "enum",
+      "values": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "other"
+      ]
+    },
+    "stroke_position": {
+      "kind": "number",
+      "unit": "m",
+      "domain": "nonnegative"
+    },
+    "stroke_datum": {
+      "kind": "text"
+    },
+    "pitch_definition": {
+      "kind": "enum",
+      "values": [
+        "axial_thread_spacing"
+      ]
+    },
+    "thread_form": {
+      "kind": "text"
+    },
+    "grasp_mode": {
+      "kind": "enum",
+      "values": [
+        "force_fit",
+        "form_fit",
+        "pinch",
+        "power",
+        "hanging",
+        "other"
+      ]
+    },
+    "workpiece_geometry": {
+      "kind": "enum",
+      "values": [
+        "cylinder",
+        "sphere",
+        "prism",
+        "other"
+      ]
+    },
+    "workpiece_diameter": {
+      "kind": "number",
+      "unit": "m",
+      "domain": "positive"
+    },
+    "friction_coefficient": {
+      "kind": "number",
+      "unit": "1",
+      "domain": "nonnegative"
+    },
+    "load_orientation": {
+      "kind": "enum",
+      "values": [
+        "vertical",
+        "horizontal",
+        "other"
+      ]
+    },
+    "force_convention": {
+      "kind": "enum",
+      "values": [
+        "total_gripping_force",
+        "per_jaw",
+        "contact_force",
+        "other"
+      ]
+    },
+    "force_setting_index": {
+      "kind": "number",
+      "unit": "1",
+      "domain": "positive_integer"
+    },
+    "jaw_travel": {
+      "kind": "number",
+      "unit": "m",
+      "domain": "nonnegative"
+    },
+    "cycle_phase": {
+      "kind": "enum",
+      "values": [
+        "opening",
+        "closing",
+        "other"
+      ]
+    },
+    "cycle_definition": {
+      "kind": "text"
+    },
+    "supply_context": {
+      "kind": "text"
+    },
+    "temperature": {
+      "kind": "temperature"
+    },
+    "assembly_boundary": {
+      "kind": "text"
+    },
+    "maintenance_definition": {
+      "kind": "text"
+    },
+    "dangerous_failure_definition": {
+      "kind": "text"
+    },
+    "test_method": {
+      "kind": "text"
+    },
+    "load_profile": {
+      "kind": "text"
+    },
+    "configuration_note": {
+      "kind": "text"
+    }
+  },
+  "additional_conversions": {
+    "N": {
+      "kN": [
+        "1000",
+        "0",
+        "exact"
+      ]
+    }
+  },
+  "descriptors": {
+    "kinematic_dof": {
+      "kind": "count",
+      "note": "Kinematic mobility; not driven axes."
+    },
+    "driven_dof": {
+      "kind": "count",
+      "note": "Claimed independently driven coordinates, not motor count."
+    },
+    "physical_actuator_count": {
+      "kind": "count",
+      "note": "Count of physical actuator units."
+    },
+    "finger_count": {
+      "kind": "count",
+      "note": "Morphology."
+    },
+    "synergy_count": {
+      "kind": "count",
+      "note": "Claimed control synergies, not equivalence to DOF."
+    },
+    "physical_interface": {
+      "kind": "enum",
+      "values": [
+        "usb",
+        "ethernet",
+        "other"
+      ],
+      "note": "Physical/link interface; not application protocol."
+    },
+    "transport_protocol": {
+      "kind": "enum",
+      "values": [
+        "udp",
+        "tcp",
+        "other"
+      ],
+      "note": "Transport protocol only."
+    },
+    "application_protocol": {
+      "kind": "enum",
+      "values": [
+        "ethernet_ip",
+        "other"
+      ],
+      "note": "Application protocol, not Ethernet cable or transport binding."
+    },
+    "ingress_protection": {
+      "kind": "ip_code",
+      "note": "Claimed IP classification, not certified or safety authority."
+    },
+    "certificate_claim": {
+      "kind": "text",
+      "note": "Documentary claim; certificate number/scope/issuer review separate."
+    },
+    "handedness": {
+      "kind": "enum",
+      "values": [
+        "left",
+        "right",
+        "ambidextrous",
+        "unspecified"
+      ],
+      "note": "Configuration descriptor."
+    },
+    "size_option_labels": {
+      "kind": "labels",
+      "note": "Size designations, not implied dimensions or numeric range."
+    }
+  },
+  "scope_types": [
+    "model_revision",
+    "family_summary"
+  ],
+  "publication_authorized": false,
+  "physical_execution_authorized": false
+}

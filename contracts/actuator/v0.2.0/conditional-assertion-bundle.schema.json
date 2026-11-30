@@ -1,0 +1,1481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openrgd:actuator:conditional-assertion-bundle:v0.2.0-candidate",
+  "title": "Conditional assertion extension, not a v0.1 replacement",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0-candidate"
+    },
+    "record_kind": {
+      "const": "actuator_conditional_assertion_bundle"
+    },
+    "maturity": {
+      "const": "candidate"
+    },
+    "data_class": {
+      "enum": [
+        "synthetic_fixture",
+        "unreviewed_candidate"
+      ]
+    },
+    "scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "model_revision"
+            },
+            "model_pin": {
+              "$ref": "#/$defs/ModelPin"
+            },
+            "configuration": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "state": {
+                      "const": "specified"
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "label"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "state": {
+                      "const": "unknown"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "reason"
+                  ]
+                }
+              ]
+            },
+            "assembly_profile": {
+              "enum": [
+                "actuator",
+                "gripper",
+                "robot_hand",
+                "other_composite"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "model_pin",
+            "configuration",
+            "assembly_profile"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "family_summary"
+            },
+            "manufacturer_label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "family_label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "aggregation": {
+              "const": "reported_across_variants_not_operating_envelope"
+            },
+            "scope_note": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "assembly_profile": {
+              "enum": [
+                "actuator",
+                "gripper",
+                "robot_hand",
+                "other_composite"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "manufacturer_label",
+            "family_label",
+            "aggregation",
+            "scope_note",
+            "assembly_profile"
+          ]
+        }
+      ]
+    },
+    "definition_pins": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ontology_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+        },
+        "assertion_policy_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+        },
+        "extension_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "ontology_sha256",
+        "assertion_policy_sha256",
+        "extension_sha256"
+      ]
+    },
+    "publication_authorized": {
+      "const": false
+    },
+    "physical_execution_authorized": {
+      "const": false
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+          },
+          "origin": {
+            "enum": [
+              "vendor_reported",
+              "independent_measurement",
+              "community_estimated",
+              "derived",
+              "simulation",
+              "synthetic",
+              "unspecified"
+            ]
+          },
+          "method": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review_state": {
+            "const": "pending_review"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "source_ref",
+                "locator"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "quantity": {
+            "enum": [
+              "rgd:torque",
+              "rgd:angular_speed",
+              "rgd:force",
+              "rgd:stroke",
+              "rgd:linear_speed",
+              "rgd:voltage",
+              "rgd:mass",
+              "rgd:envelope_dimension",
+              "rgd:mechanical_power",
+              "rgd:input_power",
+              "rgd:rotary_stiffness",
+              "rgd:pressure",
+              "rgd:screw_pitch",
+              "rgd:screw_start_count",
+              "rgd:grasp_payload",
+              "rgd:jaw_travel",
+              "rgd:gripper_opening_width",
+              "rgd:gripping_force",
+              "rgd:cycle_phase_duration",
+              "rgd:maintenance_interval_cycles",
+              "rgd:b10d_cycles"
+            ]
+          },
+          "target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "model",
+                      "mechanical_axis",
+                      "energy_port",
+                      "thermal_location",
+                      "interface",
+                      "transmission"
+                    ]
+                  },
+                  "ref": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "family_documentary"
+                  },
+                  "ref": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ]
+              }
+            ]
+          },
+          "rating": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "conditions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "absolute_gauge_differential": {
+                "$ref": "#/$defs/Condition"
+              },
+              "ac_dc_convention": {
+                "$ref": "#/$defs/Condition"
+              },
+              "assembly_boundary": {
+                "$ref": "#/$defs/Condition"
+              },
+              "cooling": {
+                "$ref": "#/$defs/Condition"
+              },
+              "cycle_definition": {
+                "$ref": "#/$defs/Condition"
+              },
+              "cycle_phase": {
+                "$ref": "#/$defs/Condition"
+              },
+              "dangerous_failure_definition": {
+                "$ref": "#/$defs/Condition"
+              },
+              "dimension_axis": {
+                "$ref": "#/$defs/Condition"
+              },
+              "duration_or_thermal_equilibrium": {
+                "$ref": "#/$defs/Condition"
+              },
+              "duty_class": {
+                "$ref": "#/$defs/Condition"
+              },
+              "fluid": {
+                "$ref": "#/$defs/Condition"
+              },
+              "force_convention": {
+                "$ref": "#/$defs/Condition"
+              },
+              "force_setting_index": {
+                "$ref": "#/$defs/Condition"
+              },
+              "friction_coefficient": {
+                "$ref": "#/$defs/Condition"
+              },
+              "grasp_mode": {
+                "$ref": "#/$defs/Condition"
+              },
+              "jaw_travel": {
+                "$ref": "#/$defs/Condition"
+              },
+              "load": {
+                "$ref": "#/$defs/Condition"
+              },
+              "load_orientation": {
+                "$ref": "#/$defs/Condition"
+              },
+              "load_profile": {
+                "$ref": "#/$defs/Condition"
+              },
+              "maintenance_definition": {
+                "$ref": "#/$defs/Condition"
+              },
+              "pitch_definition": {
+                "$ref": "#/$defs/Condition"
+              },
+              "reference_plane": {
+                "$ref": "#/$defs/Condition"
+              },
+              "speed": {
+                "$ref": "#/$defs/Condition"
+              },
+              "state": {
+                "$ref": "#/$defs/Condition"
+              },
+              "stroke_datum": {
+                "$ref": "#/$defs/Condition"
+              },
+              "stroke_position": {
+                "$ref": "#/$defs/Condition"
+              },
+              "supply": {
+                "$ref": "#/$defs/Condition"
+              },
+              "supply_context": {
+                "$ref": "#/$defs/Condition"
+              },
+              "supply_or_winding": {
+                "$ref": "#/$defs/Condition"
+              },
+              "temperature": {
+                "$ref": "#/$defs/Condition"
+              },
+              "test_method": {
+                "$ref": "#/$defs/Condition"
+              },
+              "thread_form": {
+                "$ref": "#/$defs/Condition"
+              },
+              "workpiece_diameter": {
+                "$ref": "#/$defs/Condition"
+              },
+              "workpiece_geometry": {
+                "$ref": "#/$defs/Condition"
+              }
+            },
+            "required": []
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "const": "known"
+                  },
+                  "data": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "scalar"
+                          },
+                          "measurement": {
+                            "$ref": "#/$defs/Measurement"
+                          },
+                          "uncertainty": {
+                            "$ref": "#/$defs/Uncertainty"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "measurement",
+                          "uncertainty"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "interval"
+                          },
+                          "lower": {
+                            "$ref": "#/$defs/Measurement"
+                          },
+                          "upper": {
+                            "$ref": "#/$defs/Measurement"
+                          },
+                          "lower_inclusive": {
+                            "type": "boolean"
+                          },
+                          "upper_inclusive": {
+                            "type": "boolean"
+                          },
+                          "uncertainty": {
+                            "$ref": "#/$defs/Uncertainty"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "lower",
+                          "upper",
+                          "lower_inclusive",
+                          "upper_inclusive",
+                          "uncertainty"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "bound"
+                          },
+                          "operator": {
+                            "enum": [
+                              "lt",
+                              "le",
+                              "gt",
+                              "ge"
+                            ]
+                          },
+                          "measurement": {
+                            "$ref": "#/$defs/Measurement"
+                          },
+                          "uncertainty": {
+                            "$ref": "#/$defs/Uncertainty"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "operator",
+                          "measurement",
+                          "uncertainty"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "options"
+                          },
+                          "measurements": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/$defs/Measurement"
+                            },
+                            "minItems": 1,
+                            "maxItems": 32
+                          },
+                          "uncertainty": {
+                            "$ref": "#/$defs/Uncertainty"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "measurements",
+                          "uncertainty"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "ordered_dimensions"
+                          },
+                          "measurements": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/$defs/Measurement"
+                            },
+                            "minItems": 2,
+                            "maxItems": 3
+                          },
+                          "axis_labels": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "enum": [
+                                    "x",
+                                    "y",
+                                    "z",
+                                    "length",
+                                    "width",
+                                    "height"
+                                  ]
+                                },
+                                "minItems": 2,
+                                "maxItems": 3
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "uncertainty": {
+                            "$ref": "#/$defs/Uncertainty"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "measurements",
+                          "axis_labels",
+                          "uncertainty"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "sampled_relation"
+                          },
+                          "axis_keys": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            },
+                            "minItems": 1,
+                            "maxItems": 3
+                          },
+                          "samples": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "coordinates": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/$defs/Measurement"
+                                  },
+                                  "minItems": 1,
+                                  "maxItems": 3
+                                },
+                                "measurement": {
+                                  "$ref": "#/$defs/Measurement"
+                                }
+                              },
+                              "required": [
+                                "coordinates",
+                                "measurement"
+                              ]
+                            },
+                            "minItems": 2,
+                            "maxItems": 256
+                          },
+                          "representation": {
+                            "const": "samples_only"
+                          },
+                          "uncertainty": {
+                            "$ref": "#/$defs/Uncertainty"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "axis_keys",
+                          "samples",
+                          "representation",
+                          "uncertainty"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "data"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "unknown",
+                      "not_applicable",
+                      "withheld"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "required": [
+                  "state",
+                  "reason"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "origin",
+          "method",
+          "review_state",
+          "evidence",
+          "quantity",
+          "target",
+          "rating",
+          "conditions",
+          "value"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 128
+    },
+    "descriptors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+          },
+          "origin": {
+            "enum": [
+              "vendor_reported",
+              "independent_measurement",
+              "community_estimated",
+              "derived",
+              "simulation",
+              "synthetic",
+              "unspecified"
+            ]
+          },
+          "method": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review_state": {
+            "const": "pending_review"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "source_ref",
+                "locator"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "descriptor": {
+            "enum": [
+              "kinematic_dof",
+              "driven_dof",
+              "physical_actuator_count",
+              "finger_count",
+              "synergy_count",
+              "physical_interface",
+              "transport_protocol",
+              "application_protocol",
+              "ingress_protection",
+              "certificate_claim",
+              "handedness",
+              "size_option_labels"
+            ]
+          },
+          "interface_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "unknown",
+                      "not_applicable",
+                      "withheld"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "required": [
+                  "state",
+                  "reason"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "const": "known"
+                  },
+                  "data": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "minItems": 1,
+                        "maxItems": 64
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "data"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "origin",
+          "method",
+          "review_state",
+          "evidence",
+          "descriptor",
+          "interface_ref",
+          "value"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "disputes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+          },
+          "assertion_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+            },
+            "minItems": 2,
+            "maxItems": 16
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "review_state": {
+            "const": "pending_review"
+          }
+        },
+        "required": [
+          "id",
+          "assertion_refs",
+          "reason",
+          "review_state"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "maturity",
+    "data_class",
+    "scope",
+    "definition_pins",
+    "publication_authorized",
+    "physical_execution_authorized",
+    "sources",
+    "assertions",
+    "descriptors",
+    "disputes"
+  ],
+  "$defs": {
+    "ModelPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "pattern": "^urn:openrgd:actuator:model:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "digest_profile": {
+          "const": "OPENRGD_ACTUATOR_MODEL_JSON_BYTES_SHA256_V0_1"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "model_id",
+        "revision",
+        "digest_profile",
+        "digest"
+      ]
+    },
+    "Measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]{0,23})(?:\\.[0-9]{1,24})?$(?![\\s\\S])",
+          "maxLength": 50
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ]
+    },
+    "ConditionValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "enum"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "ref"
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "quantity"
+            },
+            "quantity": {
+              "enum": [
+                "rgd:voltage",
+                "rgd:current",
+                "rgd:motor_speed_constant",
+                "rgd:resistance",
+                "rgd:inductance",
+                "rgd:back_emf_constant",
+                "rgd:torque_constant",
+                "rgd:torque",
+                "rgd:angular_speed",
+                "rgd:force",
+                "rgd:linear_speed",
+                "rgd:stroke",
+                "rgd:angular_travel",
+                "rgd:rotary_backlash",
+                "rgd:linear_backlash",
+                "rgd:thermal_capacitance",
+                "rgd:thermal_resistance",
+                "rgd:temperature",
+                "rgd:mass",
+                "rgd:rotary_inertia",
+                "rgd:transmission_ratio",
+                "rgd:transmission_lead",
+                "rgd:efficiency",
+                "rgd:rotary_viscous_friction",
+                "rgd:rotary_coulomb_friction",
+                "rgd:moving_mass",
+                "rgd:linear_viscous_friction",
+                "rgd:linear_coulomb_friction",
+                "rgd:pressure",
+                "rgd:volumetric_flow",
+                "rgd:fluid_volume",
+                "rgd:volume_change_fraction",
+                "rgd:strain",
+                "rgd:young_modulus",
+                "rgd:rotary_stiffness",
+                "rgd:linear_stiffness",
+                "rgd:response_time",
+                "rgd:duty_cycle",
+                "rgd:mechanical_power",
+                "rgd:input_power",
+                "rgd:energy_per_cycle",
+                "rgd:envelope_dimension",
+                "rgd:output_resolution",
+                "rgd:linear_resolution",
+                "rgd:repeatability_angle",
+                "rgd:repeatability_length",
+                "rgd:service_life_cycles",
+                "rgd:rest_length",
+                "rgd:burst_pressure",
+                "rgd:latency"
+              ]
+            },
+            "measurement": {
+              "$ref": "#/$defs/Measurement"
+            },
+            "basis": {
+              "enum": [
+                "ambient",
+                "winding",
+                "housing",
+                "fluid",
+                "active_material",
+                "absolute",
+                "gauge",
+                "differential",
+                "dc",
+                "ac_rms",
+                "ac_peak",
+                "ac_peak_to_peak"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "quantity",
+            "measurement"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "supply"
+            },
+            "port_ref": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+            },
+            "quantity": {
+              "enum": [
+                "rgd:voltage",
+                "rgd:current",
+                "rgd:motor_speed_constant",
+                "rgd:resistance",
+                "rgd:inductance",
+                "rgd:back_emf_constant",
+                "rgd:torque_constant",
+                "rgd:torque",
+                "rgd:angular_speed",
+                "rgd:force",
+                "rgd:linear_speed",
+                "rgd:stroke",
+                "rgd:angular_travel",
+                "rgd:rotary_backlash",
+                "rgd:linear_backlash",
+                "rgd:thermal_capacitance",
+                "rgd:thermal_resistance",
+                "rgd:temperature",
+                "rgd:mass",
+                "rgd:rotary_inertia",
+                "rgd:transmission_ratio",
+                "rgd:transmission_lead",
+                "rgd:efficiency",
+                "rgd:rotary_viscous_friction",
+                "rgd:rotary_coulomb_friction",
+                "rgd:moving_mass",
+                "rgd:linear_viscous_friction",
+                "rgd:linear_coulomb_friction",
+                "rgd:pressure",
+                "rgd:volumetric_flow",
+                "rgd:fluid_volume",
+                "rgd:volume_change_fraction",
+                "rgd:strain",
+                "rgd:young_modulus",
+                "rgd:rotary_stiffness",
+                "rgd:linear_stiffness",
+                "rgd:response_time",
+                "rgd:duty_cycle",
+                "rgd:mechanical_power",
+                "rgd:input_power",
+                "rgd:energy_per_cycle",
+                "rgd:envelope_dimension",
+                "rgd:output_resolution",
+                "rgd:linear_resolution",
+                "rgd:repeatability_angle",
+                "rgd:repeatability_length",
+                "rgd:service_life_cycles",
+                "rgd:rest_length",
+                "rgd:burst_pressure",
+                "rgd:latency"
+              ]
+            },
+            "measurement": {
+              "$ref": "#/$defs/Measurement"
+            },
+            "basis": {
+              "enum": [
+                "ambient",
+                "winding",
+                "housing",
+                "fluid",
+                "active_material",
+                "absolute",
+                "gauge",
+                "differential",
+                "dc",
+                "ac_rms",
+                "ac_peak",
+                "ac_peak_to_peak"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "port_ref",
+            "quantity",
+            "measurement"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "duration"
+            },
+            "measurement": {
+              "$ref": "#/$defs/Measurement"
+            }
+          },
+          "required": [
+            "kind",
+            "measurement"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "equilibrium"
+            },
+            "criterion": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "kind",
+            "criterion"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "thermal_boundary"
+            },
+            "from_ref": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+            },
+            "to_ref": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "kind",
+            "from_ref",
+            "to_ref"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "context_number"
+            },
+            "measurement": {
+              "$ref": "#/$defs/Measurement"
+            }
+          },
+          "required": [
+            "kind",
+            "measurement"
+          ]
+        }
+      ]
+    },
+    "Condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "$ref": "#/$defs/ConditionValue"
+            }
+          },
+          "required": [
+            "state",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "unknown",
+                "not_applicable",
+                "withheld"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "state",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "varying"
+            },
+            "axis_key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "state",
+            "axis_key"
+          ]
+        }
+      ]
+    },
+    "Uncertainty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "unknown",
+                "not_applicable",
+                "withheld"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "state",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "standard"
+            },
+            "measurement": {
+              "$ref": "#/$defs/Measurement"
+            }
+          },
+          "required": [
+            "state",
+            "measurement"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "expanded"
+            },
+            "measurement": {
+              "$ref": "#/$defs/Measurement"
+            },
+            "coverage_factor": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]{0,23})(?:\\.[0-9]{1,24})?$(?![\\s\\S])",
+              "maxLength": 50
+            }
+          },
+          "required": [
+            "state",
+            "measurement",
+            "coverage_factor"
+          ]
+        }
+      ]
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$(?![\\s\\S])"
+        },
+        "kind": {
+          "enum": [
+            "vendor_datasheet",
+            "lab_report",
+            "community_report",
+            "research",
+            "simulation",
+            "calculation",
+            "other",
+            "synthetic"
+          ]
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "revision_label": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rights": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "unknown",
+                "link_only_claimed",
+                "permission_claimed",
+                "restricted",
+                "synthetic"
+              ]
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "status",
+            "basis"
+          ]
+        },
+        "review_state": {
+          "const": "pending_review"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "uri",
+        "revision_label",
+        "content_sha256",
+        "rights",
+        "review_state"
+      ]
+    }
+  }
+}
