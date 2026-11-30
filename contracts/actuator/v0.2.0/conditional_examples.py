@@ -42,6 +42,17 @@ def descriptor(ident,k,v,interface_ref=None):
 
 def gripper():
     m,b=base()
+    # A new isolated synthetic composite model, not a change to the A fixtures.
+    obj=A.parse(m)
+    obj["model_id"]="urn:openrgd:actuator:model:00000000-0000-4000-8000-000000000006"
+    obj["identity"]["model_name"]="Synthetic gripper assembly"
+    obj["classification"]["principles"]=["rgd:electromagnetic"]
+    obj["classification"]["mechanisms"]=["rgd:compliant"]
+    obj["outputs"]=[{"id":"jaw","kind":"rgd:linear","reference_plane":"rgd:integrated_output"}]
+    obj["energy_ports"]=[{"id":"bus","domain":"rgd:electric","direction":"input"}]
+    obj["interfaces"]=[{"id":"usb_link","kind":"rgd:control","technology":"demo:usb"},
+                       {"id":"ethernet_link","kind":"rgd:control","technology":"rgd:ethernet"}]
+    m=raw(obj);b["scope"]["model_pin"]=A.model_pin(m)
     b["assertions"]=[
       claim("payload","grasp_payload",target(),"point",
             relation(["workpiece_diameter","friction_coefficient"],[
@@ -62,8 +73,8 @@ def gripper():
     ]
     b["descriptors"]=[descriptor("mobility","kinematic_dof",12),descriptor("driven","driven_dof",2),
        descriptor("motors","physical_actuator_count",1),descriptor("digits","finger_count",3),
-       descriptor("synergies","synergy_count",1),descriptor("link","physical_interface","usb","control"),
-       descriptor("transport","transport_protocol","udp","control"),descriptor("app","application_protocol","ethernet_ip","control"),
+       descriptor("synergies","synergy_count",1),descriptor("link","physical_interface","usb","usb_link"),
+       descriptor("transport","transport_protocol","udp","ethernet_link"),descriptor("app","application_protocol","ethernet_ip","ethernet_link"),
        descriptor("ip","ingress_protection","IP54"),descriptor("cert","certificate_claim","synthetic claim only"),
        descriptor("hand","handedness","left"),descriptor("sizes","size_option_labels",["size-a","size-b"])]
     return m,b
@@ -93,8 +104,19 @@ def rotary():
       claim("speed_rated","angular_speed",target("mechanical_axis","shaft"),"rated",scalar(120,"rpm")),
       claim("dims","envelope_dimension",target(),"parameter",{"kind":"ordered_dimensions","measurements":[measure(60,"mm"),measure(70,"mm"),measure(80,"mm")],"axis_labels":None},
             {"dimension_axis":{"state":"not_applicable","reason":"unlabelled ordered vector"}}),
-      claim("power","mechanical_power",target("mechanical_axis","shaft"),"rated",scalar("0.2","kW"))
+      claim("power","mechanical_power",target("mechanical_axis","shaft"),"rated",scalar("0.2","kW")),
+      claim("mass","mass",target(),"parameter",scalar(800,"g")),
+      claim("voltage","voltage",target("energy_port","bus"),"nominal",scalar(36,"V"),
+            {"supply_or_winding":enum("supply"),"ac_dc_convention":enum("dc")}),
+      claim("input","input_power",target("energy_port","bus"),"rated",scalar(300,"W")),
+      claim("stiffness","rotary_stiffness",target("mechanical_axis","shaft"),"range",interval(2,12,"N.m/rad"))
     ]
+    return m,b
+
+def fluidic():
+    m,b=base("fluidic","actuator")
+    b["assertions"]=[claim("pressure","pressure",target("energy_port","fluid"),"max",bound("le",8,"bar"),
+                          {"absolute_gauge_differential":enum("gauge"),"fluid":txt("synthetic dry air")})]
     return m,b
 
 def family():
@@ -111,5 +133,5 @@ def family():
 
 if __name__=="__main__":
     import json
-    for f in (gripper,linear,rotary,family):
+    for f in (gripper,linear,rotary,fluidic,family):
         m,b=f();print(json.dumps(inspect(raw(b),m),indent=2))

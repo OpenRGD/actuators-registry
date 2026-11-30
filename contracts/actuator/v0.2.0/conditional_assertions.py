@@ -35,11 +35,13 @@ def quantity_catalog():
 
 def normalize(measurement,unit,domain="signed",quantity=None,conditions=None,delta=False):
     v=measurement["unit"]
-    if unit=="N" and v=="kN":
+    entry=EXT["additional_conversions"].get(unit,{}).get(v)
+    if entry is not None:
+        require(v!=unit and v not in B.POLICY["conversions"].get(unit,{}),"CONVERSION_COLLISION")
+        scale,offset,method=entry
         with localcontext() as ctx:
             ctx.prec=64
-            n=Decimal(measurement["value"])*1000
-        method="exact"
+            n=Decimal(measurement["value"])*Decimal(scale)+(Decimal(0) if delta else Decimal(offset))
     else:
         n,method=B.convert(measurement,unit,quantity,delta=delta)
     if delta:
@@ -66,8 +68,11 @@ def model_scope(bundle,model_raw):
     s=bundle["scope"]
     if s["kind"]=="family_summary":
         require(model_raw is None,"FAMILY_HAS_NO_MODEL_PIN")
+        require(all(s[k].strip() for k in ("manufacturer_label","family_label","scope_note")),"FAMILY_SCOPE_REQUIRED")
         return None,None
     require(model_raw is not None,"MODEL_BYTES_REQUIRED")
+    if s["configuration"]["state"]=="specified":
+        require(bool(s["configuration"]["label"].strip()),"CONFIGURATION_LABEL_REQUIRED")
     A._revision(s["model_pin"]["revision"])
     model,_=A.read_model(model_raw)
     require(A.model_pin(model_raw)==s["model_pin"] and model["data_class"]==bundle["data_class"],"MODEL_SCOPE_PIN")
