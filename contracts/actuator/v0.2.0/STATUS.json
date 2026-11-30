@@ -1,0 +1,22 @@
+{
+  "milestone": "ACT-02B.3B.2",
+  "base": "ece747b44357f980ca8eb27faef83a704560a5b7",
+  "maturity": "candidate",
+  "normative": false,
+  "quantities": {
+    "inherited": 50,
+    "added": 9,
+    "composed": 59,
+    "enhanced_profiles": 21
+  },
+  "descriptor_kinds": 12,
+  "gates": {
+    "ci": "verify_exact_head",
+    "core_owner": "hold",
+    "admission": "hold",
+    "projection": "hold",
+    "publication": "hold"
+  },
+  "physical_execution_authorized": false,
+  "publication_authorized": false
+}
