@@ -1,0 +1,20 @@
+{
+  "profile": "ACT-02B.3B.4A-PINNED-REPLAY-KIT-V1",
+  "repository": "OpenRGD/actuators-registry",
+  "commit": "fefb64f6b99cdff602b796b174a56426116bf6e9",
+  "tree": "fd2b4f1f0248a9dfcd9c400fee6359afd9ef44d0",
+  "required_git_blobs": {
+    "contracts/actuator/v0.1.0/validate.py": "dde4dd1ae5939bc42bff32a7119cdc6663aeb0f5",
+    "contracts/actuator/v0.1.0/assertions.py": "78bf231b9050beba2f274e56093ed2b339c3ad40",
+    "contracts/actuator/v0.1.0/ontology.json": "d96f2acf64bdf02c95a18fcc75175f1b359d2693",
+    "contracts/actuator/v0.1.0/assertion-policy.json": "d390c86501db87044608f896f6d56be8357ad661",
+    "contracts/actuator/v0.1.0/schemas/model.schema.json": "3406c85c336c1c8422b4d0a4a5e1098b419d73b8",
+    "contracts/actuator/v0.1.0/schemas/model-pin.schema.json": "dfa3f71ec4ce90080325e60b91e2a08691773690",
+    "contracts/actuator/v0.1.0/schemas/assertion-bundle.schema.json": "7678b5924b58dff8aaf10da3942502a62c3d16d8",
+    "contracts/actuator/v0.2.0/conditional_assertions.py": "135e5cddf94daead1ea2db761d06b2f481dc256a",
+    "contracts/actuator/v0.2.0/ontology-extension.json": "cbfc8b9624f1418d3b6707b3d7c7bdbf033b584b",
+    "contracts/actuator/v0.2.0/conditional-assertion-bundle.schema.json": "ca6adfe1b00797f6c2a6c989847b47016c1d367b"
+  },
+  "required_jsonschema": "4.23.0",
+  "data_scope": "public_code_only"
+}

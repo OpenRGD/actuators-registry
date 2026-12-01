@@ -1,0 +1,73 @@
+name: ACT-02B.3B.4A public validator replay kit
+on:
+  pull_request:
+    branches:
+      - feat/act-02b3b2-ontology-v02
+      - master
+permissions:
+  contents: read
+jobs:
+  export-public-kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: OpenRGD/actuators-registry
+          ref: fefb64f6b99cdff602b796b174a56426116bf6e9
+          path: upstream
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Export pinned public code and verify clone
+        run: |
+          set -eu
+          mkdir -p kit
+          cp tools/pinned_replay/upstream-lock.json tools/pinned_replay/replay_private.py tools/pinned_replay/README.md kit/
+          git -C upstream branch act-pinned-replay fefb64f6b99cdff602b796b174a56426116bf6e9
+          git -C upstream bundle create "$PWD/kit/upstream.bundle" refs/heads/act-pinned-replay
+          git clone --quiet --branch act-pinned-replay kit/upstream.bundle "$RUNNER_TEMP/act-replay"
+          python -B - <<'PY'
+          import sys, pathlib, os
+          sys.path.insert(0,"tools/pinned_replay")
+          from replay_private import verify_checkout
+          print("ACT_PUBLIC_KIT_BLOBS",verify_checkout(pathlib.Path(os.environ["RUNNER_TEMP"])/"act-replay"))
+          PY
+      - name: Package exact dependency version for offline Linux CPython 3.12
+        run: |
+          python -m pip download --only-binary=:all: --dest kit/wheelhouse jsonschema==4.23.0
+          python -m venv "$RUNNER_TEMP/act-venv"
+          "$RUNNER_TEMP/act-venv/bin/python" -m pip install --no-index --find-links kit/wheelhouse jsonschema==4.23.0
+          "$RUNNER_TEMP/act-venv/bin/python" -m pip freeze > kit/requirements.resolved.txt
+          cd "$RUNNER_TEMP/act-replay/contracts/actuator/v0.2.0"
+          "$RUNNER_TEMP/act-venv/bin/python" -B -m unittest -v test_conditional_assertions.py
+          "$RUNNER_TEMP/act-venv/bin/python" -B -O -m unittest -v test_conditional_assertions.py
+      - name: Self-test private runner with synthetic local inputs only
+        run: |
+          "$RUNNER_TEMP/act-venv/bin/python" -B tools/pinned_replay/test_replay.py "$RUNNER_TEMP/act-replay"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Package and self-test CPython 3.13 offline wheelhouse
+        run: |
+          python -m pip download --only-binary=:all: --dest kit/wheelhouse-cp313 jsonschema==4.23.0
+          python -m venv "$RUNNER_TEMP/act-venv313"
+          "$RUNNER_TEMP/act-venv313/bin/python" -m pip install --no-index --find-links kit/wheelhouse-cp313 jsonschema==4.23.0
+          "$RUNNER_TEMP/act-venv313/bin/python" -m pip freeze > kit/requirements.resolved.cp313.txt
+          "$RUNNER_TEMP/act-venv313/bin/python" -B tools/pinned_replay/test_replay.py "$RUNNER_TEMP/act-replay"
+          "$RUNNER_TEMP/act-venv313/bin/python" -B -O tools/pinned_replay/test_replay.py "$RUNNER_TEMP/act-replay"
+      - name: Seal public kit
+        run: |
+          cd kit
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: act-pinned-validator-replay-kit
+          path: kit/
+          if-no-files-found: error
+          retention-days: 30
