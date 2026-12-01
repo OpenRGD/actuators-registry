@@ -1,0 +1,36 @@
+name: ACT-RS-001 public documentary study
+on:
+  pull_request:
+    branches:
+      - feat/act-w02-1-source-qualification
+      - master
+permissions:
+  contents: read
+jobs:
+  reproduce-study:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - working-directory: research/actuator-semantics/v0.1.0/
+        run: |
+          python -B check_study.py
+          python -B -m unittest -v test_study.py
+          python -B -O check_study.py
+          python -B -O -m unittest -v test_study.py
+          python -B - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('.')
+          m=json.loads((p/'release-manifest.json').read_text())
+          if {x.name for x in p.iterdir()}!=set(m['allowed_files']):
+              raise SystemExit('RELEASE_ALLOWLIST_MISMATCH')
+          print('PUBLIC_RELEASE_ALLOWLIST_PASS',len(m['allowed_files']))
+          PY

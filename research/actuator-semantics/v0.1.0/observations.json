@@ -1,0 +1,604 @@
+{
+  "profile": "ACT-RESEARCH-PUBLIC-PILOT-V1",
+  "study_id": "ACT-RS-001",
+  "version": "0.1.0",
+  "status": "DOCUMENTARY_WORKING_PAPER_CANDIDATE",
+  "collection": "Purposive public-source subset, not a population survey or blind benchmark",
+  "source_observation_date": "2026-12-01",
+  "authority": {
+    "scientific_validation": false,
+    "source_bytes_verified": false,
+    "physical_measurement": false,
+    "registry_admission": false,
+    "physical_execution": false
+  },
+  "sources": [
+    {
+      "id": "maxon18",
+      "title": "maxon EC-i 40 High Torque, article 496660",
+      "url": "https://www.maxongroup.com/maxon/view/product/motor/ecmotor/EC-i/496660",
+      "locator": "Specifications: values at nominal voltage; characteristics",
+      "observed_on": "2026-12-01",
+      "access": "indexed_or_cached_manufacturer_html",
+      "edition": null,
+      "source_byte_digest": null,
+      "redistribution_of_source_document_authorized": false
+    },
+    {
+      "id": "maxon36",
+      "title": "maxon EC-i 40 High Torque, article 496661",
+      "url": "https://www.maxongroup.com/maxon/view/product/motor/ecmotor/EC-i/496661?download=show",
+      "locator": "Specifications: values at nominal voltage; characteristics",
+      "observed_on": "2026-12-01",
+      "access": "indexed_or_cached_manufacturer_html",
+      "edition": null,
+      "source_byte_digest": null,
+      "redistribution_of_source_document_authorized": false
+    },
+    {
+      "id": "ak80",
+      "title": "CubeMars AK80-9 V3.0 KV100",
+      "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+      "locator": "Product description; core specifications; driver-board selection",
+      "observed_on": "2026-12-01",
+      "access": "indexed_or_cached_manufacturer_html",
+      "edition": null,
+      "source_byte_digest": null,
+      "redistribution_of_source_document_authorized": false
+    },
+    {
+      "id": "ak60",
+      "title": "CubeMars AK60-6 V3.0 KV80",
+      "url": "https://www.cubemars.com/product/ak60-6-v3-0-kv80-robotic-actuator.html",
+      "locator": "Product description; core specifications; driver-board selection",
+      "observed_on": "2026-12-01",
+      "access": "indexed_or_cached_manufacturer_html",
+      "edition": null,
+      "source_byte_digest": null,
+      "redistribution_of_source_document_authorized": false
+    },
+    {
+      "id": "xm_manual",
+      "title": "ROBOTIS XM430-W350-T/R e-Manual",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "locator": "Specifications; Present Position(132); Operating Mode(11)",
+      "observed_on": "2026-12-01",
+      "access": "indexed_or_cached_manufacturer_html",
+      "edition": null,
+      "source_byte_digest": null,
+      "redistribution_of_source_document_authorized": false
+    },
+    {
+      "id": "xm_shop",
+      "title": "ROBOTIS America XM430-W350-T",
+      "url": "https://robotis.us/products/dynamixel-xm430-w350-t?dxl1=XM430-W350-T&dxl2=XM430-W210-R",
+      "locator": "Estimated rated torque disclosure; comparison table",
+      "observed_on": "2026-12-01",
+      "access": "indexed_or_cached_manufacturer_html",
+      "edition": null,
+      "source_byte_digest": null,
+      "redistribution_of_source_document_authorized": false
+    },
+    {
+      "id": "qb",
+      "title": "qbrobotics qbmove Advanced",
+      "url": "https://qbrobotics.com/product/qbmove-advanced/",
+      "locator": "Product details and specifications",
+      "observed_on": "2026-12-01",
+      "access": "indexed_or_cached_manufacturer_html",
+      "edition": null,
+      "source_byte_digest": null,
+      "redistribution_of_source_document_authorized": false
+    }
+  ],
+  "subjects": [
+    {
+      "id": "m18",
+      "label": "EC-i 40 496660",
+      "type": "bare_motor",
+      "article": "496660",
+      "scope": "article page; hardware revision unresolved"
+    },
+    {
+      "id": "m36",
+      "label": "EC-i 40 496661",
+      "type": "bare_motor",
+      "article": "496661",
+      "scope": "article page; hardware revision unresolved"
+    },
+    {
+      "id": "c80",
+      "label": "AK80-9 V3.0 KV100",
+      "type": "geared_actuator",
+      "article": null,
+      "scope": "named configuration, driver board optional; physical revision unresolved"
+    },
+    {
+      "id": "c60",
+      "label": "AK60-6 V3.0 KV80",
+      "type": "geared_actuator",
+      "article": null,
+      "scope": "named configuration, driver board optional; physical revision unresolved"
+    },
+    {
+      "id": "xm",
+      "label": "XM430-W350-T/R",
+      "type": "smart_servo",
+      "article": null,
+      "scope": "shared manual; T-specific shop estimate; no T/R identity equivalence"
+    },
+    {
+      "id": "qb",
+      "label": "qbmove Advanced",
+      "type": "variable_stiffness_actuator",
+      "article": null,
+      "scope": "named module; exact order code/revision unresolved"
+    }
+  ],
+  "observations": [
+    {
+      "id": "m18-voltage",
+      "subject": "m18",
+      "source": "maxon18",
+      "property": "voltage",
+      "rating": "nominal",
+      "target": "motor_supply_documentary",
+      "value": {
+        "kind": "scalar",
+        "value": "18",
+        "unit": "V"
+      },
+      "conditions": {},
+      "origin": "vendor_reported",
+      "note": "Supply convention not fully established.",
+      "physical_authority": false
+    },
+    {
+      "id": "m18-torque",
+      "subject": "m18",
+      "source": "maxon18",
+      "property": "torque",
+      "rating": "max_continuous_explicit",
+      "target": "motor_output",
+      "value": {
+        "kind": "scalar",
+        "value": "209",
+        "unit": "mNm"
+      },
+      "conditions": {
+        "nominal_voltage_V": "18",
+        "thermal_test_method": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Article explicitly labels its nominal torque maximum continuous; not a universal mapping.",
+      "physical_authority": false
+    },
+    {
+      "id": "m18-kt",
+      "subject": "m18",
+      "source": "maxon18",
+      "property": "torque_constant",
+      "rating": "parameter",
+      "target": "motor_current_convention_unresolved",
+      "value": {
+        "kind": "scalar",
+        "value": "37.5",
+        "unit": "mNm/A"
+      },
+      "conditions": {
+        "current_convention": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Article-specific reported coefficient.",
+      "physical_authority": false
+    },
+    {
+      "id": "m18-resistance",
+      "subject": "m18",
+      "source": "maxon18",
+      "property": "resistance",
+      "rating": "parameter",
+      "target": "terminal_pair",
+      "value": {
+        "kind": "scalar",
+        "value": "0.233",
+        "unit": "ohm"
+      },
+      "conditions": {
+        "temperature": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Not automatically a phase-winding resistance.",
+      "physical_authority": false
+    },
+    {
+      "id": "m36-voltage",
+      "subject": "m36",
+      "source": "maxon36",
+      "property": "voltage",
+      "rating": "nominal",
+      "target": "motor_supply_documentary",
+      "value": {
+        "kind": "scalar",
+        "value": "36",
+        "unit": "V"
+      },
+      "conditions": {},
+      "origin": "vendor_reported",
+      "note": "Supply convention not fully established.",
+      "physical_authority": false
+    },
+    {
+      "id": "m36-torque",
+      "subject": "m36",
+      "source": "maxon36",
+      "property": "torque",
+      "rating": "max_continuous_explicit",
+      "target": "motor_output",
+      "value": {
+        "kind": "scalar",
+        "value": "208",
+        "unit": "mNm"
+      },
+      "conditions": {
+        "nominal_voltage_V": "36",
+        "thermal_test_method": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Article explicitly labels its nominal torque maximum continuous; not a universal mapping.",
+      "physical_authority": false
+    },
+    {
+      "id": "m36-kt",
+      "subject": "m36",
+      "source": "maxon36",
+      "property": "torque_constant",
+      "rating": "parameter",
+      "target": "motor_current_convention_unresolved",
+      "value": {
+        "kind": "scalar",
+        "value": "74.9",
+        "unit": "mNm/A"
+      },
+      "conditions": {
+        "current_convention": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Article-specific reported coefficient.",
+      "physical_authority": false
+    },
+    {
+      "id": "m36-resistance",
+      "subject": "m36",
+      "source": "maxon36",
+      "property": "resistance",
+      "rating": "parameter",
+      "target": "terminal_pair",
+      "value": {
+        "kind": "scalar",
+        "value": "0.84",
+        "unit": "ohm"
+      },
+      "conditions": {
+        "temperature": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Not automatically a phase-winding resistance.",
+      "physical_authority": false
+    },
+    {
+      "id": "c80-peak",
+      "subject": "c80",
+      "source": "ak80",
+      "property": "torque",
+      "rating": "peak",
+      "target": "geared_module_output_documentary",
+      "value": {
+        "kind": "scalar",
+        "value": "22",
+        "unit": "N.m"
+      },
+      "conditions": {
+        "duration": "unknown",
+        "supply": "unknown",
+        "driver_option": "unresolved"
+      },
+      "origin": "vendor_reported",
+      "note": "Vendor peak claim; no safe continuous value inferred.",
+      "physical_authority": false
+    },
+    {
+      "id": "c80-reduction",
+      "subject": "c80",
+      "source": "ak80",
+      "property": "transmission_ratio",
+      "rating": "parameter",
+      "target": "internal_gear",
+      "value": {
+        "kind": "scalar",
+        "value": "9",
+        "unit": "1"
+      },
+      "conditions": {
+        "sign_convention": "unsigned_magnitude"
+      },
+      "origin": "vendor_reported",
+      "note": "Internal reduction only, not the robot's installed transmission.",
+      "physical_authority": false
+    },
+    {
+      "id": "c80-driver",
+      "subject": "c80",
+      "source": "ak80",
+      "property": "driver_board_option",
+      "rating": "configuration_options",
+      "target": "commercial_configuration",
+      "value": {
+        "kind": "options",
+        "values": [
+          "without_board",
+          "with_board"
+        ]
+      },
+      "conditions": {},
+      "origin": "vendor_reported",
+      "note": "Selection exists on the same product page; no exact variant ID inferred.",
+      "physical_authority": false
+    },
+    {
+      "id": "c60-peak",
+      "subject": "c60",
+      "source": "ak60",
+      "property": "torque",
+      "rating": "peak",
+      "target": "geared_module_output_documentary",
+      "value": {
+        "kind": "scalar",
+        "value": "9",
+        "unit": "N.m"
+      },
+      "conditions": {
+        "duration": "unknown",
+        "supply": "unknown",
+        "driver_option": "unresolved"
+      },
+      "origin": "vendor_reported",
+      "note": "Vendor peak claim; no safe continuous value inferred.",
+      "physical_authority": false
+    },
+    {
+      "id": "c60-reduction",
+      "subject": "c60",
+      "source": "ak60",
+      "property": "transmission_ratio",
+      "rating": "parameter",
+      "target": "internal_gear",
+      "value": {
+        "kind": "scalar",
+        "value": "6",
+        "unit": "1"
+      },
+      "conditions": {
+        "sign_convention": "unsigned_magnitude"
+      },
+      "origin": "vendor_reported",
+      "note": "Internal reduction only, not the robot's installed transmission.",
+      "physical_authority": false
+    },
+    {
+      "id": "c60-driver",
+      "subject": "c60",
+      "source": "ak60",
+      "property": "driver_board_option",
+      "rating": "configuration_options",
+      "target": "commercial_configuration",
+      "value": {
+        "kind": "options",
+        "values": [
+          "without_board",
+          "with_board"
+        ]
+      },
+      "conditions": {},
+      "origin": "vendor_reported",
+      "note": "Selection exists on the same product page; no exact variant ID inferred.",
+      "physical_authority": false
+    },
+    {
+      "id": "xm-stall",
+      "subject": "xm",
+      "source": "xm_manual",
+      "property": "torque",
+      "rating": "stall",
+      "target": "geared_output",
+      "value": {
+        "kind": "labeled_points",
+        "axis": "supply_voltage_V",
+        "unit": "N.m",
+        "points": [
+          {
+            "voltage_V": "11.1",
+            "value": "3.8"
+          },
+          {
+            "voltage_V": "12.0",
+            "value": "4.1"
+          },
+          {
+            "voltage_V": "14.8",
+            "value": "4.8"
+          }
+        ],
+        "interpolation_allowed": false,
+        "extrapolation_allowed": false
+      },
+      "conditions": {
+        "duration": "unknown",
+        "thermal_context": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Shared T/R specification. These are voltage-conditioned stall points.",
+      "physical_authority": false
+    },
+    {
+      "id": "xm-no-load",
+      "subject": "xm",
+      "source": "xm_manual",
+      "property": "angular_speed",
+      "rating": "no_load",
+      "target": "geared_output",
+      "value": {
+        "kind": "labeled_points",
+        "axis": "supply_voltage_V",
+        "unit": "rpm",
+        "points": [
+          {
+            "voltage_V": "11.1",
+            "value": "43"
+          },
+          {
+            "voltage_V": "12.0",
+            "value": "46"
+          },
+          {
+            "voltage_V": "14.8",
+            "value": "57"
+          }
+        ],
+        "interpolation_allowed": false,
+        "extrapolation_allowed": false
+      },
+      "conditions": {
+        "load": "no_load"
+      },
+      "origin": "vendor_reported",
+      "note": "No-load speed points, not a simultaneous torque-speed curve.",
+      "physical_authority": false
+    },
+    {
+      "id": "xm-estimate",
+      "subject": "xm",
+      "source": "xm_shop",
+      "property": "torque",
+      "rating": "estimated_continuous",
+      "target": "T_article_output_claim",
+      "value": {
+        "kind": "scalar",
+        "value": "0.82",
+        "unit": "N.m"
+      },
+      "conditions": {
+        "estimation_basis": "20_percent_of_stall",
+        "independent_continuous_test": "not_established"
+      },
+      "origin": "vendor_estimated",
+      "note": "Vendor estimate, not a measured continuous duty limit.",
+      "physical_authority": false
+    },
+    {
+      "id": "xm-reset",
+      "subject": "xm",
+      "source": "xm_manual",
+      "property": "position_observability",
+      "rating": "firmware_documentation",
+      "target": "position_register",
+      "value": {
+        "kind": "documentary",
+        "single_turn_reset_contexts": [
+          "boot_or_reboot",
+          "switch_to_position_mode",
+          "enable_torque_in_position_mode"
+        ]
+      },
+      "conditions": {
+        "installed_firmware": "unknown",
+        "homing_offset": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Reported coordinate reset semantics do not establish the robot's actual pose.",
+      "physical_authority": false
+    },
+    {
+      "id": "qb-torque",
+      "subject": "qb",
+      "source": "qb",
+      "property": "torque",
+      "rating": "nominal",
+      "target": "module_output_documentary",
+      "value": {
+        "kind": "scalar",
+        "value": "5.5",
+        "unit": "N.m"
+      },
+      "conditions": {
+        "stiffness": "unknown",
+        "load": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "No continuous label added.",
+      "physical_authority": false
+    },
+    {
+      "id": "qb-speed",
+      "subject": "qb",
+      "source": "qb",
+      "property": "angular_speed",
+      "rating": "nominal",
+      "target": "module_output_documentary",
+      "value": {
+        "kind": "scalar",
+        "value": "5.5",
+        "unit": "rad/s"
+      },
+      "conditions": {
+        "stiffness": "unknown",
+        "load": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Simultaneity with nominal torque not established.",
+      "physical_authority": false
+    },
+    {
+      "id": "qb-stiffness",
+      "subject": "qb",
+      "source": "qb",
+      "property": "rotary_stiffness",
+      "rating": "reported_range",
+      "target": "module_output_documentary",
+      "value": {
+        "kind": "interval",
+        "lower": "0.5",
+        "upper": "83.5",
+        "unit": "N.m/rad"
+      },
+      "conditions": {
+        "load": "unknown",
+        "preload": "unknown",
+        "speed": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Not an unconditional feasible envelope.",
+      "physical_authority": false
+    },
+    {
+      "id": "qb-angle",
+      "subject": "qb",
+      "source": "qb",
+      "property": "angular_position",
+      "rating": "signed_active_rotation",
+      "target": "module_output_documentary",
+      "value": {
+        "kind": "interval",
+        "lower": "-180",
+        "upper": "180",
+        "unit": "deg"
+      },
+      "conditions": {
+        "reference_origin": "unknown"
+      },
+      "origin": "vendor_reported",
+      "note": "Signed source range, not a mechanical hard stop or unsigned travel magnitude.",
+      "physical_authority": false
+    }
+  ]
+}
