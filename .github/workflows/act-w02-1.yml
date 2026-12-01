@@ -1,0 +1,26 @@
+name: ACT-W02.1 source qualification
+on:
+  pull_request:
+    branches:
+      - feat/act-02b3b4c-reference-freeze
+      - master
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - working-directory: tools/source_qualification/
+        run: |
+          python -B -m unittest -v test_qualify.py
+          python -B -O -m unittest -v test_qualify.py

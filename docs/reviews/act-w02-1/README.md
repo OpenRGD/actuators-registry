@@ -1,0 +1,19 @@
+# ACT-W02.1 — Joint actuator source qualification
+
+Candidate, stacked on #15 ac9f16cfc0ae72d63c863d6c107d415fe5288583. Wave 01 is immutable. Selected first four entries in wave02-source-plan.json (two maxon winding variants and two CubeMars V3 geared modules). A private operator ledger records source URLs, dates/editions, exact article/column or documentary locator, reported values and units, semantic scope, rating and unresolved context. No source bytes or private observations/identifiers/digests in Git. Neither a catalog name nor a driver option establishes a permanent model ID. No model drafts or assertion admission in this increment.
+
+## Observed scope and status
+
+Four subjects, nine source references (four article pages, one shared maxon catalog page, two mechanical drawings, one family driver manual and one download index). Selected 147 engineering observations, 19 unresolved findings. Three PDF pages visually examined; driver manual text-only due to screenshot retrieval failure. Raw source retrieval from local environment blocked by DNS. No digest of original source bytes, rights approval, independent physical measurement or authenticated hardware revision. The index is not evidence of numeric claims. Source dates are document/index claims, not hardware revisions or actual live download timestamps.
+
+Maxon article pages and the shared catalog edition give differing values/condition labels; preserve exact article columns and separate shared family scope. For CubeMars the product-page electrical constants, driver table, output-shaft/Iq coefficient and module ratings have different physical reference and context; do not multiply by gear ratio or equate current conventions. Driver presence is configurable. Preserve paired supply-dependent observations as ordered labels under explicit review (not assumed continuous range); never create unsupported Cartesian combinations. Drawings inform nominal mounting review but not installed robot frame. Do not collapse source differences into one selected value.
+
+## Reproducible private diagnostic
+
+ACT-SOURCE-QUALIFICATION-V1 is a narrow operator-owned intermediate ledger, not a normative wire schema or an ingestion/security boundary. `qualify.py` checks linkage and documentary status, allowed routing, decimal strings, options, paired supply labels, duplicate keys and unresolved finding references. No auto-fetch, normalization, scientific inference, source authentication or authority. `existing_quantity` indicates a matching ontology concept only; it is not a valid ACT assertion. Run offline alongside `observations.private.json` and `catalog-keys.json` generated from exact v0.1 plus extension v0.2 (59 concepts) at PR #12. Source digest absent is required by this profile. A future acquisition profile must separately verify exact bytes and rights rather than promote this state.
+
+The CI contains synthetic records only, exercises rejection of scope mismatch, index-as-evidence, fabricated byte digests, rights promotion, allocated identities, unsupported quantity, duplicate voltage, decimal coercion, automatic dispute selection. Private ledger and report remain offline. No changes to v0.1/v0.2 files, Core, CAL, EVOL, admission, database, W01 or publication. This does not re-run the full prior regression suite.
+
+## Next
+
+Review W02-EM-01..09 against ACT-GAP-07..18 before ontology v0.3. Current pin-based evidence qualification remains HOLD for actual source bytes and document rights; drafting may proceed in a separate private, unreviewed candidate wave with omissions and loss report, never with invented context. Finish ROBOTIS and variable-stiffness source discovery separately. Actual product revisions, board applicability, thermal and electrical conventions, controlled admission and projection remain independent owner gates.
