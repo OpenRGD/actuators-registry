@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import sys
 import zipfile
-from replay_private import BASE, LOCK, sha, verify_checkout, zip_records, replay, PRIVATE_FLAGS
+from replay_private import BASE, LOCK, sha, verify_checkout, zip_records, replay, PRIVATE_FLAGS, check
 
 def main(checkout):
     verify_checkout(checkout)
@@ -58,9 +58,9 @@ def main(checkout):
         zpath=Path(td)/"test.zip"
         with zipfile.ZipFile(zpath,"w") as z:
             for n,b in records.items():z.writestr(n,b)
-        assert zip_records(zpath)==records
+        check(zip_records(zpath)==records,"ZIP_ROUNDTRIP")
         result=replay(zip_records(zpath),checkout)
-        assert result["stages_passed"]==18,result
+        check(result["stages_passed"]==18,"POSITIVE_REPLAY: "+str([(x["slug"],{k:v.get("reason") for k,v in x["stages"].items() if v["status"]!="PASS"}) for x in result["results"]]))
     broken=copy.deepcopy(records)
     f="drafts/test-0/assertions.v0.2.json"
     changed=json.loads(broken[f]);changed["assertions"][0]["rating"]="invalid"
@@ -68,7 +68,7 @@ def main(checkout):
     manifest["products"][0]["file_digests"]["assertions.v0.2.json"]=sha(broken[f])
     broken["manifest.private.json"]=raw(manifest)
     result=replay(broken,checkout)
-    assert result["stages_passed"]==17,result
+    check(result["stages_passed"]==17 and result["results"][0]["stages"]["v02"]["status"]=="FAIL","NEGATIVE_REPLAY")
     print("ACT_PINNED_REPLAY_SYNTHETIC",18,"PASS; semantic negative",17,"PASS + 1 expected FAIL")
 
 if __name__=="__main__":main(Path(sys.argv[1]).resolve())

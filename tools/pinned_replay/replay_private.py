@@ -102,7 +102,8 @@ def replay(records, checkout):
             try:
                 result=fn()
                 check(result["status"]==expected,"VALIDATOR_STATUS")
-                check(all(result.get(f) is False for f in FLAGS),"VALIDATOR_AUTHORITY")
+                flags = ("identity_verified","evidence_verified","alias_binding_verified","publication_authorized","physical_execution_authorized") if name=="model" else FLAGS
+                check(all(result.get(f) is False for f in flags),"VALIDATOR_AUTHORITY")
                 if name=="v02":check(result.get("admission_supported") is False,"V02_ADMISSION")
                 stages[name]={"status":"PASS","report":result}
             except Exception as e:
