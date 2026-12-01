@@ -992,5 +992,968 @@
     }
   ],
   "publication_authorized": false,
-  "physical_execution_authorized": false
+  "physical_execution_authorized": false,
+  "registry_to_core": [
+    {
+      "quantity": "rgd:angular_speed",
+      "unit": "rad/s",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [
+        "performance_limits.max_speed_rad_s_float"
+      ],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "performance_limits.max_speed_rad_s_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "torque_speed_curve_points_list.*.speed_rad_s_float"
+        }
+      ],
+      "disposition": "EXPLICIT_V01_SCALAR_PREVIEW_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-10"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:angular_travel",
+      "unit": "rad",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-09",
+        "ACT-GAP-10"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:b10d_cycles",
+      "unit": "1",
+      "definition_profile": "v0.2.0_extension",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "V02_EXTENSION_EVIDENCE_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-14"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:back_emf_constant",
+      "unit": "V/(rad/s)",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "electrical_model.back_emf_constant_kev_v_per_rad_s_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:burst_pressure",
+      "unit": "Pa",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:current",
+      "unit": "A",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [
+        "electrical_specs.peak_current_a_float"
+      ],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "electrical_specs.peak_current_a_float"
+        }
+      ],
+      "disposition": "EXPLICIT_V01_SCALAR_PREVIEW_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-07"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:cycle_phase_duration",
+      "unit": "s",
+      "definition_profile": "v0.2.0_extension",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "V02_EXTENSION_EVIDENCE_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-10"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:duty_cycle",
+      "unit": "1",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-07",
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:efficiency",
+      "unit": "1",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "efficiency_model.nominal_efficiency_pct_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "efficiency_model.peak_efficiency_pct_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:energy_per_cycle",
+      "unit": "J",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-13"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:envelope_dimension",
+      "unit": "m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:fluid_volume",
+      "unit": "m3",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:force",
+      "unit": "N",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-08"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:grasp_payload",
+      "unit": "kg",
+      "definition_profile": "v0.2.0_extension",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "V02_EXTENSION_EVIDENCE_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-08",
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:gripper_opening_width",
+      "unit": "m",
+      "definition_profile": "v0.2.0_extension",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "V02_EXTENSION_EVIDENCE_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:gripping_force",
+      "unit": "N",
+      "definition_profile": "v0.2.0_extension",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "V02_EXTENSION_EVIDENCE_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-08",
+        "ACT-GAP-13"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:inductance",
+      "unit": "H",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [
+        "electrical_specs.phase_inductance_h_float"
+      ],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "electrical_specs.phase_inductance_h_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "electrical_model.phase_inductance_h_float"
+        }
+      ],
+      "disposition": "EXPLICIT_V01_SCALAR_PREVIEW_ONLY",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:input_power",
+      "unit": "W",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-07"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:jaw_travel",
+      "unit": "m",
+      "definition_profile": "v0.2.0_extension",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "V02_EXTENSION_EVIDENCE_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:latency",
+      "unit": "s",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-10",
+        "ACT-GAP-15"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:linear_backlash",
+      "unit": "m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-11"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:linear_coulomb_friction",
+      "unit": "N",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:linear_resolution",
+      "unit": "m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-11"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:linear_speed",
+      "unit": "m/s",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-10"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:linear_stiffness",
+      "unit": "N/m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:linear_viscous_friction",
+      "unit": "N.s/m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:maintenance_interval_cycles",
+      "unit": "1",
+      "definition_profile": "v0.2.0_extension",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "V02_EXTENSION_EVIDENCE_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-14"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:mass",
+      "unit": "kg",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [
+        "mechanical_properties.weight_kg_float"
+      ],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "mechanical_properties.weight_kg_float"
+        }
+      ],
+      "disposition": "EXPLICIT_V01_SCALAR_PREVIEW_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:mechanical_power",
+      "unit": "W",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-10"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:motor_speed_constant",
+      "unit": "rad/s/V",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "electrical_specs.kv_rating_rpm_v_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:moving_mass",
+      "unit": "kg",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:output_resolution",
+      "unit": "rad",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-11"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:pressure",
+      "unit": "Pa",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:repeatability_angle",
+      "unit": "rad",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-11"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:repeatability_length",
+      "unit": "m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-11"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:resistance",
+      "unit": "ohm",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [
+        "electrical_specs.phase_resistance_ohm_float"
+      ],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "electrical_specs.phase_resistance_ohm_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "electrical_model.phase_resistance_ohm_float"
+        }
+      ],
+      "disposition": "EXPLICIT_V01_SCALAR_PREVIEW_ONLY",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:response_time",
+      "unit": "s",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-10",
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:rest_length",
+      "unit": "m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:rotary_backlash",
+      "unit": "rad",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "performance_limits.backlash_arcmin_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [
+        "ACT-GAP-11"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:rotary_coulomb_friction",
+      "unit": "N.m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "rotor_dynamics.coulomb_friction_nm_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:rotary_inertia",
+      "unit": "kg.m2",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [
+        "mechanical_properties.rotor_inertia_kgm2_float"
+      ],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "mechanical_properties.rotor_inertia_kgm2_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "rotor_dynamics.rotor_inertia_kgm2_float"
+        }
+      ],
+      "disposition": "EXPLICIT_V01_SCALAR_PREVIEW_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:rotary_stiffness",
+      "unit": "N.m/rad",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:rotary_viscous_friction",
+      "unit": "N.m.s/rad",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "rotor_dynamics.viscous_friction_nm_s_per_rad_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:screw_pitch",
+      "unit": "m",
+      "definition_profile": "v0.2.0_extension",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "V02_EXTENSION_EVIDENCE_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:screw_start_count",
+      "unit": "1",
+      "definition_profile": "v0.2.0_extension",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "V02_EXTENSION_EVIDENCE_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:service_life_cycles",
+      "unit": "1",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-14"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:strain",
+      "unit": "1",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:stroke",
+      "unit": "m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:temperature",
+      "unit": "degC",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "thermal_properties.max_coil_temp_c_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "thermal_properties.warning_temp_c_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [
+        "ACT-GAP-12"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:thermal_capacitance",
+      "unit": "J/K",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "thermal_properties.thermal_mass_j_k_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [
+        "ACT-GAP-12"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:thermal_resistance",
+      "unit": "K/W",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "thermal_properties.thermal_resistance_housing_c_w_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [
+        "ACT-GAP-12"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:torque",
+      "unit": "N.m",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [
+        "performance_limits.continuous_torque_nm_float",
+        "performance_limits.peak_torque_nm_float"
+      ],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "performance_limits.continuous_torque_nm_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "performance_limits.peak_torque_nm_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "torque_speed_curve_points_list.*.available_torque_nm_float"
+        }
+      ],
+      "disposition": "EXPLICIT_V01_SCALAR_PREVIEW_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-08",
+        "ACT-GAP-13"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:torque_constant",
+      "unit": "N.m/A",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "performance_limits.torque_constant_kt_nm_a_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "electrical_model.torque_constant_kt_nm_a_float"
+        }
+      ],
+      "disposition": "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT",
+      "gap_review_refs": [],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:transmission_lead",
+      "unit": "m/rad",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:transmission_ratio",
+      "unit": "1",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [
+        "mechanical_properties.gear_ratio_internal_float"
+      ],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "mechanical_properties.gear_ratio_internal_float"
+        }
+      ],
+      "disposition": "EXPLICIT_V01_SCALAR_PREVIEW_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-09"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:voltage",
+      "unit": "V",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": true,
+      "legacy_preview_rules": [
+        "electrical_specs.input_voltage_max_v_float",
+        "electrical_specs.input_voltage_nominal_v_float"
+      ],
+      "primary_example_paths": [
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "electrical_specs.input_voltage_max_v_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_library.jsonc",
+          "field": "electrical_specs.input_voltage_nominal_v_float"
+        },
+        {
+          "file": "spec/01_foundation/actuation_dynamics.jsonc",
+          "field": "electrical_model.input_voltage_nominal_v_float"
+        }
+      ],
+      "disposition": "EXPLICIT_V01_SCALAR_PREVIEW_ONLY",
+      "gap_review_refs": [
+        "ACT-GAP-07"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:volume_change_fraction",
+      "unit": "1",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:volumetric_flow",
+      "unit": "m3/s",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    },
+    {
+      "quantity": "rgd:young_modulus",
+      "unit": "Pa",
+      "definition_profile": "v0.1.0",
+      "conditional_reader_profile_supported": false,
+      "legacy_preview_rules": [],
+      "primary_example_paths": [],
+      "disposition": "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH",
+      "gap_review_refs": [
+        "ACT-GAP-17"
+      ],
+      "automatic_import_authorized": false
+    }
+  ],
+  "inverse_dispositions": {
+    "EXPLICIT_V01_SCALAR_PREVIEW_ONLY": 9,
+    "DOCUMENTARY_NO_PRIMARY_SAMPLE_PATH": 31,
+    "V02_EXTENSION_EVIDENCE_ONLY": 9,
+    "DOCUMENTARY_EXISTING_PRIMARY_CONCEPT": 10
+  },
+  "binding_proposal": {
+    "status": "OWNER_REVIEW_ONLY",
+    "proposed_location": "spec/01_foundation/actuation_library.jsonc#/component_catalog_map/<local_catalog_key>/registry_binding",
+    "not_a_schema": true,
+    "required_concepts": [
+      {
+        "field": "binding_profile",
+        "role": "Explicit versioned Core-owner contract"
+      },
+      {
+        "field": "model_pin",
+        "role": "Existing ACT detached model pin, exact artifact digest/profile; never local key, robot source root or hardware UID"
+      },
+      {
+        "field": "model_artifact_ref",
+        "role": "Reviewed local artifact locator and exact byte pin; no live URL dependency"
+      },
+      {
+        "field": "assertion_bundle_pins",
+        "role": "Explicit list of exact record kind, schema version, digest profile, digest and local artifact reference; supports v0.1 and conditional v0.2 separately"
+      },
+      {
+        "field": "projection_manifest_ref",
+        "role": "Exact reviewed selection/conversion/loss artifact; compatibility view derived from chosen claims, not second nominal master"
+      },
+      {
+        "field": "evidence_availability",
+        "role": "Claimed local availability, integrity and rights state; not authentication"
+      }
+    ],
+    "detached_adoption_receipt": [
+      "before source root",
+      "after source root",
+      "exact adopted local key and artifact refs",
+      "review decision provenance"
+    ],
+    "prohibited": [
+      "recursive post-adoption source-root inside its own hashed bytes",
+      "automatic latest lookup",
+      "implicit alias",
+      "in-place replacement of immutable revisions",
+      "automatic calibration or actuation authority"
+    ]
+  }
 }
