@@ -1,0 +1,152 @@
+{
+  "profile": "ACT-WAVE02-SOURCE-DISCOVERY-PLAN-V1",
+  "state": "CANDIDATE_DISCOVERY_ONLY",
+  "observed_date": "2026-12-01",
+  "publication_authorized": false,
+  "physical_execution_authorized": false,
+  "source_bytes_verified": false,
+  "rights_verified": false,
+  "identity_allocated": false,
+  "baseline_policy": "separate new wave; no overwrite W01; exact article and revision reconciliation before draft",
+  "candidates": [
+    {
+      "manufacturer": "maxon",
+      "label": "EC-i 40 100 W Hall, 18 V",
+      "code": "496660",
+      "source": "https://www.maxongroup.com/maxon/view/product/motor/ecmotor/EC-i/496660",
+      "focus": [
+        "bare BLDC",
+        "winding variant",
+        "terminal resistance and inductance",
+        "thermal and mechanical time constants",
+        "axial/radial load datum"
+      ],
+      "gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-08",
+        "ACT-GAP-09",
+        "ACT-GAP-12",
+        "ACT-GAP-15"
+      ],
+      "hold": "article-specific source edition, original document bytes and terminal convention; no external controller or transmission implied"
+    },
+    {
+      "manufacturer": "maxon",
+      "label": "EC-i 40 100 W Hall, 36 V",
+      "code": "496661",
+      "source": "https://www.maxongroup.com/maxon/view/product/motor/ecmotor/EC-i/496661?download=show",
+      "focus": [
+        "second winding variant",
+        "nominal vs no-load vs stall current",
+        "Kt and Kv",
+        "inertia and cooling"
+      ],
+      "gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-09",
+        "ACT-GAP-12",
+        "ACT-GAP-15"
+      ],
+      "hold": "do not copy electrical constants or convert one winding's ratings to other; source editions may differ"
+    },
+    {
+      "manufacturer": "CubeMars",
+      "label": "AK80-9 V3.0 KV100",
+      "code": "AK80-9 V3.0 KV100",
+      "source": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+      "focus": [
+        "integrated BLDC/gear/drive",
+        "internal vs output reference",
+        "motor vs assembly constants",
+        "encoder and bearing load",
+        "backdrive and backlash"
+      ],
+      "gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-08",
+        "ACT-GAP-09",
+        "ACT-GAP-11",
+        "ACT-GAP-13",
+        "ACT-GAP-15"
+      ],
+      "hold": "not the historical Core AK80-9 v2 key; revision and torque/current reference planes require explicit review"
+    },
+    {
+      "manufacturer": "CubeMars",
+      "label": "AK60-6 V3.0 KV80",
+      "code": "AK60-6 V3.0 KV80",
+      "source": "https://www.cubemars.com/product/ak60-6-v3-0-kv80-robotic-actuator.html",
+      "focus": [
+        "integrated BLDC/gear/drive",
+        "24/48 V operating variants",
+        "star winding",
+        "electrical time constant",
+        "encoder resolution"
+      ],
+      "gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-09",
+        "ACT-GAP-11",
+        "ACT-GAP-15"
+      ],
+      "hold": "not historical Core AK60-6 v1 or installed robot identity; keep paired voltage-dependent data"
+    },
+    {
+      "manufacturer": "ROBOTIS",
+      "label": "DYNAMIXEL XM430-W350-T",
+      "code": "XM430-W350-T",
+      "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "focus": [
+        "coreless smart servo",
+        "stall vs continuous/peak",
+        "no-load speed by voltage",
+        "encoder and supported modes",
+        "TTL vs RS485 variants"
+      ],
+      "gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-11",
+        "ACT-GAP-15",
+        "ACT-GAP-18"
+      ],
+      "hold": "manual shared with -R; reconcile exact protocol and physical revision; do not infer continuous torque from stall"
+    },
+    {
+      "manufacturer": "qbrobotics",
+      "label": "qbmove Advanced",
+      "code": null,
+      "source": "https://qbrobotics.com/product/qbmove-advanced/",
+      "focus": [
+        "variable stiffness",
+        "nominal vs continuous torque",
+        "signed position vs travel",
+        "multi-actuator coupling and stiffness-dependent behavior"
+      ],
+      "gaps": [
+        "ACT-GAP-09",
+        "ACT-GAP-10",
+        "ACT-GAP-13",
+        "ACT-GAP-15",
+        "ACT-GAP-17"
+      ],
+      "hold": "commercial label only; exact hardware edition/order code and full datasheet remain unresolved"
+    }
+  ],
+  "additional_review_requirements": [
+    "typed no-load/stall current ratings (not peak/continuous)",
+    "electrical/mechanical/thermal time constant with reference location and method; no conversion from resistance alone",
+    "speed-torque gradient with supply/load/temperature context",
+    "motor constant Nm/sqrt(W) vs Kt Nm/A and Ke",
+    "pole pairs, slots, phases, winding topology and commutation",
+    "rotor-vs-integrated-output constants, terminal-vs-phase electrical measurement",
+    "bearing static/dynamic rating, axial/radial load datum, axial play vs backlash, backdrive vs Coulomb friction",
+    "source edition, asset rights and exact manufacturer revision"
+  ],
+  "gates": {
+    "source_retrieval": "NEXT",
+    "exact_identity": "HOLD",
+    "semantic_drafts": "NOT_STARTED",
+    "scientific_acceptance": "HOLD",
+    "admission": "HOLD"
+  }
+}
