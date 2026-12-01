@@ -1,0 +1,105 @@
+{
+  "profile": "ACT-W02-EM-GAP-REVIEW-V1",
+  "maturity": "candidate",
+  "base_definition_commit": "fefb64f6b99cdff602b796b174a56426116bf6e9",
+  "groups": [
+    {
+      "id": "W02-EM-01",
+      "parent_gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-10",
+        "ACT-GAP-12"
+      ],
+      "title": "Electrical, mechanical and thermal time constants",
+      "decision": "Separate winding/housing/motor node, reference axis, equivalent circuit and method; time constant is not response latency. Do not equate reported time constants to L/R or infer thermal capacitance.",
+      "accepted": false
+    },
+    {
+      "id": "W02-EM-02",
+      "parent_gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-09",
+        "ACT-GAP-15"
+      ],
+      "title": "Electrical constants and torque reference",
+      "decision": "Terminal pair vs phase, star/delta, DC input vs phase line RMS/peak vs Iq; raw Kt, Kv, Ke, speed/torque gradient and Km (torque per sqrt power). Keep output-shaft/Iq coefficient distinct from motor Kt. No automatic gearing or reciprocity.",
+      "accepted": false
+    },
+    {
+      "id": "W02-EM-03",
+      "parent_gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-10"
+      ],
+      "title": "Discrete supply-dependent performance",
+      "decision": "Store paired voltage/operating-point observations, not independent ranges or Cartesian products. Nominal/rated, maximum continuous, stall, no-load, peak and driver capability distinct; pairing interpretation pending evidence.",
+      "accepted": false
+    },
+    {
+      "id": "W02-EM-04",
+      "parent_gaps": [
+        "ACT-GAP-09",
+        "ACT-GAP-11",
+        "ACT-GAP-15"
+      ],
+      "title": "Motor and driver structure",
+      "decision": "Pole pairs, phase count, stator slots, winding topology, Hall supply, inner/outer encoder, native resolution, driver-board option and revision. No installed hardware binding or inferred output resolution.",
+      "accepted": false
+    },
+    {
+      "id": "W02-EM-05",
+      "parent_gaps": [
+        "ACT-GAP-08",
+        "ACT-GAP-09",
+        "ACT-GAP-13"
+      ],
+      "title": "Bearing and passive mechanics",
+      "decision": "Basic bearing static/dynamic ratings vs shaft load under declared distance/frame, axial/radial play and preload, backdrive vs Coulomb friction. No conversion to active torque or safe support load.",
+      "accepted": false
+    },
+    {
+      "id": "W02-EM-06",
+      "parent_gaps": [
+        "ACT-GAP-09",
+        "ACT-GAP-16"
+      ],
+      "title": "Mechanical interfaces and drawings",
+      "decision": "Separate mounting faces, hole circles, threads/depths, axial extent, nominal tolerance and drawing edition. No CoM/inertia tensor inferred; preserve units, datum and unknown coordinate frame. Do not rehost CAD without rights.",
+      "accepted": false
+    },
+    {
+      "id": "W02-EM-07",
+      "parent_gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-12",
+        "ACT-GAP-15"
+      ],
+      "title": "Thermal/electrical boundaries and insulation",
+      "decision": "Thermal node pairs and cooling-dependent envelope, insulation test voltage/duration/current vs nominal supply, test class and scope, separately reported board and module temperature conditions.",
+      "accepted": false
+    },
+    {
+      "id": "W02-EM-08",
+      "parent_gaps": [
+        "ACT-GAP-16",
+        "ACT-GAP-18"
+      ],
+      "title": "Evidence editions and conflicting scope",
+      "decision": "Observe exact article columns, shared family rows, document editions and driver manual applicability independently. Preserve disagreements without source precedence or automatic latest. PDF visual-only, extracted text and bytes-verified states differ.",
+      "accepted": false
+    },
+    {
+      "id": "W02-EM-09",
+      "parent_gaps": [
+        "ACT-GAP-07",
+        "ACT-GAP-15",
+        "ACT-GAP-18"
+      ],
+      "title": "Unit/representation review",
+      "decision": "Spelling aliases and explicit new conversions g.cm2 to kg.m2, mNm/A to N.m/A, V/krpm to V/(rad/s), rpm/mNm to rad/s per N.m; do not extend old policy in place. Diagnostic unit conversion is not scope resolution. Preserve original values and method.",
+      "accepted": false
+    }
+  ],
+  "publication_authorized": false,
+  "physical_execution_authorized": false
+}
