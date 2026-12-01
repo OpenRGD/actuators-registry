@@ -1,0 +1,996 @@
+{
+  "schema_version": "0.1.0-candidate",
+  "milestone": "ACT-02B.3B.4B",
+  "scope": "complete leaf-template audit of two model maps in exact Core sample, adjacent selected paths only; no normative spec change",
+  "core": {
+    "repository": "OpenRGD/openrgd",
+    "commit": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+    "source_pins": {
+      "standard/01_foundation/actuation_library.json": "21487dd1cff724495e97f18575e44ca3062ffb0c",
+      "spec/01_foundation/actuation_library.jsonc": "b7961b5e0d53f38757eff9eb13da6433fd68039d",
+      "standard/01_foundation/actuation_dynamics.json": "c143c952013eed97be2cfae0c6ae367bf8755200",
+      "spec/01_foundation/actuation_dynamics.jsonc": "776c04f11e7fd754a7026192323982d20a92c404",
+      "standard/01_foundation/actuation_topology.json": "e620ee48d6476fa650187aba38293cefb7180f8e",
+      "spec/01_foundation/actuation_topology.jsonc": "037f5e9cfbad45864ec11af81d7cdf092d90116f",
+      "standard/01_foundation/description.json": "520266a9c6cd9797ae0df39320fd0c8346823383",
+      "spec/01_foundation/description.jsonc": "348776644dfcfc5eb44f96f5a270b9a273d71754",
+      "standard/01_foundation/calibration.json": "d8c6cc7de7d1194bdf6270816dba1da17be49939",
+      "spec/01_foundation/calibration.jsonc": "d453f168e6f1e5e18ff11f4c6307390178f60f8c",
+      "standard/01_foundation/power_distribution.json": "a001cee3b48a7f86c80252011a635055e6a01979",
+      "spec/01_foundation/power_distribution.jsonc": "021a42d078c0917b7b0b281c42af7bef55021c77",
+      "standard/01_foundation/hal_mapping.json": "b2a446e3c122404bc6606c4d717e4c63df1eec2c",
+      "spec/01_foundation/hal_mapping.jsonc": "929442ef1dc31dd5c4ee4e9ce6a71c211d481375",
+      "standard/01_foundation/firmware_mapping.json": "aae60b2ac2ffd89469996c65ff6f06082e697a6b",
+      "spec/01_foundation/firmware_mapping.jsonc": "8382376fb571b017f238f302c7da95957b575c96",
+      "standard/01_foundation/wear_fatigue_model.json": "18011f464141068a0400addd8b75ca2408f8f076",
+      "spec/01_foundation/wear_fatigue_model.jsonc": "e95e1009edaa5a5aea682721e73b84a0ec2d907c",
+      "standard/01_foundation/soft_body_dynamics.json": "08a02ba5655386d1c51bd8ab474076504e425927",
+      "spec/01_foundation/soft_body_dynamics.jsonc": "ae7e44f1cd923a9d69ea47e31ed642fc32c422c1",
+      "standard/01_foundation/soft_materials_library.json": "e46c7ef9b31b75823762b06b2bde14ff877a99fb",
+      "spec/01_foundation/soft_materials_library.jsonc": "19e7d04fd51b94f46c0a9ef2f07c7fd6cbba7556",
+      "standard/01_foundation/sensor_fidelity.json": "61e9160d7c81f9bac47161f01e50041af8677b04",
+      "spec/01_foundation/sensor_fidelity.jsonc": "0445e13cf9a9638cfb83e876d246c19482da2ea5",
+      "standard/01_foundation/surface_properties.json": "ea95bca2acb09562f967d8cdbec72c764b92c138",
+      "spec/01_foundation/surface_properties.jsonc": "03e9b466a6ccc580e98d41b13205292fce2ab661",
+      "standard/01_foundation/physics_solver_overrides.json": "aa566c675ddc1fa11687a8d8a49725851b38a429",
+      "spec/01_foundation/physics_solver_overrides.jsonc": "a872fa9e84a54c0028912824974e63e028890116",
+      "standard/02_operation/safety_critical.json": "819bf640a2333830faccf5b179eb151a7f0e7693",
+      "spec/02_operation/safety_critical.jsonc": "5a8a1b00940c519071372dcc32c57b133b727286",
+      "standard/02_operation/runtime_validation.json": "116e31d53b1a06a5fdb76ee869e5225f7d80e26a",
+      "spec/02_operation/runtime_validation.jsonc": "5a5bf345e87c96cce6dfd26a2d1e127141bc8f51"
+    }
+  },
+  "registry": {
+    "base": "aaa7cdb1e9da5489eae717fdee0648e78b9948de",
+    "legacy_map_blob": "1c6e33149fcf6f31a9191b3c26c47fdb0c9cec7a",
+    "projection_policy_blob": "ec56b17e3b96d6124acdc1e9e946da0d3deb3051",
+    "ontology_blob": "d96f2acf64bdf02c95a18fcc75175f1b359d2693",
+    "extension_blob": "cbfc8b9624f1418d3b6707b3d7c7bdbf033b584b"
+  },
+  "owners": {
+    "core_review_candidate": {
+      "commit": "06fd57f37b7dd810734873608e694e105258e0e0",
+      "path": "contracts/foundation-consistency/v0.1.0/README.md",
+      "blob": "661e4b8922df2cfa7889dcb4334d86e0087c3bfd"
+    },
+    "cal_register": {
+      "repository": "OpenRGD/rgd-calibration",
+      "commit": "1e2031bb896768f9d8544492a88c95cd52342f93",
+      "path": "docs/compatibility/cal-parameter-register.v0.1-candidate.json",
+      "blob": "1c6041cdde9f5cbf56b445eb9672cdd9881d7c84",
+      "rows": 125
+    },
+    "cal_metrology_candidate": {
+      "repository": "OpenRGD/rgd-calibration",
+      "commit": "a316097903af4813f64fb594c2562258639137c1",
+      "path": "docs/CAL_SCHEMA_01C_TYPED_METROLOGY.md",
+      "blob": "233bcd316e9caa0674557b4a28a4dff9b60f252b"
+    },
+    "evol_candidate": {
+      "repository": "OpenRGD/openrgd",
+      "commit": "e1b2440d18f0d177df407b3f7198cf0d839ca5f9",
+      "documents": [
+        {
+          "path": "contracts/evolution/v0.2.0/FOUNDATION_RESOLVER.md",
+          "blob": "365c604827a0e59cef09a49f8c5326d2ffd3bca3"
+        },
+        {
+          "path": "contracts/evolution/v0.2.0/CALIBRATION_IMPACT.md",
+          "blob": "b74927db4d8ee4214bb827ff8b2c2ba160c309a4"
+        },
+        {
+          "path": "contracts/evolution/v0.2.0/EVIDENCE_PROVENANCE.md",
+          "blob": "b2a40e7bf7f12be4de4fbcd355982b4eb5174a0c"
+        }
+      ]
+    }
+  },
+  "direct_field_count": 41,
+  "direct_dispositions": {
+    "ASSET_LINK_PROFILE_GAP": 3,
+    "DOCUMENTARY_METADATA_REVIEW": 4,
+    "EXISTING_EXPLICIT_SCALAR_PREVIEW": 11,
+    "EXISTING_QUANTITY_NO_PROJECTION": 17,
+    "CORE_LOCAL_REFERENCE_ONLY": 1,
+    "CORE_CONSUMER_POLICY_ONLY": 3,
+    "EXISTING_CURVE_NO_PROJECTION": 2
+  },
+  "direct_fields": [
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "assets_uri_map.datasheet_pdf_uri_str",
+      "selector": "/component_catalog_map/*/assets_uri_map/datasheet_pdf_uri_str",
+      "status": "ASSET_LINK_PROFILE_GAP",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Local URI is not an immutable source/geometry pin; require role, bytes digest, format, revision, frame/units, rights and reviewed local resolution."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "assets_uri_map.urdf_uri_str",
+      "selector": "/component_catalog_map/*/assets_uri_map/urdf_uri_str",
+      "status": "ASSET_LINK_PROFILE_GAP",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Local URI is not an immutable source/geometry pin; require role, bytes digest, format, revision, frame/units, rights and reviewed local resolution."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "assets_uri_map.usd_uri_str",
+      "selector": "/component_catalog_map/*/assets_uri_map/usd_uri_str",
+      "status": "ASSET_LINK_PROFILE_GAP",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Local URI is not an immutable source/geometry pin; require role, bytes digest, format, revision, frame/units, rights and reviewed local resolution."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "description_str",
+      "selector": "/component_catalog_map/*/description_str",
+      "status": "DOCUMENTARY_METADATA_REVIEW",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Existing A identity/classification and evidence source concepts are relevant, but label/description/URI does not establish identity, taxonomy equivalence or source rights."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "electrical_specs.input_voltage_max_v_float",
+      "selector": "/component_catalog_map/*/electrical_specs/input_voltage_max_v_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:voltage",
+      "projection_rule": "electrical_specs.input_voltage_max_v_float",
+      "note": "max"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "electrical_specs.input_voltage_nominal_v_float",
+      "selector": "/component_catalog_map/*/electrical_specs/input_voltage_nominal_v_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:voltage",
+      "projection_rule": "electrical_specs.input_voltage_nominal_v_float",
+      "note": "nominal"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "electrical_specs.kv_rating_rpm_v_float",
+      "selector": "/component_catalog_map/*/electrical_specs/kv_rating_rpm_v_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:motor_speed_constant",
+      "projection_rule": null,
+      "note": "rpm/V -> rad/s/V, multiply 2*pi/60 only after winding/reference semantics"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "electrical_specs.peak_current_a_float",
+      "selector": "/component_catalog_map/*/electrical_specs/peak_current_a_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:current",
+      "projection_rule": "electrical_specs.peak_current_a_float",
+      "note": "peak"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "electrical_specs.phase_inductance_h_float",
+      "selector": "/component_catalog_map/*/electrical_specs/phase_inductance_h_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:inductance",
+      "projection_rule": "electrical_specs.phase_inductance_h_float",
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "electrical_specs.phase_resistance_ohm_float",
+      "selector": "/component_catalog_map/*/electrical_specs/phase_resistance_ohm_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:resistance",
+      "projection_rule": "electrical_specs.phase_resistance_ohm_float",
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "manufacturer_str",
+      "selector": "/component_catalog_map/*/manufacturer_str",
+      "status": "DOCUMENTARY_METADATA_REVIEW",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Existing A identity/classification and evidence source concepts are relevant, but label/description/URI does not establish identity, taxonomy equivalence or source rights."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "mechanical_properties.gear_ratio_internal_float",
+      "selector": "/component_catalog_map/*/mechanical_properties/gear_ratio_internal_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:transmission_ratio",
+      "projection_rule": "mechanical_properties.gear_ratio_internal_float",
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "mechanical_properties.rotor_inertia_kgm2_float",
+      "selector": "/component_catalog_map/*/mechanical_properties/rotor_inertia_kgm2_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:rotary_inertia",
+      "projection_rule": "mechanical_properties.rotor_inertia_kgm2_float",
+      "note": "rotor plane"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "mechanical_properties.weight_kg_float",
+      "selector": "/component_catalog_map/*/mechanical_properties/weight_kg_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:mass",
+      "projection_rule": "mechanical_properties.weight_kg_float",
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "performance_limits.backlash_arcmin_float",
+      "selector": "/component_catalog_map/*/performance_limits/backlash_arcmin_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:rotary_backlash",
+      "projection_rule": null,
+      "note": "arcmin -> rad multiply pi/10800"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "performance_limits.continuous_torque_nm_float",
+      "selector": "/component_catalog_map/*/performance_limits/continuous_torque_nm_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:torque",
+      "projection_rule": "performance_limits.continuous_torque_nm_float",
+      "note": "continuous"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "performance_limits.max_speed_rad_s_float",
+      "selector": "/component_catalog_map/*/performance_limits/max_speed_rad_s_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:angular_speed",
+      "projection_rule": "performance_limits.max_speed_rad_s_float",
+      "note": "max, not necessarily no-load"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "performance_limits.peak_torque_nm_float",
+      "selector": "/component_catalog_map/*/performance_limits/peak_torque_nm_float",
+      "status": "EXISTING_EXPLICIT_SCALAR_PREVIEW",
+      "quantity": "rgd:torque",
+      "projection_rule": "performance_limits.peak_torque_nm_float",
+      "note": "peak, not stall"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "performance_limits.torque_constant_kt_nm_a_float",
+      "selector": "/component_catalog_map/*/performance_limits/torque_constant_kt_nm_a_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:torque_constant",
+      "projection_rule": null,
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "product_page_uri_str",
+      "selector": "/component_catalog_map/*/product_page_uri_str",
+      "status": "DOCUMENTARY_METADATA_REVIEW",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Existing A identity/classification and evidence source concepts are relevant, but label/description/URI does not establish identity, taxonomy equivalence or source rights."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "thermal_properties.max_coil_temp_c_float",
+      "selector": "/component_catalog_map/*/thermal_properties/max_coil_temp_c_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:temperature",
+      "projection_rule": null,
+      "note": "winding limit claim"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "thermal_properties.thermal_mass_j_k_float",
+      "selector": "/component_catalog_map/*/thermal_properties/thermal_mass_j_k_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:thermal_capacitance",
+      "projection_rule": null,
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "thermal_properties.thermal_resistance_housing_c_w_float",
+      "selector": "/component_catalog_map/*/thermal_properties/thermal_resistance_housing_c_w_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:thermal_resistance",
+      "projection_rule": null,
+      "note": "temperature difference °C/W equals K/W; thermal endpoints needed"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "thermal_properties.warning_temp_c_float",
+      "selector": "/component_catalog_map/*/thermal_properties/warning_temp_c_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:temperature",
+      "projection_rule": null,
+      "note": "warning location unknown; not operating permission"
+    },
+    {
+      "file": "spec/01_foundation/actuation_library.jsonc",
+      "group": "component_catalog_map",
+      "field": "type_enum",
+      "selector": "/component_catalog_map/*/type_enum",
+      "status": "DOCUMENTARY_METADATA_REVIEW",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Existing A identity/classification and evidence source concepts are relevant, but label/description/URI does not establish identity, taxonomy equivalence or source rights."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "base_component_ref_str",
+      "selector": "/actuator_model_dynamics_map/*/base_component_ref_str",
+      "status": "CORE_LOCAL_REFERENCE_ONLY",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Local catalog key is not a registry UUID, physical instance or automatically resolved alias."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "efficiency_model.nominal_efficiency_pct_float",
+      "selector": "/actuator_model_dynamics_map/*/efficiency_model/nominal_efficiency_pct_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:efficiency",
+      "projection_rule": null,
+      "note": "Legacy pct fields contain 0.xx; do not infer fraction or percentage"
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "efficiency_model.peak_efficiency_pct_float",
+      "selector": "/actuator_model_dynamics_map/*/efficiency_model/peak_efficiency_pct_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:efficiency",
+      "projection_rule": null,
+      "note": "Legacy pct fields contain 0.xx; do not infer fraction or percentage"
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "electrical_model.back_emf_constant_kev_v_per_rad_s_float",
+      "selector": "/actuator_model_dynamics_map/*/electrical_model/back_emf_constant_kev_v_per_rad_s_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:back_emf_constant",
+      "projection_rule": null,
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "electrical_model.input_voltage_nominal_v_float",
+      "selector": "/actuator_model_dynamics_map/*/electrical_model/input_voltage_nominal_v_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:voltage",
+      "projection_rule": null,
+      "note": "nominal"
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "electrical_model.phase_inductance_h_float",
+      "selector": "/actuator_model_dynamics_map/*/electrical_model/phase_inductance_h_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:inductance",
+      "projection_rule": null,
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "electrical_model.phase_resistance_ohm_float",
+      "selector": "/actuator_model_dynamics_map/*/electrical_model/phase_resistance_ohm_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:resistance",
+      "projection_rule": null,
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "electrical_model.torque_constant_kt_nm_a_float",
+      "selector": "/actuator_model_dynamics_map/*/electrical_model/torque_constant_kt_nm_a_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:torque_constant",
+      "projection_rule": null,
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "rotor_dynamics.coulomb_friction_nm_float",
+      "selector": "/actuator_model_dynamics_map/*/rotor_dynamics/coulomb_friction_nm_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:rotary_coulomb_friction",
+      "projection_rule": null,
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "rotor_dynamics.rotor_inertia_kgm2_float",
+      "selector": "/actuator_model_dynamics_map/*/rotor_dynamics/rotor_inertia_kgm2_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:rotary_inertia",
+      "projection_rule": null,
+      "note": "rotor plane"
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "rotor_dynamics.viscous_friction_nm_s_per_rad_float",
+      "selector": "/actuator_model_dynamics_map/*/rotor_dynamics/viscous_friction_nm_s_per_rad_float",
+      "status": "EXISTING_QUANTITY_NO_PROJECTION",
+      "quantity": "rgd:rotary_viscous_friction",
+      "projection_rule": null,
+      "note": "Use the exact ACT quantity target, rating, conditions and source; no scalar flattening."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "saturation_model.max_commandable_speed_rad_s_float",
+      "selector": "/actuator_model_dynamics_map/*/saturation_model/max_commandable_speed_rad_s_float",
+      "status": "CORE_CONSUMER_POLICY_ONLY",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Commandable limits and thermal derating enable state are installed consumer policy, not manufacturer authority; documentary capability may be separately reviewed."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "saturation_model.max_commandable_torque_nm_float",
+      "selector": "/actuator_model_dynamics_map/*/saturation_model/max_commandable_torque_nm_float",
+      "status": "CORE_CONSUMER_POLICY_ONLY",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Commandable limits and thermal derating enable state are installed consumer policy, not manufacturer authority; documentary capability may be separately reviewed."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "saturation_model.thermal_derating_enabled_bool",
+      "selector": "/actuator_model_dynamics_map/*/saturation_model/thermal_derating_enabled_bool",
+      "status": "CORE_CONSUMER_POLICY_ONLY",
+      "quantity": null,
+      "projection_rule": null,
+      "note": "Commandable limits and thermal derating enable state are installed consumer policy, not manufacturer authority; documentary capability may be separately reviewed."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "torque_speed_curve_points_list.*.available_torque_nm_float",
+      "selector": "/actuator_model_dynamics_map/*/torque_speed_curve_points_list/*/available_torque_nm_float",
+      "status": "EXISTING_CURVE_NO_PROJECTION",
+      "quantity": "rgd:torque",
+      "projection_rule": null,
+      "note": "No inferred envelope"
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "group": "actuator_model_dynamics_map",
+      "field": "torque_speed_curve_points_list.*.speed_rad_s_float",
+      "selector": "/actuator_model_dynamics_map/*/torque_speed_curve_points_list/*/speed_rad_s_float",
+      "status": "EXISTING_CURVE_NO_PROJECTION",
+      "quantity": "rgd:angular_speed",
+      "projection_rule": null,
+      "note": "No inferred envelope"
+    }
+  ],
+  "adjacent_scope_links": [
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "selector": "/joint_dynamics_map/*/inertia_model",
+      "owner": "Core+CAL",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Rotor nominal vs link/motor reflected inertia; calculate on declared coordinates and reduction, no double gearing."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "selector": "/joint_dynamics_map/*/friction_model",
+      "owner": "Core+CAL",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Assembled joint friction/backlash not automatically actuator nominal."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "selector": "/joint_dynamics_map/*/compliance_model",
+      "owner": "Core+CAL",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Nominal material spring and passive damping can be evidence in ACT; joint stiffness/damping and SEA integration remain local."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "selector": "/joint_dynamics_map/*/joint_limits",
+      "owner": "Core+Safety",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Signed position, acceleration, jerk and stop margin depend on installed joint; separately collect documented actuator capabilities."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "selector": "/joint_dynamics_map/*/behavior_presets",
+      "owner": "Core+Controller",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Preferred impedance is a behavior policy, not vendor stiffness."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "selector": "/safety_envelopes_map",
+      "owner": "Core+Safety",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Work, power and thermal derating envelopes are effective policy; vendor derating curves are conditional source claims only."
+    },
+    {
+      "file": "spec/01_foundation/actuation_dynamics.jsonc",
+      "selector": "/simulation_backend_overrides_map",
+      "owner": "Core+Simulator",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Solver/timestep config is not a product attribute."
+    },
+    {
+      "file": "spec/01_foundation/actuation_topology.jsonc",
+      "selector": "/control_profiles_map",
+      "owner": "Core+Controller",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Gear efficiency, backlash compensation, PID, natural frequency and impedance gains belong to selected controller and joint. Collect supported modes separately."
+    },
+    {
+      "file": "spec/01_foundation/actuation_topology.jsonc",
+      "selector": "/joint_actuator_mapping_map",
+      "owner": "Core+EVOL",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Logical joint/catalog/profile refs and application limits are instance design and installed bindings, not model identity."
+    },
+    {
+      "file": "spec/01_foundation/description.jsonc",
+      "selector": "/actuators_topology_map",
+      "owner": "Core+EVOL+CAL",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Mount pose, external reduction, polarity. Separate nominal flange/frame/CAD and internal reduction from installed transforms."
+    },
+    {
+      "file": "spec/01_foundation/description.jsonc",
+      "selector": "/joint_topology_map",
+      "owner": "Core+EVOL+CAL",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Connectivity, geometry and limits ideal are robot-specific; external actuator model does not own joint graph."
+    },
+    {
+      "file": "spec/01_foundation/description.jsonc",
+      "selector": "/kinematic_chain_list/*/inertial_properties",
+      "owner": "Core+CAL",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Add product CoM, mass distribution and inertia tensor with frame/reference point; never copy link inertia."
+    },
+    {
+      "file": "spec/01_foundation/description.jsonc",
+      "selector": "/kinematic_chain_list/*/collision_geometry",
+      "owner": "Core+Simulator",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Product CAD envelope, connection geometry and assets may support local collision models but are not those models."
+    },
+    {
+      "file": "spec/01_foundation/calibration.jsonc",
+      "selector": "/kinematic_offsets_map",
+      "owner": "CAL+Core",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Zero and backlash measurements scoped to exact installed instance; not manufacturer reference."
+    },
+    {
+      "file": "spec/01_foundation/calibration.jsonc",
+      "selector": "/dynamics_correction_map",
+      "owner": "CAL+Core",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Friction/damping scale, mass/CoM correction are deltas, not nominal values."
+    },
+    {
+      "file": "spec/01_foundation/power_distribution.jsonc",
+      "selector": "/voltage_rails_map",
+      "owner": "Core+Power",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Registry needs supply/logic/phase port capabilities and currents; bus rail assignment and actual budget remain local."
+    },
+    {
+      "file": "spec/01_foundation/power_distribution.jsonc",
+      "selector": "/regeneration_spec",
+      "owner": "Core+Power+Safety",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Document device bidirectional/regen and braking capability; battery limits/enablement are robot policy."
+    },
+    {
+      "file": "spec/01_foundation/power_distribution.jsonc",
+      "selector": "/protection_config",
+      "owner": "Core+Safety",
+      "registry_action": "KEEP_LOCAL",
+      "note": "System fuses, thermal monitoring and fault responses are not product ratings."
+    },
+    {
+      "file": "spec/01_foundation/hal_mapping.jsonc",
+      "selector": "/actuator_drivers_map",
+      "owner": "HAL+Identity",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Supported protocols/rates/control modes/feedback signals may be nominal; CAN IDs, bus mapping, ROS drivers, hardware UID and selected baud remain local."
+    },
+    {
+      "file": "spec/01_foundation/hal_mapping.jsonc",
+      "selector": "/non_kinematic_actuators_map",
+      "owner": "HAL+Core",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Non-motion outputs and supported states; do not assume every logical actuator is a rotary/linear motor."
+    },
+    {
+      "file": "spec/01_foundation/firmware_mapping.jsonc",
+      "selector": "/firmware_catalog_map/tmotor_ak80_series_firmware_v3",
+      "owner": "Firmware+HAL+Safety",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Supported firmware/mode versions, watchdog/fault/telemetry capabilities are version-specific documentary claims; safety invariants and OTA permissions not admitted from catalog."
+    },
+    {
+      "file": "spec/01_foundation/firmware_mapping.jsonc",
+      "selector": "/device_firmware_map",
+      "owner": "Firmware+Identity+EVOL",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Hardware UID and installed firmware compatibility remain instance."
+    },
+    {
+      "file": "spec/01_foundation/firmware_mapping.jsonc",
+      "selector": "/compatibility_graph",
+      "owner": "Firmware+Core",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Accepted compatibility decision cannot be inferred from vendor claims."
+    },
+    {
+      "file": "spec/01_foundation/wear_fatigue_model.jsonc",
+      "selector": "/fatigue_models_map/actuator_tmotor_ak80",
+      "owner": "Core+EVOL+CAL",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "ACT service-life cycles, maintenance and B10d already distinct; add reliability metric/exposure unit, load/thermal stress and wear evidence. Keep rainflow coefficients and ageing state local unless documented model with evidence."
+    },
+    {
+      "file": "spec/01_foundation/soft_body_dynamics.jsonc",
+      "selector": "/deformable_components_map/bicep_hydro_actuator",
+      "owner": "Core+Materials+CAL",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Pressure/strain/volume/rest length existing; nominal response rating, fluidic connections, cushioning and constitutive behavior need scoped types. Installed anchors/control/safety remain local."
+    },
+    {
+      "file": "spec/01_foundation/soft_body_dynamics.jsonc",
+      "selector": "/deformable_components_map/hand_gripper_pads_array",
+      "owner": "Core+Materials",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Material density/Poisson/damping, activation/recovery, contact area and energy need separate material/product scope; no duplicate material authority."
+    },
+    {
+      "file": "spec/01_foundation/soft_materials_library.jsonc",
+      "selector": "/material_catalog_map",
+      "owner": "Core+Materials",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Reuse material identities and documented physical properties, no blanket copying material parameters into actuator model."
+    },
+    {
+      "file": "spec/01_foundation/sensor_fidelity.jsonc",
+      "selector": "/sensor_error_profiles_map",
+      "owner": "Core+CAL+Simulator",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Integrated feedback sensor noise/accuracy/drift nominal claims can be scoped; observed bias, domain randomization and installed sensor models remain local."
+    },
+    {
+      "file": "spec/01_foundation/surface_properties.jsonc",
+      "selector": "/materials_catalog_map",
+      "owner": "Core+Materials",
+      "registry_action": "REVIEW_NOMINAL_DESCRIPTOR",
+      "note": "Contact material/friction is pair- and method-specific; no generic grasp coefficient or safety guarantee."
+    },
+    {
+      "file": "spec/01_foundation/surface_properties.jsonc",
+      "selector": "/link_surface_binding_map",
+      "owner": "Core+EVOL",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Actual surface-to-link binding local."
+    },
+    {
+      "file": "spec/01_foundation/physics_solver_overrides.jsonc",
+      "selector": "/engine_negotiation_protocol",
+      "owner": "Core+Simulator",
+      "registry_action": "KEEP_LOCAL",
+      "note": "No simulator backend authority in ACT."
+    },
+    {
+      "file": "spec/02_operation/safety_critical.jsonc",
+      "selector": "/physical_enforcement",
+      "owner": "Core+Safety",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Enforcement limits not nominal device values."
+    },
+    {
+      "file": "spec/02_operation/safety_critical.jsonc",
+      "selector": "/emergency_stop_protocol",
+      "owner": "Core+Safety",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Emergency actions not derived from brake or retention descriptor."
+    },
+    {
+      "file": "spec/02_operation/runtime_validation.jsonc",
+      "selector": "/pre_flight_checks_list",
+      "owner": "Core+Runtime",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Runtime readiness separate from static source proof."
+    },
+    {
+      "file": "spec/02_operation/runtime_validation.jsonc",
+      "selector": "/continuous_monitors_list",
+      "owner": "Core+Runtime",
+      "registry_action": "KEEP_LOCAL",
+      "note": "Runtime observations, monitoring and authority stay external."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "ACT-GAP-07",
+      "priority": "P0",
+      "title": "Electrical modes, ports and transients",
+      "reuses": [
+        "rgd:current",
+        "rgd:voltage",
+        "rgd:input_power"
+      ],
+      "requirements": [
+        "current rating nominal/min/max/typical vs peak/continuous",
+        "supply logic vs motor phase and mode",
+        "transient amplitude + duration + trigger",
+        "regen direction; duty cycle"
+      ],
+      "decision": "Extend existing quantities and state/port context before adding new names. Do not equate steady-state maximum with peak, or sum mode currents.",
+      "owners": "ACT + Core Power + HAL",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-08",
+      "priority": "P0",
+      "title": "External loads and structural limits",
+      "reuses": [
+        "rgd:force",
+        "rgd:torque",
+        "rgd:gripping_force"
+      ],
+      "requirements": [
+        "external force/moment (N, N.m) with frame and reference point",
+        "axial/radial vs tangential loads; static/dynamic",
+        "simultaneity or interaction constraints",
+        "finger length, accessory mass, lever arm"
+      ],
+      "decision": "Candidate wrench envelope, no conversion of static jaw moments to drive torque. Do not invent combined load laws.",
+      "owners": "ACT + Core Foundation + Safety",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-09",
+      "priority": "P0",
+      "title": "Coordinates, geometry and mounting",
+      "reuses": [
+        "rgd:stroke",
+        "rgd:angular_travel",
+        "rgd:envelope_dimension",
+        "rgd:mass",
+        "rgd:rotary_inertia",
+        "rgd:screw_pitch",
+        "rgd:transmission_lead"
+      ],
+      "requirements": [
+        "signed position vs travel magnitude and selectable stop setting",
+        "aggregate vs per-jaw coordinates and coupling",
+        "nominal reference frames and mount patterns",
+        "CoM vector and full inertia tensor at declared origin",
+        "typed subassembly, internal gear/screw geometry and options"
+      ],
+      "decision": "Reuse Core graph/frame and CAL metrology concepts; separate model geometry from instance transforms. New candidate quantities for CoM and inertia tensor representation, no implied axis coupling or nominal zero.",
+      "owners": "ACT + Core + EVOL + CAL",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-10",
+      "priority": "P0",
+      "title": "Motion and timing",
+      "reuses": [
+        "rgd:linear_speed",
+        "rgd:angular_speed",
+        "rgd:cycle_phase_duration",
+        "rgd:latency",
+        "rgd:response_time"
+      ],
+      "requirements": [
+        "linear/angular acceleration (m/s2, rad/s2) and jerk (m/s3, rad/s3)",
+        "per-axis vs aggregate convention",
+        "angular phase duration per stated displacement",
+        "command processing vs motion vs end-to-end response",
+        "state/force-setting sampled relations"
+      ],
+      "decision": "Generalize beyond grasp-only phase profile with defined start/end and coordinate. Nominal device performance not application limits. No interpolation/extrapolation by default.",
+      "owners": "ACT + Core + HAL",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-11",
+      "priority": "P0",
+      "title": "Feedback and metrology",
+      "reuses": [
+        "rgd:output_resolution",
+        "rgd:linear_resolution",
+        "rgd:repeatability_angle",
+        "rgd:repeatability_length",
+        "rgd:rotary_backlash",
+        "rgd:linear_backlash"
+      ],
+      "requirements": [
+        "encoder type/location, native counts and resolution per output",
+        "absolute/incremental and multiturn; supported observability",
+        "repeatability vs accuracy vs hysteresis, direction, sample count and method",
+        "typical/max/one-sided limits; minimum positioning increment separate",
+        "stated deviation/tolerance vs uncertainty"
+      ],
+      "decision": "Coordinate semantics and representation should be reviewed with CAL-SCHEMA-01C; never copy encoder polarity, zero or observed bias into model.",
+      "owners": "ACT + CAL + HAL + Core",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-12",
+      "priority": "P1",
+      "title": "Thermal, environment and protection",
+      "reuses": [
+        "rgd:temperature",
+        "rgd:thermal_capacitance",
+        "rgd:thermal_resistance"
+      ],
+      "requirements": [
+        "subassembly-scoped IP/certificates and environmental boundary",
+        "storage/operating temperatures and humidity non-condensing (fraction)",
+        "thermal network endpoints, temperature/load derating samples",
+        "cleanroom class with test and edition"
+      ],
+      "decision": "No whole assembly IP from electronics. No safe contact inference; firmware thermal limits and CAL observations separately scoped.",
+      "owners": "ACT + Core + Safety",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-13",
+      "priority": "P0",
+      "title": "Braking, holding and dissipation",
+      "reuses": [
+        "rgd:gripping_force",
+        "rgd:torque",
+        "rgd:energy_per_cycle"
+      ],
+      "requirements": [
+        "brake/self-locking mechanism and holding behavior by energy state",
+        "retention fraction, holding force/torque with load/time/temperature",
+        "permissible kinetic energy at stop (J), separate from cycle energy",
+        "cushioning and allowable energy dissipation"
+      ],
+      "decision": "Documentary capability only; conflicting brake descriptors are HOLD, not permission to sustain a load. No new fault-action authority.",
+      "owners": "ACT + Core + Safety + HAL",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-14",
+      "priority": "P1",
+      "title": "Reliability, fatigue and maintenance",
+      "reuses": [
+        "rgd:service_life_cycles",
+        "rgd:maintenance_interval_cycles",
+        "rgd:b10d_cycles"
+      ],
+      "requirements": [
+        "MTBF (h or s) and mission/load assumptions",
+        "exposure metric: revolution/operation time/cycle",
+        "warranty vs maintenance vs failure metric",
+        "friction/backlash ageing model and temperature/load dependence"
+      ],
+      "decision": "Do not infer reliability distribution, usable lifetime or warranty from MTBF/B10d. Wear state remains EVOL/diagnostics.",
+      "owners": "ACT + EVOL + Core",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-15",
+      "priority": "P0",
+      "title": "Compatibility and configuration claims",
+      "reuses": [],
+      "requirements": [
+        "separate motor/controller/sensor/brake hardware revisions",
+        "supported modes and telemetry, communication stack and rates",
+        "firmware/API compatibility and evidence",
+        "connectors, pinout and physical port roles",
+        "brake/encoder presence claims"
+      ],
+      "decision": "Reuse firmware/Module Manager/HAL contracts; no CAN node, PID, installed firmware or update permission in nominal registry.",
+      "owners": "ACT + HAL + Firmware + Core",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-16",
+      "priority": "P1",
+      "title": "Assets and source artifacts",
+      "reuses": [],
+      "requirements": [
+        "typed datasheet/CAD/URDF/USD roles",
+        "raw byte digests distinct from model and source-tree roots",
+        "format, unit and coordinate metadata",
+        "edition, retrieval, rights and source locator"
+      ],
+      "decision": "Same URI may return different editions. Package reviewed immutable local bytes for offline use only when rights allow; no automatic download or mirror.",
+      "owners": "ACT + Core + Evidence owner",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-17",
+      "priority": "P2",
+      "title": "Soft/fluidic and material semantics",
+      "reuses": [
+        "rgd:pressure",
+        "rgd:volumetric_flow",
+        "rgd:young_modulus",
+        "rgd:volume_change_fraction",
+        "rgd:strain",
+        "rgd:rest_length",
+        "rgd:response_time",
+        "rgd:burst_pressure",
+        "rgd:duty_cycle"
+      ],
+      "requirements": [
+        "material reference with density/Poisson and state-dependent constitutive data",
+        "pneumatic/hydraulic medium purity, lubrication, ports, leakage",
+        "pressure-dependent torque/force and deformation; load geometry",
+        "activation/relaxation and hysteresis behavior"
+      ],
+      "decision": "Extend conditional profiles with material owner review, not new duplicate material catalog. Pressure gauge/absolute and force/torque frame are required.",
+      "owners": "ACT + Core Materials + CAL",
+      "accepted": false
+    },
+    {
+      "id": "ACT-GAP-18",
+      "priority": "P0",
+      "title": "Reviewed RGD binding and effective projection",
+      "reuses": [],
+      "requirements": [
+        "typed model and per-bundle exact digest/profile pins",
+        "local selected assertion refs and conversion/loss report",
+        "authority and source-root binding separate from physical instance",
+        "explicit legacy projection review and unknown fields"
+      ],
+      "decision": "Do not make URL lookup or automatic projection; local compatibility view is derived, effective instance via CAL/EVOL. Source root cannot hash itself; use detached adoption receipt.",
+      "owners": "ACT + Core + CAL + EVOL",
+      "accepted": false
+    }
+  ],
+  "publication_authorized": false,
+  "physical_execution_authorized": false
+}
