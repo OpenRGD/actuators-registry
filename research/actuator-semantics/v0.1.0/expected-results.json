@@ -1,0 +1,25 @@
+{
+  "study_id": "ACT-RS-001",
+  "subjects": 6,
+  "source_references": 7,
+  "observation_records": 22,
+  "voltage_labels": [
+    "11.1",
+    "12.0",
+    "14.8"
+  ],
+  "xm_stall_at_12_V_Nm": "4.1",
+  "xm_estimated_continuous_Nm": "0.82",
+  "estimate_fraction_of_stall": "0.2",
+  "stall_to_estimate_ratio": "5",
+  "qb_stiffness_endpoint_ratio": "167",
+  "loss_demonstrations": {
+    "rating_dropped": true,
+    "reference_plane_dropped": true,
+    "voltage_pairing_dropped": true,
+    "configuration_dropped": true,
+    "origin_dropped": true,
+    "signed_origin_dropped": true
+  },
+  "physical_validation": false
+}

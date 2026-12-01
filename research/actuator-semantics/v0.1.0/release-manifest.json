@@ -1,0 +1,27 @@
+{
+  "study_id": "ACT-RS-001",
+  "version": "0.1.0",
+  "release_status": "PUBLIC_WORKING_PAPER_REVIEW_CANDIDATE",
+  "source_review": "Selected factual observations from manufacturer HTML; no raw third-party documents copied",
+  "allowed_files": [
+    "README.md",
+    "observations.json",
+    "expected-results.json",
+    "check_study.py",
+    "test_study.py",
+    "release-manifest.json"
+  ],
+  "excluded_material": [
+    "private archive and Git history",
+    "benchmark expected answers and holdout cases",
+    "private database identifiers, manifests and source pins",
+    "third-party PDFs, images, drawings, CAD and full source tables"
+  ],
+  "source_byte_authentication": false,
+  "independent_scientific_validation": false,
+  "peer_reviewed": false,
+  "formal_reuse_license_review": "pending_owner_review",
+  "publication_live_site": false,
+  "admission_authorized": false,
+  "physical_execution_authorized": false
+}
