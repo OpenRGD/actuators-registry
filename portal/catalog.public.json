@@ -1,0 +1,287 @@
+{
+  "source": "OpenRGD shared CMS — Italia Robotica published component catalogue",
+  "export_date": "2027-01-02",
+  "entries": [
+    {
+      "slug": "automationware-aw-motors",
+      "name": "AW-Motors",
+      "manufacturer": "AutomationWare",
+      "component_type": "electric_motor",
+      "specs": {
+        "feedback": [
+          "incremental encoder",
+          "resolver"
+        ],
+        "power_range": "150 W – 12.8 kW",
+        "stall_torque_range": "0.48 – 400 Nm",
+        "max_speed_on_request_rpm": 6000,
+        "standard_rated_speed_rpm": 3000
+      },
+      "product_url": "https://automationware.it/aw-motors/",
+      "canonical_url": "https://italiarobotica.it/componenti/automationware-aw-motors",
+      "sources": [
+        {
+          "url": "https://automationware.it/aw-motors/",
+          "scope": "specifications; product origin",
+          "verified_at": "2026-09-21T19:33:50.837906+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "automationware-mech-series",
+      "name": "AutomationWare Mech Series",
+      "manufacturer": "AutomationWare",
+      "component_type": "linear_electric_actuator",
+      "specs": {
+        "control": "electronic driving with encoders",
+        "subfamilies": [
+          "Mech Value",
+          "Mech Line",
+          "Mech Force",
+          "Mech Plus",
+          "Mech Extreme"
+        ],
+        "max_speed_up_to_m_s": 2,
+        "line_force_plus_thrust_over_kn": 200,
+        "mech_extreme_dynamic_load_up_to_kn": 700
+      },
+      "product_url": "https://automationware.it/attuatori-lineari/",
+      "canonical_url": "https://italiarobotica.it/componenti/automationware-mech-series",
+      "sources": [
+        {
+          "url": "https://automationware.it/attuatori-lineari/",
+          "scope": "family; subfamilies; speed; thrust; applications",
+          "verified_at": "2026-09-23T08:20:02.809149+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "camozzi-series-3e",
+      "name": "Camozzi Series 3E",
+      "manufacturer": "Camozzi Automation",
+      "component_type": "electromechanical_cylinder",
+      "specs": {
+        "sizes_mm": [
+          20,
+          32
+        ],
+        "max_force_n": 1000,
+        "max_speed_m_s": 1.3,
+        "max_stroke_mm": 500,
+        "screw_pitch_mm": {
+          "max": 10,
+          "min": 3
+        }
+      },
+      "product_url": "https://se.automation.camozzi.com/kdocs/2170480/de_news_eng.pdf",
+      "canonical_url": "https://italiarobotica.it/componenti/camozzi-series-3e",
+      "sources": [
+        {
+          "url": "https://se.automation.camozzi.com/kdocs/2170480/de_news_eng.pdf",
+          "scope": "family; sizes; force; speed; stroke",
+          "verified_at": "2026-09-23T08:20:02.809149+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "camozzi-series-qr-rotary-cylinders",
+      "name": "Camozzi Series QR",
+      "manufacturer": "Camozzi Automation",
+      "component_type": "pneumatic_rotary_actuator",
+      "specs": {},
+      "product_url": "https://it.automation.camozzi.com/",
+      "canonical_url": "https://italiarobotica.it/componenti/camozzi-series-qr-rotary-cylinders",
+      "sources": [
+        {
+          "url": "https://media.camozzi.com/pdf_doc/Instruction/pneumatic_actuation/Instruction_QR.pdf",
+          "scope": "family; product origin; technical instructions",
+          "verified_at": "2026-09-21T19:33:50.837906+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "gimatic-grippers-eoat",
+      "name": "Gimatic Grippers & EOAT",
+      "manufacturer": "Gimatic",
+      "component_type": "gripper_eoat",
+      "specs": {},
+      "product_url": "https://www.gimatic.com/",
+      "canonical_url": "https://italiarobotica.it/componenti/gimatic-grippers-eoat",
+      "sources": [
+        {
+          "url": "https://www.gimatic.com/wp-content/uploads/2024/02/BRO-PRODUCT-EN.pdf",
+          "scope": "family; manufacturing context; product range",
+          "verified_at": "2026-09-21T19:33:50.837906+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "onrobot-rg2",
+      "name": "OnRobot RG2",
+      "manufacturer": "OnRobot",
+      "component_type": "parallel_gripper",
+      "specs": {
+        "stroke_mm": 110,
+        "payload_kg": 2,
+        "certification": "TÜV certified"
+      },
+      "product_url": "https://b2b.onrobot.com/rg2/",
+      "canonical_url": "https://italiarobotica.it/componenti/onrobot-rg2",
+      "sources": [
+        {
+          "url": "https://b2b.onrobot.com/rg2/",
+          "scope": "payload; stroke; certification; product identity",
+          "verified_at": "2026-09-23T08:38:16.217074+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "qbrobotics-qb-softhand-industry",
+      "name": "qb SoftHand Industry",
+      "manufacturer": "qbrobotics",
+      "component_type": "robot_hand",
+      "specs": {
+        "dof": 19,
+        "fingers": 5,
+        "software": [
+          "ROS",
+          "ROS 2",
+          "C++ API",
+          "URCap"
+        ],
+        "actuation": "1 motor, 1 synergy",
+        "weight_kg": 0.99,
+        "protection": "IP65",
+        "closing_time_s": 1.2,
+        "communications": [
+          "EtherCAT",
+          "UDP"
+        ],
+        "pinch_grasp_payload_kg": 0.6,
+        "power_grasp_payload_kg": 2
+      },
+      "product_url": "https://qbrobotics.com/it/prodotti/qb-softhand-industry/",
+      "canonical_url": "https://italiarobotica.it/componenti/qbrobotics-qb-softhand-industry",
+      "sources": [
+        {
+          "url": "https://qbrobotics.com/it/prodotti/qb-softhand-industry/",
+          "scope": "design; specifications; standards; software",
+          "verified_at": "2026-09-21T19:33:50.837906+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "qbrobotics-qbmove-advanced",
+      "name": "qbmove Advanced",
+      "manufacturer": "qbrobotics",
+      "component_type": "variable_stiffness_actuator",
+      "specs": {
+        "software": [
+          "ROS",
+          "ROS2",
+          "C++ API",
+          "Simulink"
+        ],
+        "weight_kg": 0.45,
+        "interfaces": [
+          "USB",
+          "RS485"
+        ],
+        "rotation_deg": {
+          "max": 180,
+          "min": -180
+        },
+        "dimensions_mm": [
+          66,
+          66,
+          66
+        ],
+        "nominal_torque_nm": 5.5,
+        "nominal_voltage_v": 24,
+        "nominal_speed_rad_s": 5.5,
+        "variable_stiffness_nm_rad": {
+          "max": 83.5,
+          "min": 0.5
+        }
+      },
+      "product_url": "https://qbrobotics.com/it/prodotti/qbmove-advanced/",
+      "canonical_url": "https://italiarobotica.it/componenti/qbrobotics-qbmove-advanced",
+      "sources": [
+        {
+          "url": "https://qbrobotics.com/it/prodotti/qbmove-advanced/",
+          "scope": "identity; specifications; interfaces; software",
+          "verified_at": "2026-09-23T08:20:02.809149+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "schunk-egu-50",
+      "name": "SCHUNK EGU 50",
+      "manufacturer": "SCHUNK",
+      "component_type": "electric_parallel_gripper",
+      "specs": {
+        "variant_examples": [
+          {
+            "model": "EGU 50-EI-M-SD",
+            "interface": "EtherNet/IP",
+            "voltage_v": 24,
+            "stroke_per_jaw_mm": 41,
+            "gripping_force_max_n": 600,
+            "gripping_force_min_n": 210
+          },
+          {
+            "model": "EGU 50-EC-M-B",
+            "interface": "EtherCAT",
+            "voltage_v": 24,
+            "stroke_per_jaw_mm": 51,
+            "gripping_force_max_n": 600,
+            "gripping_force_min_n": 150
+          }
+        ]
+      },
+      "product_url": "https://schunk.com/it/it/sistemi-di-presa/pinza-parallela/egu/egu-50-ei-m-sd/p/000000000001504580",
+      "canonical_url": "https://italiarobotica.it/componenti/schunk-egu-50",
+      "sources": [
+        {
+          "url": "https://schunk.com/it/it/sistemi-di-presa/pinza-parallela/egu/egu-50-ei-m-sd/p/000000000001504580",
+          "scope": "family; variant specification; stroke; force; voltage; interface",
+          "verified_at": "2026-09-23T08:38:16.217074+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "zimmer-gep2000",
+      "name": "Zimmer GEP2000",
+      "manufacturer": "Zimmer Group",
+      "component_type": "electric_parallel_gripper",
+      "specs": {
+        "ip_class": [
+          "IP40",
+          "IP54"
+        ],
+        "weight_kg": {
+          "max": 1.3,
+          "min": 0.18
+        },
+        "gripping_force_n": {
+          "max": 500,
+          "min": 40
+        },
+        "stroke_per_jaw_mm": {
+          "max": 20,
+          "min": 6
+        },
+        "maintenance_free_cycles_max": 10000000
+      },
+      "product_url": "https://www.zimmer-group.com/en-us/products/components/handling-technology/2-jaw-parallel-grippers/series-gep2000",
+      "canonical_url": "https://italiarobotica.it/componenti/zimmer-gep2000",
+      "sources": [
+        {
+          "url": "https://www.zimmer-group.com/en-us/products/components/handling-technology/2-jaw-parallel-grippers/series-gep2000",
+          "scope": "family; stroke; gripping force; weight; IP class; lifecycle",
+          "verified_at": "2026-09-23T08:38:16.217074+00:00"
+        }
+      ]
+    }
+  ]
+}
