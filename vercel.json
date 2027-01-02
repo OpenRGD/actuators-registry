@@ -33,6 +33,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "actuators.openrgd.org"
+        }
+      ],
+      "destination": "https://robotactuatorindex.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
